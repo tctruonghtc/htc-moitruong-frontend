@@ -20,12 +20,24 @@ const nextConfig: NextConfig = {
         destination: `${TRACUU_ORIGIN}/tracuu`,
       },
       {
-        source: "/tracuu/:path*",
-        destination: `${TRACUU_ORIGIN}/tracuu/:path*`,
+        source: "/tracuu/ket-qua/:path*",
+        destination: `${TRACUU_ORIGIN}/tracuu/ket-qua/:path*`,
       },
       {
-        source: "/api/tracuu/:path*",
-        destination: `${TRACUU_ORIGIN}/api/tracuu/:path*`,
+        source: "/api/tracuu/orders",
+        destination: `${TRACUU_ORIGIN}/api/tracuu/orders`,
+      },
+      {
+        source: "/api/tracuu/orders/:path*",
+        destination: `${TRACUU_ORIGIN}/api/tracuu/orders/:path*`,
+      },
+      {
+        source: "/api/tracuu/extract",
+        destination: `${TRACUU_ORIGIN}/api/tracuu/extract`,
+      },
+      {
+        source: "/api/tracuu/webhook/:path*",
+        destination: `${TRACUU_ORIGIN}/api/tracuu/webhook/:path*`,
       },
     ];
   },
