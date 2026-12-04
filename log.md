@@ -77,3 +77,16 @@ Format: `## [YYYY-MM-DD] <action> | <title>`
 
 - Cấu hình Vercel Rewrites (`/tracuu`, `/tracuu/:path*`, `/api/tracuu/:path*`) tới `https://tracuu-app.moitruonghtc.com`.
 - Cập nhật Header, Footer, `sitemap.ts` và bổ sung ảnh dự phòng `public/vietqr-truong.jpg`.
+
+## [2026-12-04] feat | Ra mắt Trung tâm Mô phỏng Môi trường & Công trình 4D (/mo-phong)
+
+- Xây dựng `src/data/simulations.ts` (6 chuyên đề, 24 kịch bản chuẩn QCVN cho XLNT 4D, XLKT & CFD, Nước sông, Cửa sông/Biển 3D, Không khí/ALOHA, Ngập lụt 2D/3D).
+- Xây dựng `SimVisualCanvas.tsx` (HTML5 Canvas 2D High-DPI 60 FPS), `SimChartsPanel.tsx`, `SimStudioModal.tsx`, `SimShowroomClient.tsx` và route `/mo-phong`.
+- Đấu nối vào `Header.tsx`, `Footer.tsx`, `sitemap.ts`, trang chủ `/` và cập nhật wiki `feature-mo-phong-4d.md`.
+- Bổ sung **Phòng Thí nghiệm Time-Lapse HTXLKT (`/mo-phong/htxlkt`)** cho phép chuyển đổi & so sánh cả 3 chế độ (Cách 1: 3D Cột khói Three.js 360°; Cách 2: Bản đồ Vệ tinh AERMOD GIS; Cách 3: Song song đồng bộ) qua 5 kịch bản 24 giờ.
+- Bổ sung **Mô phỏng Lan truyền Ô nhiễm Sông Thực địa (`/mo-phong/song`)** trên nền lòng sông & Ảnh Vệ tinh thực tế (3 chế độ + 4 kịch bản triều cường/sự cố/TT76) và đấu nối trực tiếp từ trang `/mo-phong`.
+
+## [2026-12-05] feat | Hoàn thiện đủ 6/6 Phòng Thí nghiệm 4D Thực địa & BIM Process Twin (/mo-phong)
+
+- Bổ sung `/mo-phong/bien` (3D Sigma Vịnh Gành Rái 72h: Tràn dầu, NEBA, Vệt nhiệt, Nêm mặn 3D), `/mo-phong/ngap-lut` (DEM Thảo Điền – Sông Sài Gòn 12h: Độ sâu D & Nguy hiểm H1–H6), `/mo-phong/xlnt` (BIM 3D LOD 300 `WT-*` + SCADA BioWin 24h) và `/mo-phong/xlkt` (BIM 3D LOD 300 `AIR-*` + OpenFOAM CFD & PSDM 140h).
+- Chụp 6 ảnh thu nhỏ WebP thực tế vào `public/mo-phong/thumbs/`, thiết kế lại banner 3×2 cân đối và cập nhật đầy đủ 6 route vào `src/app/sitemap.ts`.

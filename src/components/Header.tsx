@@ -10,6 +10,7 @@ const navItems: Array<{ href: string; label: string; externalZone?: boolean }> =
   { href: "/dich-vu", label: "Dịch vụ" },
   { href: "/tracuu", label: "Tra cứu Hồ sơ", externalZone: true },
   { href: "/thu-vien-3d", label: "Thư viện 3D" },
+  { href: "/mo-phong", label: "Mô phỏng 4D" },
   { href: "/gioi-thieu", label: "Về chúng tôi" },
   { href: "/#news", label: "Tin tức" },
   { href: "/lien-he", label: "Liên hệ" },
@@ -35,7 +36,7 @@ export default function Header() {
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8 font-medium text-slate-700">
+        <nav className="hidden md:flex items-center gap-4 lg:gap-6 text-sm lg:text-[15px] font-medium text-slate-700 whitespace-nowrap">
           {navItems.map((item) =>
             item.externalZone ? (
               <a

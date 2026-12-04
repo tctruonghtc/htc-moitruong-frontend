@@ -23,6 +23,7 @@
 |------|---------|--------|
 | [[feature-static-pages-shell]] | Header/Footer mobile, trang tĩnh DV/GT/LH, SEO, dọn AI SDK | Active |
 | [[feature-thu-vien-3d-bim]] | Showroom 26 mẫu 3D WebGL XLNT/XLKT chuẩn LOD 300 tại /thu-vien-3d | Active |
+| [[feature-mo-phong-4d]] | Trung tâm Mô phỏng Môi trường & Công trình 4D (6 mô hình, 24 kịch bản chuẩn) tại /mo-phong | Active |
 
 ## Session Summaries
 
@@ -34,5 +35,5 @@
 
 ## Stats
 
-- **Total wiki pages:** 6
-- **Last updated:** 2026-07-15
+- **Total wiki pages:** 7
+- **Last updated:** 2026-12-04

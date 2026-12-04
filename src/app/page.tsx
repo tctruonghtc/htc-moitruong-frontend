@@ -1,4 +1,4 @@
-import { ArrowRight, Leaf, Droplets, Map, ShieldCheck, ChevronRight, Calendar, Box } from "lucide-react";
+import { ArrowRight, Leaf, Droplets, Map, ShieldCheck, ChevronRight, Calendar, Box, Activity } from "lucide-react";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -146,22 +146,31 @@ export default async function Home() {
           <div className="bg-gradient-to-br from-slate-900 via-brand-900 to-accent-900 rounded-3xl p-8 md:p-12 text-white grid lg:grid-cols-2 gap-8 items-center shadow-xl">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-brand-100 text-xs font-bold uppercase tracking-wider mb-4">
-                BIM 3D LOD 300 · Không xung đột MEP
+                BIM 3D LOD 300 &amp; Mô phỏng 4D · Không xung đột MEP
               </div>
               <h2 className="text-2xl md:text-4xl font-bold mb-4 leading-tight">
-                Thư viện 26 Mẫu Công trình 3D Xử lý Nước thải &amp; Khí thải
+                Thư viện 26 Mẫu Công trình 3D &amp; Mô phỏng 4D
               </h2>
               <p className="text-slate-200 leading-relaxed mb-6">
-                Xoay 360° trực tiếp trên trình duyệt mô hình 3D thực tế của 13 ngành công nghiệp trọng điểm: Y tế, Đô thị, Thủy sản, Dệt nhuộm, Xi măng, Luyện thép, Hóa chất, Chế biến gỗ...
+                Xoay 360° trực tiếp mô hình 3D thực tế của 13 ngành công nghiệp trọng điểm, kết hợp trải nghiệm mô phỏng diễn biến hiệu suất XLNT/XLKT, lan truyền ô nhiễm sông – biển – không khí và ngập lụt theo thời gian.
               </p>
-              <Link
-                href="/thu-vien-3d"
-                className="inline-flex items-center gap-2 bg-white text-brand-900 hover:bg-brand-50 px-6 py-3.5 rounded-full font-bold transition-all shadow-lg"
-              >
-                <Box className="w-5 h-5" />
-                Mở Thư viện 3D Tương tác
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href="/thu-vien-3d"
+                  className="inline-flex items-center gap-2 bg-white text-brand-900 hover:bg-brand-50 px-6 py-3.5 rounded-full font-bold transition-all shadow-lg"
+                >
+                  <Box className="w-5 h-5" />
+                  Mở Thư viện 3D Tương tác
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/mo-phong"
+                  className="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-500 text-white border border-white/20 px-6 py-3.5 rounded-full font-bold transition-all shadow-lg"
+                >
+                  <Activity className="w-5 h-5" />
+                  Khám phá Mô phỏng 4D
+                </Link>
+              </div>
             </div>
             <div className="grid grid-cols-3 gap-3">
               {[

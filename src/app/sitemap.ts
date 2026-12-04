@@ -2,11 +2,11 @@ import type { MetadataRoute } from "next";
 import { services, siteConfig } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/tracuu", "/thu-vien-3d", "/gioi-thieu", "/lien-he", "/dich-vu"].map((path) => ({
+  const staticRoutes = ["", "/tracuu", "/thu-vien-3d", "/mo-phong", "/mo-phong/xlnt", "/mo-phong/xlkt", "/mo-phong/htxlkt", "/mo-phong/song", "/mo-phong/bien", "/mo-phong/ngap-lut", "/gioi-thieu", "/lien-he", "/dich-vu"].map((path) => ({
     url: `${siteConfig.url}${path}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
-    priority: path === "" ? 1 : path === "/thu-vien-3d" || path === "/tracuu" ? 0.9 : 0.8,
+    priority: path === "" ? 1 : path === "/thu-vien-3d" || path.startsWith("/mo-phong") || path === "/tracuu" ? 0.9 : 0.8,
   }));
 
   const serviceRoutes = services.map((s) => ({
