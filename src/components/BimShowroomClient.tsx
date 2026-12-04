@@ -30,15 +30,22 @@ export default function BimShowroomClient() {
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
   useEffect(() => {
+    let tid: number | null = null;
     try {
-      const code = new URLSearchParams(window.location.search).get("model");
+      const p = new URLSearchParams(window.location.search);
+      const code = p.get("model") || p.get("code");
       if (code) {
         const hit = BIM_MODELS.find((m) => m.code.toUpperCase() === code.trim().toUpperCase());
-        if (hit) setActiveModel(hit);
+        if (hit) {
+          tid = window.setTimeout(() => setActiveModel(hit), 0);
+        }
       }
     } catch {
       // ignore invalid query string
     }
+    return () => {
+      if (tid !== null) window.clearTimeout(tid);
+    };
   }, []);
 
   useEffect(() => {

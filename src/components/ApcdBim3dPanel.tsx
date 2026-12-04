@@ -998,7 +998,7 @@ export default function ApcdBim3dPanel({
             </select>
           </div>
           <Link
-            href={`/thu-vien-3d?code=${bimCode}`}
+            href={`/thu-vien-3d?model=${bimCode}`}
             target="_blank"
             className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-900/92 hover:bg-slate-800 border border-slate-700 text-[10px] font-semibold text-sky-300 backdrop-blur-sm whitespace-nowrap"
             title="Mở trình xem BIM 3D đầy đủ ở tab mới"

@@ -1200,7 +1200,7 @@ export default function ApcdCompareStudio() {
 
         <div className="lg:col-span-4 flex flex-col gap-2.5">
           <Link
-            href={`/thu-vien-3d?code=${bimCode}`}
+            href={`/thu-vien-3d?model=${bimCode}`}
             target="_blank"
             className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors"
           >
