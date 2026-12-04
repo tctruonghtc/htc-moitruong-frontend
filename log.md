@@ -67,3 +67,8 @@ Format: `## [YYYY-MM-DD] <action> | <title>`
 - AI: pin `ai@3.4.15`, gỡ deps `@ai-sdk/react`/`@ai-sdk/google` top-level; sửa `VIETAPI_KEY` + copy widget; `.env.example`.
 - Verify: `npm run build` thành công (13 routes).
 - Docs: `feature-static-pages-shell.md`, session summary.
+
+## [2026-12-04] feat | Ra mắt Thư viện 26 Mẫu Công trình 3D BIM (/thu-vien-3d)
+
+- Bổ sung asset tĩnh nén `.scene.gzbin` (~8,72 MB tổng), `three.min.js` & `viewer.html` dùng chung tại `public/thu-vien-3d/`.
+- Tạo route `/thu-vien-3d`, `src/components/BimShowroomClient.tsx`, `src/data/bim-models.ts`, cập nhật Header/Footer/Trang chủ/Liên hệ/Sitemap và ghi nhận `moitruonghtc@gmail.com` + `0965.151.040`.

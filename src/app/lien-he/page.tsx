@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Phone, MessageCircle, MapPin, Clock } from "lucide-react";
+import { Phone, MessageCircle, Mail, MapPin, Clock } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
@@ -60,6 +60,19 @@ export default function ContactPage() {
               </div>
             </a>
 
+            <a
+              href={`mailto:${siteConfig.email}`}
+              className="flex items-center gap-4 bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-md hover:border-emerald-200 transition-all group"
+            >
+              <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                <Mail className="w-6 h-6" />
+              </div>
+              <div>
+                <div className="text-sm text-slate-500 font-medium">Email</div>
+                <div className="text-lg font-bold text-slate-900">{siteConfig.email}</div>
+              </div>
+            </a>
+
             <div className="flex items-start gap-4 bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
               <div className="w-14 h-14 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
                 <MapPin className="w-6 h-6" />
@@ -105,6 +118,13 @@ export default function ContactPage() {
               >
                 <MessageCircle className="w-5 h-5" />
                 Chat Zalo
+              </a>
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="flex w-full items-center justify-center gap-2 bg-slate-800 hover:bg-slate-900 text-white font-semibold py-4 rounded-full transition-colors"
+              >
+                <Mail className="w-5 h-5" />
+                Gửi Email: {siteConfig.email}
               </a>
             </div>
 

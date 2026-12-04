@@ -22,16 +22,17 @@
 | Page | Summary | Status |
 |------|---------|--------|
 | [[feature-static-pages-shell]] | Header/Footer mobile, trang tĩnh DV/GT/LH, SEO, dọn AI SDK | Active |
+| [[feature-thu-vien-3d-bim]] | Showroom 26 mẫu 3D WebGL XLNT/XLKT chuẩn LOD 300 tại /thu-vien-3d | Active |
 
 ## Session Summaries
 
 | Page | Date | Summary |
 |------|------|---------|
-| [[session-summary-2026-07-15-static-pages]] | 2026-07-15 | Clone audit + static pages + SEO shell |
+| [[session-summary-2026-12-04-static-pages]] | 2026-07-15 | Clone audit + static pages + SEO shell |
 
 ---
 
 ## Stats
 
-- **Total wiki pages:** 5
+- **Total wiki pages:** 6
 - **Last updated:** 2026-07-15

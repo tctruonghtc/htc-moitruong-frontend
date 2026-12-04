@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trình xem BIM 3D LOD 300 — CÔNG TY TNHH TÀI NGUYÊN VÀ MÔI TRƯỜNG HTC</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; font-family: "Segoe UI", Arial, sans-serif; background: #eef3f8; color: #1e293b; }
+    #topbar {
+      position: fixed; top: 0; left: 0; right: 0; height: 54px; z-index: 20;
+      background: linear-gradient(90deg, #14532d 0%, #15803d 48%, #0c4a6e 100%);
+      color: #fff; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 18px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.25);
+    }
+    .brand-left { display: flex; flex-direction: column; }
+    .brand-legal { font-size: 11px; letter-spacing: 0.6px; text-transform: uppercase; color: #bbf7d0; font-weight: 700; }
+    .brand-title { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 68vw; }
+    .brand-right { font-size: 12px; color: #e2e8f0; text-align: right; }
+    #canvas-wrap { position: fixed; top: 54px; left: 0; right: 0; bottom: 0; }
+    .panel {
+      position: fixed; top: 68px; width: 272px; max-height: calc(100vh - 84px); overflow-y: auto; z-index: 15;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(8px);
+      border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14); font-size: 12.5px;
+    }
+    #panel-left { left: 14px; }
+    #panel-right { right: 14px; width: 290px; }
+    h3 { margin: 0 0 8px 0; font-size: 13px; color: #0f2942; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; }
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+    button {
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; border-radius: 6px;
+      padding: 6px 8px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    button:hover { background: #e0f2fe; border-color: #0284c7; }
+    button.active { background: #15803d; color: #fff; border-color: #15803d; }
+    .slider-box { margin: 8px 0 12px 0; }
+    .slider-box label { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 4px; }
+    input[type=range] { width: 100%; accent-color: #0f766e; }
+    .stat-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed #e2e8f0; }
+    .sys-item { display: flex; align-items: center; gap: 7px; padding: 3px 0; cursor: pointer; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.2); flex-shrink: 0; }
+    .prop-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+    .prop-table td { padding: 5px 4px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    .prop-table td:first-child { color: #475569; font-weight: 600; width: 42%; }
+    .hint {
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 12;
+      background: rgba(15, 41, 66, 0.85); color: #fff; padding: 6px 14px; border-radius: 999px; font-size: 12px;
+      pointer-events: none;
+    }
+    body.embed #topbar { display: none; }
+    body.embed #canvas-wrap { top: 0; }
+    body.embed .panel { top: 12px; max-height: calc(100vh - 28px); }
+    .mob-toggles {
+      display: none; position: fixed; bottom: 14px; left: 12px; right: 12px; z-index: 25;
+      justify-content: space-between; pointer-events: none;
+    }
+    .mob-toggles button {
+      pointer-events: auto; background: rgba(20, 83, 45, 0.92); color: #fff;
+      border: 1px solid rgba(255,255,255,0.25); border-radius: 999px;
+      padding: 9px 14px; font-size: 12.5px; box-shadow: 0 6px 18px rgba(15,23,42,0.28);
+    }
+    .panel-close-mob { display: none; float: right; font-size: 11px; padding: 2px 8px; }
+    #loader-overlay {
+      position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px;
+      background: rgba(238, 243, 248, 0.94); color: #0f2942; font-weight: 600; font-size: 14px;
+    }
+    .spinner {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 3px solid #cbd5e1; border-top-color: #16a34a;
+      animation: htcSpin 0.8s linear infinite;
+    }
+    @keyframes htcSpin { to { transform: rotate(360deg); } }
+    #canvas-wrap, canvas { touch-action: none; }
+    @media (max-width: 768px) {
+      #topbar { padding: 0 12px; height: 48px; }
+      .brand-legal { font-size: 9.5px; }
+      .brand-title { font-size: 13px; max-width: 92vw; }
+      .brand-right { display: none; }
+      #canvas-wrap { top: 48px; }
+      .panel { display: none; width: calc(100vw - 24px); left: 12px !important; right: 12px !important; top: 58px !important; max-height: 55vh !important; z-index: 28; }
+      body.embed .panel { top: 12px !important; max-height: 60vh !important; }
+      .panel.mob-open { display: block; }
+      .panel-close-mob { display: inline-block; }
+      .mob-toggles { display: flex; }
+      .hint { display: none; }
+    }
+
+  </style>
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand-left">
+      <div class="brand-legal">CÔNG TY TNHH TÀI NGUYÊN VÀ MÔI TRƯỜNG HTC — TRÌNH XEM BIM 3D LOD 300</div>
+      <div id="hdr-title" class="brand-title">Đang tải mô hình BIM 3D...</div>
+    </div>
+    <div id="hdr-sub" class="brand-right">CÔNG TY TNHH TÀI NGUYÊN VÀ MÔI TRƯỜNG HTC — Thư viện Mẫu BIM 3D LOD 300</div>
+  </header>
+  <div id="loader-overlay"><div class="spinner"></div><div id="loader-msg">Đang tải mô hình BIM 3D...</div></div>
+
+  <aside id="panel-left" class="panel">
+    <h3>Góc Nhìn &amp; Mặt Cắt <button class="panel-close-mob" onclick="toggleMobPanel('panel-left')">Đóng</button></h3>
+    <div class="btn-grid">
+      <button id="cam-iso" class="active" onclick="setCameraPreset('iso')">Phối cảnh 3D</button>
+      <button id="cam-nw" onclick="setCameraPreset('nw')">Góc đối diện</button>
+      <button id="cam-top" onclick="setCameraPreset('top')">Mặt bằng</button>
+      <button id="cam-front" onclick="setCameraPreset('front')">Mặt đứng</button>
+      <button id="btn-wire" onclick="toggleWireframe()">Khung nét cạnh</button>
+      <button onclick="setCameraPreset('iso')">Đặt lại góc</button>
+    </div>
+    <div class="slider-box">
+      <label><span>Cắt mặt ngang (Cao độ Y)</span><span id="clip-val">Toàn bộ</span></label>
+      <input id="clip-slider" type="range" min="0" max="100" value="100" />
+    </div>
+
+    <h3>Khối Lượng Tóm Tắt (BOQ 5D)</h3>
+    <div id="boq-badges" style="margin-bottom: 10px;"></div>
+
+    <h3>Lọc Hệ Thống / Hạng Mục</h3>
+    <div class="btn-grid" style="margin-bottom:6px;">
+      <button onclick="setAllSystems(true)">Hiện tất cả</button>
+      <button onclick="setAllSystems(false)">Ẩn tất cả</button>
+    </div>
+    <div id="sys-filters"></div>
+  </aside>
+
+  <aside id="panel-right" class="panel">
+    <h3>Thông Số Đối Tượng BIM <button class="panel-close-mob" onclick="toggleMobPanel('panel-right')">Đóng</button></h3>
+    <div id="inspector-body">
+      <p style="color:#64748b;margin:4px 0;">Nhấp chuột trực tiếp vào bể, máy móc, ống nước hoặc ống gió trên mô hình 3D để xem thông số <code>HTC_Tag</code>, công suất, vật liệu và mã WBS.</p>
+    </div>
+  </aside>
+
+  <div class="mob-toggles">
+    <button onclick="toggleMobPanel('panel-left')">Điều khiển &amp; Lọc</button>
+    <button onclick="toggleMobPanel('panel-right')">Thông số BIM</button>
+  </div>
+
+  <div id="canvas-wrap"></div>
+  <div class="hint">Kéo trái: Xoay 360° • Kéo phải / Shift+Kéo: Di chuyển • Cuộn chuột: Thu phóng • Nhấp trái: Xem thông số BIM</div>
+
+  <script src="./three.min.js"></script>
+  <script>
+    window.toggleMobPanel = function(id) {
+      ['panel-left', 'panel-right'].forEach((pid) => {
+        const el = document.getElementById(pid);
+        if (!el) return;
+        if (pid === id) el.classList.toggle('mob-open');
+        else el.classList.remove('mob-open');
+      });
+    };
+    
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('embed') === '1') document.body.classList.add('embed');
+    function escapeHtml(s) {
+      return String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    }
+    function renderBoqBadges(scene) {
+      const m = scene.boq_metrics || {};
+      let btct = 0;
+      (m.structural_boq || []).forEach((r) => {
+        if (String(r.type || '').toUpperCase().indexOf('FRP') === -1) btct += Number(r.volume_m3 || 0);
+      });
+      let pipeM = 0, ductM = 0, ductKg = 0;
+      (m.mep_linear_boq || []).forEach((r) => {
+        const cat = String(r.category || '');
+        if (cat.indexOf('Pipe') !== -1) pipeM += Number(r.total_length_m || 0);
+        else if (cat.indexOf('Duct') !== -1) {
+          ductM += Number(r.total_length_m || 0);
+          ductKg += Number(r.weight_kg || 0);
+        }
+      });
+      const rows = [
+        ['Cấu kiện 3D', String(Number(scene.object_count || 0))],
+        ['Tam giác WebGL', Number(scene.triangle_count || 0).toLocaleString('en-US')],
+        ['BTCT (m³)', btct.toFixed(2)],
+        ['Ống công nghệ (md)', pipeM.toFixed(2)],
+      ];
+      if (ductM > 0 || ductKg > 0) rows.push(['Ống gió XLKT', ductM.toFixed(1) + ' md | ' + ductKg.toFixed(1) + ' kg']);
+      document.getElementById('boq-badges').innerHTML = rows.map(
+        (kv) => "<div class='stat-row'><span>" + escapeHtml(kv[0]) + "</span><strong>" + escapeHtml(kv[1]) + "</strong></div>"
+      ).join('');
+    }
+
+    function initHtcViewer(HTC_SCENE) {
+    const wrap = document.getElementById('canvas-wrap');
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    renderer.localClippingEnabled = true;
+    wrap.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xeef3f8);
+
+    const camera = new THREE.PerspectiveCamera(42, wrap.clientWidth / Math.max(1, wrap.clientHeight), 0.1, 2000);
+
+    // Studio Lighting
+    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+    const hemi = new THREE.HemisphereLight(0xf8fafc, 0x94a3b8, 0.55);
+    hemi.position.set(0, 60, 0);
+    scene.add(hemi);
+    const dir1 = new THREE.DirectionalLight(0xffffff, 0.85);
+    dir1.position.set(35, 65, 40);
+    scene.add(dir1);
+    const dir2 = new THREE.DirectionalLight(0xdbeafe, 0.40);
+    dir2.position.set(-40, 35, -30);
+    scene.add(dir2);
+
+    const b = HTC_SCENE.bounds || { minX: -10, minY: -3, minZ: -10, maxX: 10, maxY: 6, maxZ: 10 };
+    const center = new THREE.Vector3((b.minX + b.maxX) * 0.5, (b.minY + b.maxY) * 0.5, (b.minZ + b.maxZ) * 0.5);
+    const spanX = Math.max(2, b.maxX - b.minX);
+    const spanY = Math.max(2, b.maxY - b.minY);
+    const spanZ = Math.max(2, b.maxZ - b.minZ);
+    const maxSpan = Math.max(spanX, spanY, spanZ);
+    const sphereR = Math.sqrt(spanX * spanX + spanY * spanY + spanZ * spanZ) * 0.5;
+    const halfFovRad = (camera.fov * 0.5) * Math.PI / 180;
+    const fitDist = (sphereR / Math.sin(halfFovRad)) * 1.18;
+
+    const gridSize = Math.ceil(maxSpan * 1.6 / 5) * 5;
+    const grid = new THREE.GridHelper(gridSize, Math.min(40, Math.max(10, Math.round(gridSize / 2))), 0x94a3b8, 0xcbd5e1);
+    grid.position.set(center.x, b.minY - 0.05, center.z);
+    scene.add(grid);
+
+    const clipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), b.maxY + 5);
+    const meshList = [];
+    const edgeList = [];
+    const systemGroups = {};
+    let wireMode = false;
+    let selectedMesh = null;
+    let selectedOrigEmissive = null;
+
+    (HTC_SCENE.objects || []).forEach((obj) => {
+      const pos = new Float32Array(obj.positions || []);
+      const idx = obj.indices || [];
+      if (pos.length < 9 || idx.length < 3) return;
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      geo.setIndex(idx);
+      geo.computeVertexNormals();
+
+      const col = new THREE.Color(obj.color_hex || '#7d8a97');
+      const alpha = typeof obj.opacity === 'number' ? obj.opacity : 1.0;
+      const mat = new THREE.MeshStandardMaterial({
+        color: col,
+        roughness: 0.48,
+        metalness: 0.14,
+        transparent: alpha < 0.99,
+        opacity: alpha,
+        side: THREE.DoubleSide,
+        clippingPlanes: [clipPlane],
+        clipShadows: true,
+      });
+
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.userData = obj;
+      scene.add(mesh);
+      meshList.push(mesh);
+
+      const edges = new THREE.LineSegments(
+        new THREE.EdgesGeometry(geo, 32),
+        new THREE.LineBasicMaterial({ color: 0x1e293b, transparent: true, opacity: 0.22 })
+      );
+      edges.visible = false;
+      mesh.add(edges);
+      edgeList.push(edges);
+
+      const sysKey = obj.system || obj.category || 'Khác';
+      if (!systemGroups[sysKey]) {
+        systemGroups[sysKey] = { color: obj.color_hex || '#7d8a97', meshes: [], visible: true };
+      }
+      systemGroups[sysKey].meshes.push(mesh);
+    });
+
+    const filterHost = document.getElementById('sys-filters');
+    Object.keys(systemGroups).sort().forEach((sysKey) => {
+      const grp = systemGroups[sysKey];
+      const lbl = document.createElement('label');
+      lbl.className = 'sys-item';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = true;
+      cb.dataset.sys = sysKey;
+      cb.onchange = () => {
+        grp.visible = cb.checked;
+        grp.meshes.forEach((m) => { m.visible = cb.checked; });
+      };
+      const sw = document.createElement('span');
+      sw.className = 'swatch';
+      sw.style.background = grp.color;
+      const txt = document.createElement('span');
+      txt.textContent = sysKey + ' (' + grp.meshes.length + ')';
+      lbl.appendChild(cb);
+      lbl.appendChild(sw);
+      lbl.appendChild(txt);
+      filterHost.appendChild(lbl);
+    });
+
+    window.setAllSystems = function(vis) {
+      Object.values(systemGroups).forEach((g) => {
+        g.visible = vis;
+        g.meshes.forEach((m) => { m.visible = vis; });
+      });
+      filterHost.querySelectorAll('input[type=checkbox]').forEach((cb) => { cb.checked = vis; });
+    };
+
+    window.toggleWireframe = function() {
+      wireMode = !wireMode;
+      edgeList.forEach((e) => { e.visible = wireMode; });
+      document.getElementById('btn-wire').classList.toggle('active', wireMode);
+    };
+
+    const clipSlider = document.getElementById('clip-slider');
+    const clipLbl = document.getElementById('clip-val');
+    clipSlider.addEventListener('input', () => {
+      const pct = Number(clipSlider.value);
+      if (pct >= 99) {
+        clipPlane.constant = b.maxY + 5.0;
+        clipLbl.textContent = 'Toàn bộ';
+      } else {
+        const yCut = b.minY + (b.maxY - b.minY + 0.5) * (pct / 100.0);
+        clipPlane.constant = yCut;
+        clipLbl.textContent = yCut.toFixed(1) + ' m';
+      }
+    });
+
+    const orbit = {
+      target: center.clone(),
+      radius: fitDist,
+      theta: Math.PI * 0.25,
+      phi: Math.PI * 0.36,
+    };
+
+    function updateCamera() {
+      const sinPhi = Math.sin(orbit.phi);
+      camera.position.set(
+        orbit.target.x + orbit.radius * sinPhi * Math.sin(orbit.theta),
+        orbit.target.y + orbit.radius * Math.cos(orbit.phi),
+        orbit.target.z + orbit.radius * sinPhi * Math.cos(orbit.theta)
+      );
+      camera.lookAt(orbit.target);
+    }
+    updateCamera();
+
+    window.setCameraPreset = function(mode) {
+      orbit.target.copy(center);
+      ['cam-iso','cam-nw','cam-top','cam-front'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('active');
+      });
+      if (mode === 'iso') {
+        orbit.theta = Math.PI * 0.25;
+        orbit.phi = Math.PI * 0.36;
+        orbit.radius = fitDist;
+        document.getElementById('cam-iso').classList.add('active');
+      } else if (mode === 'nw') {
+        orbit.theta = -Math.PI * 0.75;
+        orbit.phi = Math.PI * 0.36;
+        orbit.radius = fitDist;
+        document.getElementById('cam-nw').classList.add('active');
+      } else if (mode === 'top') {
+        orbit.theta = 0;
+        orbit.phi = 0.04;
+        orbit.radius = fitDist * 1.05;
+        document.getElementById('cam-top').classList.add('active');
+      } else if (mode === 'front') {
+        orbit.theta = 0;
+        orbit.phi = Math.PI * 0.49;
+        orbit.radius = fitDist;
+        document.getElementById('cam-front').classList.add('active');
+      }
+      updateCamera();
+    };
+
+    let dragMode = null;
+    let lastX = 0, lastY = 0, downX = 0, downY = 0;
+    const dom = renderer.domElement;
+    dom.addEventListener('contextmenu', (e) => e.preventDefault());
+    dom.addEventListener('mousedown', (e) => {
+      downX = e.clientX; downY = e.clientY;
+      lastX = e.clientX; lastY = e.clientY;
+      dragMode = (e.button === 2 || e.shiftKey) ? 'pan' : 'orbit';
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!dragMode) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      if (dragMode === 'orbit') {
+        orbit.theta -= dx * 0.007;
+        orbit.phi = Math.max(0.03, Math.min(Math.PI * 0.495, orbit.phi - dy * 0.007));
+      } else {
+        const panScale = orbit.radius * 0.0014;
+        const right = new THREE.Vector3(Math.cos(orbit.theta), 0, -Math.sin(orbit.theta));
+        const up = new THREE.Vector3(0, 1, 0);
+        orbit.target.addScaledVector(right, -dx * panScale);
+        orbit.target.addScaledVector(up, dy * panScale);
+      }
+      updateCamera();
+    });
+    window.addEventListener('mouseup', (e) => {
+      const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
+      if (dragMode === 'orbit' && moved < 5) inspectAt(e.clientX, e.clientY);
+      dragMode = null;
+    });
+    dom.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      orbit.radius = Math.max(1.5, Math.min(maxSpan * 6, orbit.radius * (e.deltaY > 0 ? 1.12 : 0.89)));
+      updateCamera();
+    }, { passive: false });
+
+    let touchDist = 0, touchStartX = 0, touchStartY = 0, touchMoved = 0;
+    dom.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        lastX = touchStartX = e.touches[0].clientX;
+        lastY = touchStartY = e.touches[0].clientY;
+        touchMoved = 0;
+        dragMode = 'orbit';
+      } else if (e.touches.length === 2) {
+        touchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        dragMode = 'pinch';
+        touchMoved = 99;
+      }
+    }, { passive: true });
+    dom.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 1 && dragMode === 'orbit') {
+        const dx = e.touches[0].clientX - lastX;
+        const dy = e.touches[0].clientY - lastY;
+        touchMoved += Math.hypot(dx, dy);
+        lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
+        orbit.theta -= dx * 0.008;
+        orbit.phi = Math.max(0.03, Math.min(Math.PI * 0.495, orbit.phi - dy * 0.008));
+        updateCamera();
+      } else if (e.touches.length === 2 && dragMode === 'pinch') {
+        const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        if (touchDist > 0) {
+          orbit.radius = Math.max(1.5, Math.min(maxSpan * 6, orbit.radius * (touchDist / d)));
+          updateCamera();
+        }
+        touchDist = d;
+      }
+    }, { passive: true });
+    dom.addEventListener('touchend', (e) => {
+      if (dragMode === 'orbit' && touchMoved < 8 && e.changedTouches.length === 1) {
+        inspectAt(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+      }
+      if (e.touches.length === 0) dragMode = null;
+    }, { passive: true });
+
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    }
+    function inspectAt(clientX, clientY) {
+      const rect = dom.getBoundingClientRect();
+      pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(meshList.filter((m) => m.visible), false);
+      if (selectedMesh) {
+        selectedMesh.material.emissive.copy(selectedOrigEmissive);
+        selectedMesh = null;
+      }
+      const body = document.getElementById('inspector-body');
+      if (!hits.length) {
+        body.innerHTML = '<p style="color:#64748b;margin:4px 0;">Nhấp chuột trực tiếp vào cấu kiện 3D để xem thông số BIM.</p>';
+        return;
+      }
+      selectedMesh = hits[0].object;
+      selectedOrigEmissive = selectedMesh.material.emissive.clone();
+      selectedMesh.material.emissive.setHex(0x0ea5e9);
+
+      const d = selectedMesh.userData || {};
+      const p = d.props || {};
+      const pairs = [
+        ['HTC_Tag', p.HTC_Tag || '-'],
+        ['Hạng mục VN', p.HTC_Category_VN || d.category || '-'],
+        ['Hệ thống', d.system || '-'],
+        ['Family / Type', (d.family || '') + ' / ' + (d.type || '')],
+        ['Thông số KT', p.HTC_Capacity_Spec || '-'],
+        ['Vật liệu', p.HTC_Material_Spec || '-'],
+        ['Công suất (kW)', p.HTC_Power_kW != null ? p.HTC_Power_kW : '-'],
+        ['Khối lượng (kg)', p.HTC_Weight_kg != null ? p.HTC_Weight_kg : '-'],
+        ['Mã WBS BOQ', p.HTC_WBS_Code || '-'],
+        ['Chế độ VH', p.HTC_Operating_Mode || '-'],
+        ['Xuất xứ / Hãng', p.HTC_Origin_Brand || '-'],
+        ['Revit ID', d.element_id || '-'],
+      ];
+      body.innerHTML = '<table class="prop-table">' + pairs.map((kv) =>
+        '<tr><td>' + esc(kv[0]) + '</td><td>' + esc(kv[1]) + '</td></tr>'
+      ).join('') + '</table>';
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = wrap.clientWidth / Math.max(1, wrap.clientHeight);
+      camera.updateProjectionMatrix();
+      renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    });
+
+    (function animate() {
+      requestAnimationFrame(animate);
+      renderer.render(scene, camera);
+    })();
+    }
+    
+    (async function bootSharedViewer() {
+      const overlay = document.getElementById('loader-overlay');
+      const msg = document.getElementById('loader-msg');
+      const code = (params.get('code') || '').trim().toUpperCase();
+      if (!/^HTC-TPL-(WT|AIR)-(0[1-9]|1[0-3])$/.test(code)) {
+        msg.textContent = 'Mã mô hình không hợp lệ hoặc chưa được chọn.';
+        return;
+      }
+      try {
+        const resp = await fetch('./scenes/' + code + '.scene.gzbin');
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        let sceneObj;
+        if (typeof DecompressionStream === 'function' && resp.body) {
+          const decomp = resp.body.pipeThrough(new DecompressionStream('gzip'));
+          sceneObj = await new Response(decomp).json();
+        } else {
+          throw new Error('Trình duyệt không hỗ trợ DecompressionStream gzip.');
+        }
+        const titleTxt = code + ' — ' + (sceneObj.project_name_vn || 'Mô hình BIM 3D LOD 300');
+        document.title = titleTxt + ' — CÔNG TY TNHH TÀI NGUYÊN VÀ MÔI TRƯỜNG HTC';
+        document.getElementById('hdr-title').textContent = titleTxt;
+        renderBoqBadges(sceneObj);
+        initHtcViewer(sceneObj);
+        if (overlay) overlay.style.display = 'none';
+      } catch (err) {
+        msg.textContent = 'Không thể tải mô hình 3D (' + code + '): ' + (err && err.message ? err.message : err);
+      }
+    })();
+
+  </script>
+</body>
+</html>

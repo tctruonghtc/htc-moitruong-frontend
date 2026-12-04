@@ -8,6 +8,7 @@ import { Menu, X, Phone } from "lucide-react";
 const navItems = [
   { href: "/", label: "Trang chủ" },
   { href: "/dich-vu", label: "Dịch vụ" },
+  { href: "/thu-vien-3d", label: "Thư viện 3D" },
   { href: "/gioi-thieu", label: "Về chúng tôi" },
   { href: "/#news", label: "Tin tức" },
   { href: "/lien-he", label: "Liên hệ" },

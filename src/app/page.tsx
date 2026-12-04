@@ -1,4 +1,4 @@
-import { ArrowRight, Leaf, Droplets, Map, ShieldCheck, ChevronRight, Calendar } from "lucide-react";
+import { ArrowRight, Leaf, Droplets, Map, ShieldCheck, ChevronRight, Calendar, Box } from "lucide-react";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -71,7 +71,7 @@ export default async function Home() {
               {siteConfig.legalName} cung cấp dịch vụ trọn gói từ tư vấn pháp lý, lập hồ sơ đến triển khai hệ thống bảo vệ môi trường cho doanh nghiệp của bạn.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-4">
               <Link
                 href="/dich-vu"
                 className="group flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-500 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 hover:shadow-xl hover:shadow-brand-500/40"
@@ -80,8 +80,15 @@ export default async function Home() {
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
+                href="/thu-vien-3d"
+                className="group flex items-center justify-center gap-2 bg-accent-600/90 hover:bg-accent-500 text-white px-7 py-4 rounded-full text-lg font-semibold transition-all duration-300 hover:shadow-xl hover:shadow-accent-500/30"
+              >
+                <Box className="w-5 h-5" />
+                Thư viện 3D BIM
+              </Link>
+              <Link
                 href="/lien-he"
-                className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/20 px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300"
+                className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/20 px-7 py-4 rounded-full text-lg font-semibold transition-all duration-300"
               >
                 Liên hệ Chuyên gia
               </Link>
@@ -129,6 +136,58 @@ export default async function Home() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* 3D BIM SHOWROOM TEASER */}
+      <section className="py-16 bg-white border-y border-slate-100">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="bg-gradient-to-br from-slate-900 via-brand-900 to-accent-900 rounded-3xl p-8 md:p-12 text-white grid lg:grid-cols-2 gap-8 items-center shadow-xl">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-brand-100 text-xs font-bold uppercase tracking-wider mb-4">
+                BIM 3D LOD 300 · Không xung đột MEP
+              </div>
+              <h2 className="text-2xl md:text-4xl font-bold mb-4 leading-tight">
+                Thư viện 26 Mẫu Công trình 3D Xử lý Nước thải &amp; Khí thải
+              </h2>
+              <p className="text-slate-200 leading-relaxed mb-6">
+                Xoay 360° trực tiếp trên trình duyệt mô hình 3D thực tế của 13 ngành công nghiệp trọng điểm: Y tế, Đô thị, Thủy sản, Dệt nhuộm, Xi măng, Luyện thép, Hóa chất, Chế biến gỗ...
+              </p>
+              <Link
+                href="/thu-vien-3d"
+                className="inline-flex items-center gap-2 bg-white text-brand-900 hover:bg-brand-50 px-6 py-3.5 rounded-full font-bold transition-all shadow-lg"
+              >
+                <Box className="w-5 h-5" />
+                Mở Thư viện 3D Tương tác
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+            <div className="grid grid-cols-3 gap-3">
+              {[
+                { code: "HTC-TPL-WT-05", label: "XLNT Dệt nhuộm" },
+                { code: "HTC-TPL-AIR-08", label: "XLKT Xi măng" },
+                { code: "HTC-TPL-WT-07", label: "XLNT Thép" },
+              ].map((item) => (
+                <Link
+                  key={item.code}
+                  href={`/thu-vien-3d?model=${item.code}`}
+                  className="group rounded-2xl overflow-hidden bg-slate-800/80 border border-white/15 hover:border-accent-400 transition-all"
+                >
+                  <div className="aspect-[4/3] overflow-hidden bg-slate-950">
+                    <img
+                      src={`/thu-vien-3d/thumbs/${item.code}.webp`}
+                      alt={item.label}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="p-2.5 text-center text-xs font-semibold text-slate-100 truncate">
+                    {item.label}
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>

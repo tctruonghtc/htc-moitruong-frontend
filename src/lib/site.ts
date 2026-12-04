@@ -6,6 +6,7 @@ export const siteConfig = {
   phone: "0965.151.040",
   phoneTel: "0965151040",
   zalo: "https://zalo.me/0965151040",
+  email: "moitruonghtc@gmail.com",
   address:
     "Số 842/31/2/3 Nguyễn Thị Minh Khai, P. Tân Đông Hiệp, TP. Hồ Chí Minh",
   description:

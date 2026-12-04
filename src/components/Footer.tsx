@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Leaf, Phone, MapPin } from "lucide-react";
+import { Leaf, Phone, MapPin, Mail } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -30,6 +30,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/thu-vien-3d" className="hover:text-brand-400 transition-colors">
+                  Thư viện 3D BIM
+                </Link>
+              </li>
+              <li>
                 <Link href="/#news" className="hover:text-brand-400 transition-colors">
                   Tin tức
                 </Link>
@@ -53,6 +58,12 @@ export default function Footer() {
                 <Phone className="w-4 h-4 text-brand-500 shrink-0" />
                 <a href="tel:0965151040" className="hover:text-brand-400 transition-colors">
                   0965.151.040
+                </a>
+              </li>
+              <li className="flex items-center gap-2">
+                <Mail className="w-4 h-4 text-brand-500 shrink-0" />
+                <a href="mailto:moitruonghtc@gmail.com" className="hover:text-brand-400 transition-colors">
+                  moitruonghtc@gmail.com
                 </a>
               </li>
             </ul>
