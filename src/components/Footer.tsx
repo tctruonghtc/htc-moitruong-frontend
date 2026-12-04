@@ -30,6 +30,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <a href="/tracuu" className="hover:text-brand-400 transition-colors">
+                  Tra cứu hồ sơ môi trường
+                </a>
+              </li>
+              <li>
                 <Link href="/thu-vien-3d" className="hover:text-brand-400 transition-colors">
                   Thư viện 3D BIM
                 </Link>

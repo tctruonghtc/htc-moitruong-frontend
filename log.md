@@ -72,3 +72,8 @@ Format: `## [YYYY-MM-DD] <action> | <title>`
 
 - Bổ sung asset tĩnh nén `.scene.gzbin` (~8,72 MB tổng), `three.min.js` & `viewer.html` dùng chung tại `public/thu-vien-3d/`.
 - Tạo route `/thu-vien-3d`, `src/components/BimShowroomClient.tsx`, `src/data/bim-models.ts`, cập nhật Header/Footer/Trang chủ/Liên hệ/Sitemap và ghi nhận `moitruonghtc@gmail.com` + `0965.151.040`.
+
+## [2026-12-04] feat | Tích hợp Multi-Zone Tra cứu Loại hình Hồ sơ Môi trường (/tracuu)
+
+- Cấu hình Vercel Rewrites (`/tracuu`, `/tracuu/:path*`, `/api/tracuu/:path*`) tới `https://tracuu-app.moitruonghtc.com`.
+- Cập nhật Header, Footer, `sitemap.ts` và bổ sung ảnh dự phòng `public/vietqr-truong.jpg`.

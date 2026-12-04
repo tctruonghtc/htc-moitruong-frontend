@@ -5,9 +5,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { Menu, X, Phone } from "lucide-react";
 
-const navItems = [
+const navItems: Array<{ href: string; label: string; externalZone?: boolean }> = [
   { href: "/", label: "Trang chủ" },
   { href: "/dich-vu", label: "Dịch vụ" },
+  { href: "/tracuu", label: "Tra cứu Hồ sơ", externalZone: true },
   { href: "/thu-vien-3d", label: "Thư viện 3D" },
   { href: "/gioi-thieu", label: "Về chúng tôi" },
   { href: "/#news", label: "Tin tức" },
@@ -35,15 +36,25 @@ export default function Header() {
         </Link>
 
         <nav className="hidden md:flex items-center gap-8 font-medium text-slate-700">
-          {navItems.map((item) => (
-            <Link
-              key={item.href + item.label}
-              href={item.href}
-              className="hover:text-brand-600 transition-colors"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {navItems.map((item) =>
+            item.externalZone ? (
+              <a
+                key={item.href + item.label}
+                href={item.href}
+                className="hover:text-brand-600 transition-colors"
+              >
+                {item.label}
+              </a>
+            ) : (
+              <Link
+                key={item.href + item.label}
+                href={item.href}
+                className="hover:text-brand-600 transition-colors"
+              >
+                {item.label}
+              </Link>
+            )
+          )}
         </nav>
 
         <div className="flex items-center gap-3">
@@ -74,16 +85,27 @@ export default function Header() {
         }`}
       >
         <nav className="px-6 py-4 flex flex-col gap-1">
-          {navItems.map((item) => (
-            <Link
-              key={"m-" + item.href + item.label}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className="py-3 px-3 rounded-xl font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-colors"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {navItems.map((item) =>
+            item.externalZone ? (
+              <a
+                key={"m-" + item.href + item.label}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="py-3 px-3 rounded-xl font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-colors"
+              >
+                {item.label}
+              </a>
+            ) : (
+              <Link
+                key={"m-" + item.href + item.label}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="py-3 px-3 rounded-xl font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-colors"
+              >
+                {item.label}
+              </Link>
+            )
+          )}
           <a
             href="tel:0965151040"
             onClick={() => setOpen(false)}
