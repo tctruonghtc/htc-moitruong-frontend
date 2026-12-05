@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
+import { isNavPaused } from "@/lib/nav-pause";
 import {
   GRID_N,
   GRID_S,
@@ -544,7 +545,9 @@ export default function River3dChannelView({
         const skyNight = new THREE.Color(0x0d1d30);
         const skyDawn = new THREE.Color(0x1e3a5f);
         let lastTagMs = 0;
+        let lastTagSig = "";
         let lastAnimMs = performance.now();
+        let lastFrameObj: RiverFrame | null = null;
 
         const copyVertCol = (
           gridIdx: number,
@@ -559,81 +562,93 @@ export default function River3dChannelView({
 
         const animate = (nowMs: number) => {
           if (disposed || !renderer) return;
+          if (
+            (typeof document !== "undefined" && document.hidden) ||
+            isNavPaused()
+          ) {
+            lastAnimMs = nowMs;
+            rafId = requestAnimationFrame(animate);
+            return;
+          }
           try {
             const dt = Math.max(0, Math.min(0.05, (nowMs - lastAnimMs) / 1000));
             lastAnimMs = nowMs;
             const cur = frameRef.current;
 
-            const h = cur.hour;
-            const dl = Math.max(0, Math.sin(((h - 5.5) / 13) * Math.PI));
-            if (h >= 5 && h <= 18.5) {
-              scene.background.lerpColors(skyDawn, skyDay, dl);
-              ambient.intensity = 0.72 + 0.3 * dl;
-              sun.intensity = 0.65 + 0.4 * dl;
-            } else {
-              scene.background.copy(skyNight);
-              ambient.intensity = 0.65;
-              sun.intensity = 0.55;
-            }
+            if (cur !== lastFrameObj) {
+              lastFrameObj = cur;
 
-            // Toggle outfall vs multi-port diffuser hardware
-            const isDiff = cur.params.dischargeMode === "diffuser";
-            bankPipeGroup.visible = !isDiff;
-            diffuserGroup.visible = isDiff;
-
-            // Update 2D curvilinear vertex colors from the 88x17 grid
-            const denom = Math.max(1e-6, cur.limitConc - cur.bgConc);
-            const gArr = cur.grid;
-            for (let idx = 0; idx < GRID_S * GRID_N; idx++) {
-              const ratio = (gArr[idx] - cur.bgConc) / denom;
-              const rgb = ratioToRgb(ratio);
-              const off = idx * 3;
-              vertRgb[off] = rgb[0];
-              vertRgb[off + 1] = rgb[1];
-              vertRgb[off + 2] = rgb[2];
-            }
-
-            let cPtr = 0;
-            for (let i = 0; i < CELLS_S; i++) {
-              const r0 = i * GRID_N;
-              const r1 = (i + 1) * GRID_N;
-              for (let j = 0; j < CELLS_N; j++) {
-                const i00 = r0 + j;
-                const i10 = r1 + j;
-                const i01 = r0 + j + 1;
-                const i11 = r1 + j + 1;
-                copyVertCol(i00, riverCol, cPtr);
-                copyVertCol(i10, riverCol, cPtr + 3);
-                copyVertCol(i01, riverCol, cPtr + 6);
-                copyVertCol(i10, riverCol, cPtr + 9);
-                copyVertCol(i11, riverCol, cPtr + 12);
-                copyVertCol(i01, riverCol, cPtr + 15);
-                cPtr += 18;
+              const h = cur.hour;
+              const dl = Math.max(0, Math.sin(((h - 5.5) / 13) * Math.PI));
+              if (h >= 5 && h <= 18.5) {
+                scene.background.lerpColors(skyDawn, skyDay, dl);
+                ambient.intensity = 0.72 + 0.3 * dl;
+                sun.intensity = 0.65 + 0.4 * dl;
+              } else {
+                scene.background.copy(skyNight);
+                ambient.intensity = 0.65;
+                sun.intensity = 0.55;
               }
-            }
-            riverColAttr.needsUpdate = true;
 
-            const bHex =
-              cur.maxConc > cur.limitConc
-                ? 0xef4444
-                : cur.maxConc > cur.bgConc + 0.72 * denom
-                ? 0xf59e0b
-                : 0x22c55e;
-            beaconMat.color?.setHex(bHex);
-            beaconMat.emissive?.setHex(bHex);
+              // Toggle outfall vs multi-port diffuser hardware
+              const isDiff = cur.params.dischargeMode === "diffuser";
+              bankPipeGroup.visible = !isDiff;
+              diffuserGroup.visible = isDiff;
 
-            cur.stations.forEach((st, idx) => {
-              const so = stationObjects[idx];
-              if (!so) return;
-              const hex =
-                st.status === "VUOT"
+              // Update 2D curvilinear vertex colors from the 88x17 grid
+              const denom = Math.max(1e-6, cur.limitConc - cur.bgConc);
+              const gArr = cur.grid;
+              for (let idx = 0; idx < GRID_S * GRID_N; idx++) {
+                const ratio = (gArr[idx] - cur.bgConc) / denom;
+                const rgb = ratioToRgb(ratio);
+                const off = idx * 3;
+                vertRgb[off] = rgb[0];
+                vertRgb[off + 1] = rgb[1];
+                vertRgb[off + 2] = rgb[2];
+              }
+
+              let cPtr = 0;
+              for (let i = 0; i < CELLS_S; i++) {
+                const r0 = i * GRID_N;
+                const r1 = (i + 1) * GRID_N;
+                for (let j = 0; j < CELLS_N; j++) {
+                  const i00 = r0 + j;
+                  const i10 = r1 + j;
+                  const i01 = r0 + j + 1;
+                  const i11 = r1 + j + 1;
+                  copyVertCol(i00, riverCol, cPtr);
+                  copyVertCol(i10, riverCol, cPtr + 3);
+                  copyVertCol(i01, riverCol, cPtr + 6);
+                  copyVertCol(i10, riverCol, cPtr + 9);
+                  copyVertCol(i11, riverCol, cPtr + 12);
+                  copyVertCol(i01, riverCol, cPtr + 15);
+                  cPtr += 18;
+                }
+              }
+              riverColAttr.needsUpdate = true;
+
+              const bHex =
+                cur.maxConc > cur.limitConc
                   ? 0xef4444
-                  : st.status === "CANH_BAO"
+                  : cur.maxConc > cur.bgConc + 0.72 * denom
                   ? 0xf59e0b
-                  : 0x34d399;
-              so.ringMat.color?.setHex(hex);
-              so.buoyMat.color?.setHex(hex);
-            });
+                  : 0x22c55e;
+              beaconMat.color?.setHex(bHex);
+              beaconMat.emissive?.setHex(bHex);
+
+              cur.stations.forEach((st, idx) => {
+                const so = stationObjects[idx];
+                if (!so) return;
+                const hex =
+                  st.status === "VUOT"
+                    ? 0xef4444
+                    : st.status === "CANH_BAO"
+                    ? 0xf59e0b
+                    : 0x34d399;
+                so.ringMat.color?.setHex(hex);
+                so.buoyMat.color?.setHex(hex);
+              });
+            }
 
             // Animate flow particles with parabolic bank-friction shear
             for (let i = 0; i < F_COUNT; i++) {
@@ -662,7 +677,7 @@ export default function River3dChannelView({
 
             renderer.render(scene, camera);
 
-            if (nowMs - lastTagMs > 60) {
+            if (nowMs - lastTagMs >= 110) {
               lastTagMs = nowMs;
               const nextTags: ProjectedStationTag[] = stationObjects.map(
                 (so, idx) => {
@@ -688,7 +703,18 @@ export default function River3dChannelView({
                   };
                 }
               );
-              setTags(nextTags);
+              const sig = nextTags
+                .map(
+                  (t) =>
+                    `${t.id}:${t.visible ? 1 : 0}:${Math.round(t.leftPct * 2)},${Math.round(t.topPct * 2)}:${t.status}:${t.subText}`
+                )
+                .join("|");
+              if (sig !== lastTagSig) {
+                lastTagSig = sig;
+                startTransition(() => {
+                  setTags(nextTags);
+                });
+              }
             }
 
             rafId = requestAnimationFrame(animate);

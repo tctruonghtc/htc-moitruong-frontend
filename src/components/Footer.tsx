@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Leaf, Phone, MapPin, Mail } from "lucide-react";
+import EmailActionLink from "@/components/EmailActionLink";
+import { siteConfig } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -72,9 +74,9 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-brand-500 shrink-0" />
-                <a href="mailto:moitruonghtc@gmail.com" className="hover:text-brand-400 transition-colors">
-                  moitruonghtc@gmail.com
-                </a>
+                <EmailActionLink email={siteConfig.email} className="hover:text-brand-400 transition-colors">
+                  {siteConfig.email}
+                </EmailActionLink>
               </li>
             </ul>
           </div>

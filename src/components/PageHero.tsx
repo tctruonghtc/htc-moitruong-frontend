@@ -34,15 +34,26 @@ export default function PageHero({
         {description && (
           <p className="text-lg text-slate-300 max-w-2xl leading-relaxed mb-8">{description}</p>
         )}
-        {ctaHref && ctaLabel && (
-          <Link
-            href={ctaHref}
-            className="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-500 text-white px-6 py-3 rounded-full font-semibold transition-all hover:shadow-lg hover:shadow-brand-500/30"
-          >
-            {ctaLabel}
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        )}
+        {ctaHref && ctaLabel && (() => {
+          const isNativeHref =
+            ctaHref.startsWith("tel:") ||
+            ctaHref.startsWith("mailto:") ||
+            ctaHref.startsWith("#") ||
+            ctaHref.startsWith("http");
+          const cls =
+            "inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-500 text-white px-6 py-3 rounded-full font-semibold transition-all hover:shadow-lg hover:shadow-brand-500/30";
+          return isNativeHref ? (
+            <a href={ctaHref} className={cls}>
+              {ctaLabel}
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          ) : (
+            <Link href={ctaHref} className={cls}>
+              {ctaLabel}
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          );
+        })()}
       </div>
     </section>
   );

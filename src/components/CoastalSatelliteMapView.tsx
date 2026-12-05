@@ -596,10 +596,10 @@ export default function CoastalSatelliteMapView({
       return;
     }
 
-    const stateKey = `${frame.scenarioId}|${frame.activeSigma}|${frame.params.riverRunoffM3s}|${frame.params.windSpeedMs}|${frame.params.windFromDeg}|${frame.params.tideRegime}|${frame.params.khM2s}|${frame.params.oilMassTons}|${frame.params.deltaTDischargeC}`;
+    const stateKey = `${frame.scenarioId}|${frame.activeSigma}|${frame.params.riverRunoffM3s}|${frame.params.windSpeedMs}|${frame.params.windFromDeg}|${frame.params.tideRegime}|${frame.params.khM2s}|${frame.params.oilMassTons}|${frame.params.deltaTDischargeC}|${selectedReceptorId}`;
     const now = performance.now();
     const forceUpdate = stateKey !== lastStateKeyRef.current;
-    if (!forceUpdate && now - lastOverlayMsRef.current < 90) {
+    if (!forceUpdate && now - lastOverlayMsRef.current < 110) {
       return;
     }
     lastStateKeyRef.current = stateKey;
@@ -644,7 +644,7 @@ export default function CoastalSatelliteMapView({
   }
 
   return (
-    <div className="relative w-full h-full min-h-[340px] bg-slate-900 rounded-xl overflow-hidden border border-slate-700/80">
+    <div className="relative isolate z-0 w-full h-full min-h-[340px] bg-slate-900 rounded-xl overflow-hidden border border-slate-700/80">
       <style>{`
         .htc-coastal-tooltip {
           background: rgba(15, 23, 42, 0.92) !important;

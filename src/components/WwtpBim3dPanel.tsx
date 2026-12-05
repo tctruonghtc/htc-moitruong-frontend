@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Box, ExternalLink, Layers, Scissors, X } from "lucide-react";
+import { isNavPaused } from "@/lib/nav-pause";
 import {
   WWTP_BIM_PRESETS,
   type WwtpBimCode,
@@ -875,6 +876,7 @@ export default function WwtpBim3dPanel({
 
         let lastTickMs = performance.now();
         let lastTagSyncMs = 0;
+        let lastTagSig = "";
         let lastFrameApplied: WwtpFrame | null = null;
         let lastSelectedApplied: WwtpTankId | null = null;
         let lastWireApplied = wireModeRef.current;
@@ -972,8 +974,8 @@ export default function WwtpBim3dPanel({
             bAttr.needsUpdate = true;
           }
 
-          // Throttle DOM label projection to ~12 FPS
-          if (nowMs - lastTagSyncMs >= 80) {
+          // Throttle DOM label projection to ~9 FPS and skip unchanged updates
+          if (nowMs - lastTagSyncMs >= 110) {
             lastTagSyncMs = nowMs;
             const nextTags: ProjectedTankTag[] = cavities.map((cav) => {
               const tSnap = curFrame.tanks.find((t) => t.id === cav.id);
@@ -1016,12 +1018,31 @@ export default function WwtpBim3dPanel({
                 visible,
               };
             });
-            setTankTags(nextTags);
+            const sig = nextTags
+              .map(
+                (t) =>
+                  `${t.id}:${t.visible ? 1 : 0}:${Math.round(t.leftPct * 2)},${Math.round(t.topPct * 2)}:${t.isExceeded ? 1 : 0}:${t.metricText}`
+              )
+              .join("|");
+            if (sig !== lastTagSig) {
+              lastTagSig = sig;
+              startTransition(() => {
+                setTankTags(nextTags);
+              });
+            }
           }
         };
 
         const renderLoop = (nowMs: number) => {
           if (disposed) return;
+          if (
+            (typeof document !== "undefined" && document.hidden) ||
+            isNavPaused()
+          ) {
+            lastTickMs = nowMs;
+            rafId = requestAnimationFrame(renderLoop);
+            return;
+          }
           const dt = Math.max(0, Math.min(0.05, (nowMs - lastTickMs) / 1000));
           lastTickMs = nowMs;
           syncDynamicScene(nowMs, dt);

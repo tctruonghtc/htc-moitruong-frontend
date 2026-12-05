@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { startTransition, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Activity,
@@ -24,6 +24,7 @@ import ApcdBim3dPanel from "@/components/ApcdBim3dPanel";
 import ApcdScadaCfdView, {
   type ApcdInternalView,
 } from "@/components/ApcdScadaCfdView";
+import { attachNavPauseListener, isNavPaused } from "@/lib/nav-pause";
 import {
   APCD_BIM_PRESETS,
   APCD_SCENARIOS,
@@ -141,18 +142,26 @@ export default function ApcdCompareStudio() {
       lastTickRef.current = null;
       return;
     }
+    attachNavPauseListener();
     let rafId = 0;
     const step = (now: number) => {
+      if ((typeof document !== "undefined" && document.hidden) || isNavPaused()) {
+        lastTickRef.current = null;
+        rafId = requestAnimationFrame(step);
+        return;
+      }
       if (lastTickRef.current === null) {
         lastTickRef.current = now;
       } else {
         const dt = (now - lastTickRef.current) / 1000;
-        if (dt >= 0.066) {
-          const stepDt = Math.min(0.16, dt);
+        if (dt >= 0.085) {
+          const stepDt = Math.min(0.18, dt);
           lastTickRef.current = now;
-          setHour((prev) => {
-            const next = prev + stepDt * 6.5 * speed;
-            return next >= 140 ? 0 : next;
+          startTransition(() => {
+            setHour((prev) => {
+              const next = prev + stepDt * 6.5 * speed;
+              return next >= 140 ? 0 : next;
+            });
           });
         }
       }
@@ -972,7 +981,7 @@ export default function ApcdCompareStudio() {
 
   if (isFullscreen) {
     return (
-      <div className="fixed inset-0 z-50 bg-slate-950 flex flex-col overflow-hidden">
+      <div className="fixed inset-0 z-[100] bg-slate-950 flex flex-col overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-slate-900 border-b border-slate-800 text-xs text-white">
           <div className="flex items-center gap-2">
             <Wind className="w-4 h-4 text-teal-400" />

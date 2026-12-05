@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Box, ExternalLink, Layers, Scissors, X } from "lucide-react";
+import { isNavPaused } from "@/lib/nav-pause";
 import {
   APCD_BIM_PRESETS,
   type ApcdBimCode,
@@ -735,6 +736,7 @@ export default function ApcdBim3dPanel({
 
         let lastTickMs = performance.now();
         let lastTagSyncMs = 0;
+        let lastTagSig = "";
         let lastFrameApplied: ApcdFrame | null = null;
         let lastWireApplied = wireModeRef.current;
         let lastCutApplied = cutModeRef.current;
@@ -806,8 +808,8 @@ export default function ApcdBim3dPanel({
           }
           plumeAttr.needsUpdate = true;
 
-          // Throttle 4 stage floating badges to ~12 FPS
-          if (nowMs - lastTagSyncMs >= 80) {
+          // Throttle 4 stage floating badges to ~9 FPS and skip unchanged updates
+          if (nowMs - lastTagSyncMs >= 110) {
             lastTagSyncMs = nowMs;
             const nextTags: ProjectedStageTag[] = anchors.map((anc) => {
               const stSnap = curFrame.stages.find((s) => s.id === anc.id);
@@ -832,12 +834,31 @@ export default function ApcdBim3dPanel({
                 visible,
               };
             });
-            setStageTags(nextTags);
+            const sig = nextTags
+              .map(
+                (t) =>
+                  `${t.id}:${t.visible ? 1 : 0}:${Math.round(t.leftPct * 2)},${Math.round(t.topPct * 2)}:${t.isExceeded ? 1 : 0}:${t.metricText}`
+              )
+              .join("|");
+            if (sig !== lastTagSig) {
+              lastTagSig = sig;
+              startTransition(() => {
+                setStageTags(nextTags);
+              });
+            }
           }
         };
 
         const renderLoop = (nowMs: number) => {
           if (disposed) return;
+          if (
+            (typeof document !== "undefined" && document.hidden) ||
+            isNavPaused()
+          ) {
+            lastTickMs = nowMs;
+            rafId = requestAnimationFrame(renderLoop);
+            return;
+          }
           const dt = Math.max(0, Math.min(0.05, (nowMs - lastTickMs) / 1000));
           lastTickMs = nowMs;
           syncDynamic(nowMs, dt);

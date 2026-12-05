@@ -150,8 +150,10 @@ function buildGridPxCache(w: number, h: number): GridPxCache {
 
 function renderClippedRiverOverlay(
   canvas: HTMLCanvasElement,
+  plumeCanvas: HTMLCanvasElement,
   frame: RiverFrame,
-  pxCache: GridPxCache
+  pxCache: GridPxCache,
+  plumePxCache: GridPxCache
 ): string {
   const ctx = canvas.getContext("2d");
   if (!ctx) return "";
@@ -159,11 +161,46 @@ function renderClippedRiverOverlay(
   const h = canvas.height;
   ctx.clearRect(0, 0, w, h);
 
+  const pctx = plumeCanvas.getContext("2d");
+  const pw = plumeCanvas.width;
+  const ph = plumeCanvas.height;
+
   const [[minLat, minLng], [maxLat, maxLng]] = RIVER_BOUNDS;
   const toPx = (lat: number, lng: number): [number, number] => [
     ((lng - minLng) / (maxLng - minLng)) * w,
     ((maxLat - lat) / (maxLat - minLat)) * h,
   ];
+
+  const { grid, bgConc, limitConc } = frame;
+  const denom = Math.max(1e-6, limitConc - bgConc);
+
+  if (pctx) {
+    pctx.clearRect(0, 0, pw, ph);
+    const { pxX: pX, pxY: pY } = plumePxCache;
+    for (let i = 0; i < GRID_S - 1; i++) {
+      const r0 = i * GRID_N;
+      const r1 = (i + 1) * GRID_N;
+      for (let j = 0; j < GRID_N - 1; j++) {
+        const idx00 = r0 + j;
+        const idx10 = r1 + j;
+        const idx01 = r0 + j + 1;
+        const idx11 = r1 + j + 1;
+        const avg =
+          0.25 * (grid[idx00] + grid[idx10] + grid[idx01] + grid[idx11]);
+        const ratio = (avg - bgConc) / denom;
+        if (ratio <= 0.06) continue;
+
+        pctx.fillStyle = ratioToRgba(ratio);
+        pctx.beginPath();
+        pctx.moveTo(pX[idx00], pY[idx00]);
+        pctx.lineTo(pX[idx10], pY[idx10]);
+        pctx.lineTo(pX[idx11], pY[idx11]);
+        pctx.lineTo(pX[idx01], pY[idx01]);
+        pctx.closePath();
+        pctx.fill();
+      }
+    }
+  }
 
   // Clip strictly inside the real river polygon so pollutant NEVER bleeds onto land
   ctx.save();
@@ -176,36 +213,12 @@ function renderClippedRiverOverlay(
   ctx.closePath();
   ctx.clip();
 
-  const { grid, bgConc, limitConc } = frame;
-  const denom = Math.max(1e-6, limitConc - bgConc);
-  const { pxX, pxY } = pxCache;
-
-  // Smooth blurred 2D curvilinear quad pass
-  ctx.filter = "blur(2.4px)";
-  for (let i = 0; i < GRID_S - 1; i++) {
-    const r0 = i * GRID_N;
-    const r1 = (i + 1) * GRID_N;
-    for (let j = 0; j < GRID_N - 1; j++) {
-      const idx00 = r0 + j;
-      const idx10 = r1 + j;
-      const idx01 = r0 + j + 1;
-      const idx11 = r1 + j + 1;
-      const avg =
-        0.25 * (grid[idx00] + grid[idx10] + grid[idx01] + grid[idx11]);
-      const ratio = (avg - bgConc) / denom;
-      if (ratio <= 0.06) continue;
-
-      ctx.fillStyle = ratioToRgba(ratio);
-      ctx.beginPath();
-      ctx.moveTo(pxX[idx00], pxY[idx00]);
-      ctx.lineTo(pxX[idx10], pxY[idx10]);
-      ctx.lineTo(pxX[idx11], pxY[idx11]);
-      ctx.lineTo(pxX[idx01], pxY[idx01]);
-      ctx.closePath();
-      ctx.fill();
-    }
+  if (pctx) {
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(plumeCanvas, 0, 0, w, h);
   }
-  ctx.filter = "none";
+
+  const { pxX, pxY } = pxCache;
 
   // Crisp dashed white iso-contour at QCVN Mức B (ratio = 1.0)
   ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
@@ -321,7 +334,11 @@ export default function RiverSatelliteMapView({
   const diffuserLineRef = useRef<LeafletPolyline | null>(null);
   const markersRef = useRef<Map<string, LeafletCircleMarker>>(new Map());
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const plumeCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const pxCacheRef = useRef<GridPxCache | null>(null);
+  const plumePxCacheRef = useRef<GridPxCache | null>(null);
+  const lastOverlayMsRef = useRef(0);
+  const lastStateKeyRef = useRef("");
   const onSelectRef = useRef(onSelectStation);
 
   const [basemap, setBasemap] = useState<"satellite" | "street">("satellite");
@@ -342,11 +359,18 @@ export default function RiverSatelliteMapView({
     let ro: ResizeObserver | null = null;
 
     const canvas = document.createElement("canvas");
-    canvas.width = 640;
-    canvas.height = 1240;
+    canvas.width = 360;
+    canvas.height = 700;
     canvasRef.current = canvas;
     const pxCache = buildGridPxCache(canvas.width, canvas.height);
     pxCacheRef.current = pxCache;
+
+    const plumeCanvas = document.createElement("canvas");
+    plumeCanvas.width = 180;
+    plumeCanvas.height = 350;
+    plumeCanvasRef.current = plumeCanvas;
+    const plumePxCache = buildGridPxCache(plumeCanvas.width, plumeCanvas.height);
+    plumePxCacheRef.current = plumePxCache;
 
     loadLeaflet()
       .then((L) => {
@@ -382,7 +406,13 @@ export default function RiverSatelliteMapView({
           fill: false,
         }).addTo(map);
 
-        const url = renderClippedRiverOverlay(canvas, frame, pxCache);
+        const url = renderClippedRiverOverlay(
+          canvas,
+          plumeCanvas,
+          frame,
+          pxCache,
+          plumePxCache
+        );
         const overlay = L.imageOverlay(url, RIVER_BOUNDS, {
           opacity: 0.86,
           interactive: false,
@@ -492,12 +522,31 @@ export default function RiverSatelliteMapView({
     if (
       !ready ||
       !canvasRef.current ||
+      !plumeCanvasRef.current ||
       !overlayRef.current ||
-      !pxCacheRef.current
+      !pxCacheRef.current ||
+      !plumePxCacheRef.current
     )
       return;
+
+    const p = frame.params;
+    const stateKey = `${frame.scenarioId}|${p.pollutant}|${p.dischargeMode}|${p.dyM2s}|${p.dxM2s}|${p.kdPerDay}|${p.tideRegime}|${p.qDischargeM3d}|${p.cDischarge}|${selectedStationId}`;
+    const now = performance.now();
+    const forceUpdate = stateKey !== lastStateKeyRef.current;
+    if (!forceUpdate && now - lastOverlayMsRef.current < 110) {
+      return;
+    }
+    lastStateKeyRef.current = stateKey;
+    lastOverlayMsRef.current = now;
+
     overlayRef.current.setUrl(
-      renderClippedRiverOverlay(canvasRef.current, frame, pxCacheRef.current)
+      renderClippedRiverOverlay(
+        canvasRef.current,
+        plumeCanvasRef.current,
+        frame,
+        pxCacheRef.current,
+        plumePxCacheRef.current
+      )
     );
 
     const isDiff = frame.params.dischargeMode === "diffuser";
@@ -539,7 +588,7 @@ export default function RiverSatelliteMapView({
   }
 
   return (
-    <div className="relative w-full h-full min-h-[340px] bg-slate-900 rounded-xl overflow-hidden border border-slate-700/80">
+    <div className="relative isolate z-0 w-full h-full min-h-[340px] bg-slate-900 rounded-xl overflow-hidden border border-slate-700/80">
       <style>{`
         .htc-river-tooltip {
           background: rgba(15, 23, 42, 0.92) !important;

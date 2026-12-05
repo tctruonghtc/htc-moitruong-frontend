@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { startTransition, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import Coastal3dSigmaView from "@/components/Coastal3dSigmaView";
 import CoastalSatelliteMapView from "@/components/CoastalSatelliteMapView";
+import { attachNavPauseListener, isNavPaused } from "@/lib/nav-pause";
 import {
   COASTAL_SCENARIOS,
   computeCoastal72hCurves,
@@ -136,18 +137,26 @@ export default function CoastalCompareStudio() {
       lastTickRef.current = null;
       return;
     }
+    attachNavPauseListener();
     let rafId = 0;
     const step = (now: number) => {
+      if ((typeof document !== "undefined" && document.hidden) || isNavPaused()) {
+        lastTickRef.current = null;
+        rafId = requestAnimationFrame(step);
+        return;
+      }
       if (lastTickRef.current === null) {
         lastTickRef.current = now;
       } else {
         const dt = (now - lastTickRef.current) / 1000;
-        if (dt >= 0.066) {
-          const stepDt = Math.min(0.16, dt);
+        if (dt >= 0.085) {
+          const stepDt = Math.min(0.18, dt);
           lastTickRef.current = now;
-          setHour((prev) => {
-            const next = prev + stepDt * 2.8 * speed;
-            return next >= 72 ? 0 : next;
+          startTransition(() => {
+            setHour((prev) => {
+              const next = prev + stepDt * 2.8 * speed;
+              return next >= 72 ? 0 : next;
+            });
           });
         }
       }

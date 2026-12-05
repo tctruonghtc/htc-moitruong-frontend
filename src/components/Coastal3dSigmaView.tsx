@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
+import { isNavPaused } from "@/lib/nav-pause";
 import {
   COASTAL_BOOM_INNER,
   COASTAL_BOOM_OUTER,
@@ -681,6 +682,7 @@ export default function Coastal3dSigmaView({
         const skyNight = new THREE.Color(0x0b1a2e);
         const skyDawn = new THREE.Color(0x162b46);
         let lastTagMs = 0;
+        let lastTagSig = "";
         let lastAnimMs = performance.now();
         let lastFrameObj: CoastalFrame | null = null;
 
@@ -698,6 +700,14 @@ export default function Coastal3dSigmaView({
 
         const animate = (nowMs: number) => {
           if (disposed || !renderer) return;
+          if (
+            (typeof document !== "undefined" && document.hidden) ||
+            isNavPaused()
+          ) {
+            lastAnimMs = nowMs;
+            rafId = requestAnimationFrame(animate);
+            return;
+          }
           try {
             const dt = Math.max(
               0,
@@ -806,7 +816,7 @@ export default function Coastal3dSigmaView({
 
             renderer.render(scene, camera);
 
-            if (nowMs - lastTagMs > 60) {
+            if (nowMs - lastTagMs >= 110) {
               lastTagMs = nowMs;
               const nextTags: ProjectedReceptorTag[] = recObjects.map(
                 (ro, idx) => {
@@ -829,7 +839,18 @@ export default function Coastal3dSigmaView({
                   };
                 }
               );
-              setTags(nextTags);
+              const sig = nextTags
+                .map(
+                  (t) =>
+                    `${t.id}:${t.visible ? 1 : 0}:${Math.round(t.leftPct * 2)},${Math.round(t.topPct * 2)}:${t.status}:${t.subText}`
+                )
+                .join("|");
+              if (sig !== lastTagSig) {
+                lastTagSig = sig;
+                startTransition(() => {
+                  setTags(nextTags);
+                });
+              }
             }
 
             rafId = requestAnimationFrame(animate);

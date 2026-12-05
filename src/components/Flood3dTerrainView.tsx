@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
+import { isNavPaused } from "@/lib/nav-pause";
 import {
   FLOOD_BASIN_MASK,
   FLOOD_NX,
@@ -642,6 +643,7 @@ export default function Flood3dTerrainView({
         const vertY = new Float32Array(FLOOD_NY * FLOOD_NX);
         const vertRgb = new Float32Array(FLOOD_NY * FLOOD_NX * 3);
         let lastTagMs = 0;
+        let lastTagSig = "";
         let lastAnimMs = performance.now();
         let lastFrameObj: FloodFrame | null = null;
 
@@ -659,6 +661,14 @@ export default function Flood3dTerrainView({
 
         const animate = (nowMs: number) => {
           if (disposed || !renderer) return;
+          if (
+            (typeof document !== "undefined" && document.hidden) ||
+            isNavPaused()
+          ) {
+            lastAnimMs = nowMs;
+            rafId = requestAnimationFrame(animate);
+            return;
+          }
           try {
             const dt = Math.max(
               0,
@@ -744,7 +754,7 @@ export default function Flood3dTerrainView({
 
             renderer.render(scene, camera);
 
-            if (nowMs - lastTagMs > 60) {
+            if (nowMs - lastTagMs >= 110) {
               lastTagMs = nowMs;
               const nextTags: ProjectedHotspotTag[] = hsObjects.map(
                 (ho, idx) => {
@@ -766,7 +776,18 @@ export default function Flood3dTerrainView({
                   };
                 }
               );
-              setTags(nextTags);
+              const sig = nextTags
+                .map(
+                  (t) =>
+                    `${t.id}:${t.visible ? 1 : 0}:${Math.round(t.leftPct * 2)},${Math.round(t.topPct * 2)}:${t.status}:${t.subText}`
+                )
+                .join("|");
+              if (sig !== lastTagSig) {
+                lastTagSig = sig;
+                startTransition(() => {
+                  setTags(nextTags);
+                });
+              }
             }
 
             rafId = requestAnimationFrame(animate);

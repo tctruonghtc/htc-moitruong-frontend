@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
+import { isNavPaused } from "@/lib/nav-pause";
 import {
   GRID_EXTENT_M,
   GRID_N,
@@ -608,10 +609,19 @@ export default function Htxlkt3dPlumeView({
         let lastHeatHour = -999;
         let lastHeatScen = "";
         let lastTagMs = 0;
+        let lastTagSig = "";
         let lastAnimMs = performance.now();
 
         const animate = (nowMs: number) => {
           if (disposed || !renderer) return;
+          if (
+            (typeof document !== "undefined" && document.hidden) ||
+            isNavPaused()
+          ) {
+            lastAnimMs = nowMs;
+            rafId = requestAnimationFrame(animate);
+            return;
+          }
           try {
             const dt = Math.max(0, Math.min(0.05, (nowMs - lastAnimMs) / 1000));
             lastAnimMs = nowMs;
@@ -743,8 +753,8 @@ export default function Htxlkt3dPlumeView({
 
             renderer.render(scene, camera);
 
-            // Project receptor 3D labels to HTML overlay every ~60ms
-            if (nowMs - lastTagMs > 60) {
+            // Project receptor 3D labels to HTML overlay every ~110ms only when changed
+            if (nowMs - lastTagMs >= 110) {
               lastTagMs = nowMs;
               const nextTags: ProjectedTag[] = receptorMeshes.map((rm, idx) => {
                 const p = rm.pos.clone().project(camera);
@@ -759,7 +769,18 @@ export default function Htxlkt3dPlumeView({
                   visible: p.z < 1 && p.x >= -0.95 && p.x <= 0.95 && p.y >= -0.95 && p.y <= 0.95,
                 };
               });
-              setTags(nextTags);
+              const sig = nextTags
+                .map(
+                  (t) =>
+                    `${t.id}:${t.visible ? 1 : 0}:${Math.round(t.leftPct * 2)},${Math.round(t.topPct * 2)}:${t.status}:${t.concText}`
+                )
+                .join("|");
+              if (sig !== lastTagSig) {
+                lastTagSig = sig;
+                startTransition(() => {
+                  setTags(nextTags);
+                });
+              }
             }
 
             rafId = requestAnimationFrame(animate);

@@ -23,6 +23,7 @@ import {
   X,
 } from "lucide-react";
 import SimStudioModal from "@/components/SimStudioModal";
+import EmailActionLink from "@/components/EmailActionLink";
 import {
   SIMULATION_DOMAINS,
   SIMULATION_MODULES,
@@ -30,6 +31,64 @@ import {
   type SimModule,
 } from "@/data/simulations";
 import { siteConfig } from "@/lib/site";
+
+function getStudioPath(code: string, scIdx = 1): string | null {
+  if (code === "HTC-SIM-WWTP-01") {
+    const mapWwtp: Record<number, string> = {
+      1: "normal",
+      2: "shock",
+      3: "failure",
+      4: "optimized",
+    };
+    return `/mo-phong/xlnt?sc=${mapWwtp[scIdx] ?? "normal"}`;
+  }
+  if (code === "HTC-SIM-APCD-01") {
+    const mapApcd: Record<number, string> = {
+      1: "normal",
+      2: "gac_breakthrough",
+      3: "scrubber_fault",
+      4: "rto_retrofit",
+    };
+    return `/mo-phong/xlkt?sc=${mapApcd[scIdx] ?? "normal"}`;
+  }
+  if (code === "HTC-SIM-AIR-01") {
+    const mapAir: Record<number, string> = {
+      1: "normal",
+      2: "low_stack",
+      3: "apcd_fault",
+      4: "aloha_leak",
+    };
+    return `/mo-phong/htxlkt?sc=${mapAir[scIdx] ?? "normal"}`;
+  }
+  if (code === "HTC-SIM-WATER-RIVER") {
+    const mapRiver: Record<number, string> = {
+      1: "dry_normal",
+      2: "tidal_reverse",
+      3: "raw_spill",
+      4: "wet_quota",
+    };
+    return `/mo-phong/song?sc=${mapRiver[scIdx] ?? "dry_normal"}`;
+  }
+  if (code === "HTC-SIM-WATER-SEA") {
+    const mapCoastal: Record<number, string> = {
+      1: "oil_free",
+      2: "oil_neba",
+      3: "thermal_3d",
+      4: "salinity_wedge",
+    };
+    return `/mo-phong/bien?sc=${mapCoastal[scIdx] ?? "oil_free"}`;
+  }
+  if (code === "HTC-SIM-FLOOD-01") {
+    const mapFlood: Record<number, string> = {
+      1: "rain_10yr",
+      2: "rain_50yr_tide",
+      3: "climate_2050",
+      4: "htc_mitigation",
+    };
+    return `/mo-phong/ngap-lut?sc=${mapFlood[scIdx] ?? "rain_10yr"}`;
+  }
+  return null;
+}
 
 type DomainFilter = SimDomain | "ALL";
 
@@ -120,10 +179,16 @@ export default function SimShowroomClient() {
           (m) => m.code.toUpperCase() === code.trim().toUpperCase()
         );
         if (hit) {
-          timerId = window.setTimeout(() => {
-            setActiveMod(hit);
-            setActiveScenarioIdx(sc >= 1 && sc <= hit.scenarios.length ? sc : 1);
-          }, 0);
+          const validSc = sc >= 1 && sc <= hit.scenarios.length ? sc : 1;
+          const studioPath = getStudioPath(hit.code, validSc);
+          if (studioPath) {
+            router.replace(studioPath);
+          } else {
+            timerId = window.setTimeout(() => {
+              setActiveMod(hit);
+              setActiveScenarioIdx(validSc);
+            }, 0);
+          }
         }
       }
     } catch {
@@ -132,7 +197,7 @@ export default function SimShowroomClient() {
     return () => {
       if (timerId !== null) window.clearTimeout(timerId);
     };
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -158,64 +223,9 @@ export default function SimShowroomClient() {
   }, [query, domain]);
 
   function openStudio(mod: SimModule, scIdx = 1) {
-    if (mod.code === "HTC-SIM-WWTP-01") {
-      const mapWwtp: Record<number, string> = {
-        1: "normal",
-        2: "shock",
-        3: "failure",
-        4: "optimized",
-      };
-      router.push(`/mo-phong/xlnt?sc=${mapWwtp[scIdx] ?? "normal"}`);
-      return;
-    }
-    if (mod.code === "HTC-SIM-APCD-01") {
-      const mapApcd: Record<number, string> = {
-        1: "normal",
-        2: "gac_breakthrough",
-        3: "scrubber_fault",
-        4: "rto_retrofit",
-      };
-      router.push(`/mo-phong/xlkt?sc=${mapApcd[scIdx] ?? "normal"}`);
-      return;
-    }
-    if (mod.code === "HTC-SIM-AIR-01") {
-      const mapAir: Record<number, string> = {
-        1: "normal",
-        2: "low_stack",
-        3: "apcd_fault",
-        4: "aloha_leak",
-      };
-      router.push(`/mo-phong/htxlkt?sc=${mapAir[scIdx] ?? "normal"}`);
-      return;
-    }
-    if (mod.code === "HTC-SIM-WATER-RIVER") {
-      const mapRiver: Record<number, string> = {
-        1: "dry_normal",
-        2: "tidal_reverse",
-        3: "raw_spill",
-        4: "wet_quota",
-      };
-      router.push(`/mo-phong/song?sc=${mapRiver[scIdx] ?? "dry_normal"}`);
-      return;
-    }
-    if (mod.code === "HTC-SIM-WATER-SEA") {
-      const mapCoastal: Record<number, string> = {
-        1: "oil_free",
-        2: "oil_neba",
-        3: "thermal_3d",
-        4: "salinity_wedge",
-      };
-      router.push(`/mo-phong/bien?sc=${mapCoastal[scIdx] ?? "oil_free"}`);
-      return;
-    }
-    if (mod.code === "HTC-SIM-FLOOD-01") {
-      const mapFlood: Record<number, string> = {
-        1: "rain_10yr",
-        2: "rain_50yr_tide",
-        3: "climate_2050",
-        4: "htc_mitigation",
-      };
-      router.push(`/mo-phong/ngap-lut?sc=${mapFlood[scIdx] ?? "rain_10yr"}`);
+    const studioPath = getStudioPath(mod.code, scIdx);
+    if (studioPath) {
+      router.push(studioPath);
       return;
     }
     setActiveMod(mod);
@@ -256,7 +266,10 @@ export default function SimShowroomClient() {
   }
 
   async function copySimLink(code: string, scIndex = 1) {
-    const url = `${siteConfig.url}/mo-phong?sim=${encodeURIComponent(code)}&sc=${scIndex}`;
+    const studioPath = getStudioPath(code, scIndex);
+    const url = studioPath
+      ? `${siteConfig.url}${studioPath}`
+      : `${siteConfig.url}/mo-phong?sim=${encodeURIComponent(code)}&sc=${scIndex}`;
     const key = `${code}-${scIndex}`;
     try {
       await navigator.clipboard.writeText(url);
@@ -265,16 +278,6 @@ export default function SimShowroomClient() {
     } catch {
       // ignore clipboard restriction
     }
-  }
-
-  function buildMailtoHref(m: SimModule) {
-    const subject = encodeURIComponent(
-      `[HTC Mô phỏng 4D] Yêu cầu Chạy mô hình Dự án - ${m.code}`
-    );
-    const body = encodeURIComponent(
-      `Kính gửi ${siteConfig.legalName},\n\nTôi muốn đăng ký chạy mô phỏng đánh giá cho dự án theo chuyên đề: ${m.code} — ${m.title}.\nQuy chuẩn mục tiêu: ${m.qcvn}\nThông tin dự án / công suất: ...\nSố điện thoại liên hệ: ...`
-    );
-    return `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
   }
 
   return (
@@ -671,13 +674,15 @@ export default function SimShowroomClient() {
                 <Phone className="w-4 h-4" />
                 {siteConfig.phone}
               </a>
-              <a
-                href={buildMailtoHref(ctaMod)}
+              <EmailActionLink
+                email={siteConfig.email}
+                subject={`[HTC Mô phỏng 4D] Yêu cầu Chạy mô hình Dự án - ${ctaMod.code}`}
+                body={`Kính gửi ${siteConfig.legalName},\n\nTôi muốn đăng ký chạy mô phỏng đánh giá cho dự án theo chuyên đề: ${ctaMod.code} — ${ctaMod.title}.\nQuy chuẩn mục tiêu: ${ctaMod.qcvn}\nThông tin dự án / công suất: ...\nSố điện thoại liên hệ: ...`}
                 className="flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-900 text-white font-semibold py-3 px-4 rounded-xl text-sm transition-colors"
               >
                 <Mail className="w-4 h-4" />
                 Gửi Email
-              </a>
+              </EmailActionLink>
             </div>
 
             <div className="text-xs text-slate-500 flex items-start gap-2 pt-3 border-t border-slate-100">

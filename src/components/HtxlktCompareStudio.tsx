@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { startTransition, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Activity,
@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import Htxlkt3dPlumeView from "@/components/Htxlkt3dPlumeView";
 import HtxlktSatelliteMapView from "@/components/HtxlktSatelliteMapView";
+import { attachNavPauseListener, isNavPaused } from "@/lib/nav-pause";
 import {
   HTXLKT_SCENARIOS,
   computeScenario24hCurves,
@@ -82,16 +83,29 @@ export default function HtxlktCompareStudio() {
       lastTickRef.current = null;
       return;
     }
+    attachNavPauseListener();
     let rafId = 0;
     const step = (now: number) => {
-      if (lastTickRef.current !== null) {
-        const dt = Math.max(0, Math.min(0.08, (now - lastTickRef.current) / 1000));
-        setHour((prev) => {
-          const next = prev + dt * 1.2 * speed;
-          return next >= 24 ? next - 24 : next;
-        });
+      if ((typeof document !== "undefined" && document.hidden) || isNavPaused()) {
+        lastTickRef.current = null;
+        rafId = requestAnimationFrame(step);
+        return;
       }
-      lastTickRef.current = now;
+      if (lastTickRef.current === null) {
+        lastTickRef.current = now;
+      } else {
+        const dt = (now - lastTickRef.current) / 1000;
+        if (dt >= 0.085) {
+          const stepDt = Math.min(0.18, dt);
+          lastTickRef.current = now;
+          startTransition(() => {
+            setHour((prev) => {
+              const next = prev + stepDt * 1.2 * speed;
+              return next >= 24 ? next - 24 : next;
+            });
+          });
+        }
+      }
       rafId = requestAnimationFrame(step);
     };
     rafId = requestAnimationFrame(step);

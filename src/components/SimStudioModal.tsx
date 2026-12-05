@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
 import {
   Check,
   Copy,
@@ -51,15 +51,27 @@ export default function SimStudioModal({
     }
     let rafId = 0;
     const tick = (now: number) => {
-      if (lastTimeRef.current !== null) {
-        const dtSec = (now - lastTimeRef.current) / 1000;
-        const cycleDuration = 14 / speed;
-        setProgress((prev) => {
-          const next = prev + dtSec / cycleDuration;
-          return next >= 1 ? 0 : next;
-        });
+      if (typeof document !== "undefined" && document.hidden) {
+        lastTimeRef.current = null;
+        rafId = requestAnimationFrame(tick);
+        return;
       }
-      lastTimeRef.current = now;
+      if (lastTimeRef.current === null) {
+        lastTimeRef.current = now;
+      } else {
+        const dtSec = (now - lastTimeRef.current) / 1000;
+        if (dtSec >= 0.085) {
+          const stepDt = Math.min(0.18, dtSec);
+          lastTimeRef.current = now;
+          const cycleDuration = 14 / speed;
+          startTransition(() => {
+            setProgress((prev) => {
+              const next = prev + stepDt / cycleDuration;
+              return next >= 1 ? 0 : next;
+            });
+          });
+        }
+      }
       rafId = requestAnimationFrame(tick);
     };
     rafId = requestAnimationFrame(tick);

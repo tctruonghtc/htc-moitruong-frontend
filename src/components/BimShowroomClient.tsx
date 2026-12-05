@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
+import EmailActionLink from "@/components/EmailActionLink";
 import { BIM_MODELS, BIM_SECTORS, type BimModelCard } from "@/data/bim-models";
 import { siteConfig } from "@/lib/site";
 
@@ -99,14 +100,6 @@ export default function BimShowroomClient() {
     } catch {
       // clipboard blocked fallback ignored
     }
-  }
-
-  function buildMailtoHref(m: BimModelCard) {
-    const subject = encodeURIComponent(`[HTC BIM 3D] Yêu cầu Bản vẽ A3 & Khái toán - ${m.code}`);
-    const body = encodeURIComponent(
-      `Kính gửi ${siteConfig.legalName},\n\nTôi quan tâm giải pháp mẫu: ${m.code} — ${m.title}.\nQuy mô tham chiếu: ${m.capacity}\nCông suất dự kiến của doanh nghiệp: ...\nSố điện thoại liên hệ: ...`
-    );
-    return `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
   }
 
   return (
@@ -437,13 +430,15 @@ export default function BimShowroomClient() {
                 <Phone className="w-4 h-4" />
                 {siteConfig.phone}
               </a>
-              <a
-                href={buildMailtoHref(ctaModel)}
+              <EmailActionLink
+                email={siteConfig.email}
+                subject={`[HTC BIM 3D] Yêu cầu Bản vẽ A3 & Khái toán - ${ctaModel.code}`}
+                body={`Kính gửi ${siteConfig.legalName},\n\nTôi quan tâm giải pháp mẫu: ${ctaModel.code} — ${ctaModel.title}.\nQuy mô tham chiếu: ${ctaModel.capacity}\nCông suất dự kiến của doanh nghiệp: ...\nSố điện thoại liên hệ: ...`}
                 className="flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-900 text-white font-semibold py-3 px-4 rounded-xl text-sm transition-colors"
               >
                 <Mail className="w-4 h-4" />
                 Gửi Email
-              </a>
+              </EmailActionLink>
             </div>
 
             <div className="text-xs text-slate-500 flex items-start gap-2 pt-3 border-t border-slate-100">

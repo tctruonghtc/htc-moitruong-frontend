@@ -121,6 +121,8 @@ function concColorRgba(c: number, qcvnLimit: number, isAloha: boolean): [number,
 
 function renderPlumeOverlayUrl(
   canvas: HTMLCanvasElement,
+  gridCanvas: HTMLCanvasElement,
+  gridImgData: ImageData,
   frame: DispersionFrame,
   qcvnLimit: number
 ): string {
@@ -129,24 +131,22 @@ function renderPlumeOverlayUrl(
   const size = canvas.width;
   ctx.clearRect(0, 0, size, size);
 
-  const off = document.createElement("canvas");
-  off.width = GRID_N;
-  off.height = GRID_N;
-  const octx = off.getContext("2d");
-  if (octx) {
-    const img = octx.createImageData(GRID_N, GRID_N);
+  const gCtx = gridCanvas.getContext("2d");
+  if (gCtx) {
     const isAloha = frame.scenarioId === "aloha_leak";
+    const data = gridImgData.data;
     for (let i = 0; i < GRID_N * GRID_N; i++) {
       const [r, g, b, a] = concColorRgba(frame.grid[i], qcvnLimit, isAloha);
-      img.data[i * 4] = r;
-      img.data[i * 4 + 1] = g;
-      img.data[i * 4 + 2] = b;
-      img.data[i * 4 + 3] = a;
+      const off = i * 4;
+      data[off] = r;
+      data[off + 1] = g;
+      data[off + 2] = b;
+      data[off + 3] = a;
     }
-    octx.putImageData(img, 0, 0);
+    gCtx.putImageData(gridImgData, 0, 0);
     ctx.save();
     ctx.imageSmoothingEnabled = true;
-    ctx.drawImage(off, 0, 0, size, size);
+    ctx.drawImage(gridCanvas, 0, 0, size, size);
     ctx.restore();
   }
 
@@ -207,6 +207,10 @@ export default function HtxlktSatelliteMapView({
   const windLineRef = useRef<LeafletPolyline | null>(null);
   const receptorMarkersRef = useRef<Map<string, LeafletCircleMarker>>(new Map());
   const plumeCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const gridCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const gridImgDataRef = useRef<ImageData | null>(null);
+  const lastOverlayMsRef = useRef(0);
+  const lastStateKeyRef = useRef("");
   const onSelectRef = useRef(onSelectReceptor);
 
   const [basemap, setBasemap] = useState<"satellite" | "street">("satellite");
@@ -230,6 +234,15 @@ export default function HtxlktSatelliteMapView({
     canvas.width = 240;
     canvas.height = 240;
     plumeCanvasRef.current = canvas;
+
+    const gridCanvas = document.createElement("canvas");
+    gridCanvas.width = GRID_N;
+    gridCanvas.height = GRID_N;
+    gridCanvasRef.current = gridCanvas;
+    const gCtx = gridCanvas.getContext("2d");
+    gridImgDataRef.current = gCtx
+      ? gCtx.createImageData(GRID_N, GRID_N)
+      : null;
 
     loadLeaflet()
       .then((L) => {
@@ -277,7 +290,15 @@ export default function HtxlktSatelliteMapView({
         const initScen =
           HTXLKT_SCENARIOS.find((s) => s.id === frame.scenarioId) ??
           HTXLKT_SCENARIOS[0];
-        const initUrl = renderPlumeOverlayUrl(canvas, frame, initScen.qcvnLimit);
+        const initUrl = gridImgDataRef.current
+          ? renderPlumeOverlayUrl(
+              canvas,
+              gridCanvas,
+              gridImgDataRef.current,
+              frame,
+              initScen.qcvnLimit
+            )
+          : "";
         const overlay = L.imageOverlay(initUrl, [sw, ne], {
           opacity: 0.78,
           interactive: false,
@@ -389,12 +410,31 @@ export default function HtxlktSatelliteMapView({
 
   // Update live AERMOD grid overlay, wind vector, and receptor markers on each frame
   useEffect(() => {
-    if (!ready || !plumeCanvasRef.current || !overlayRef.current) return;
+    if (
+      !ready ||
+      !plumeCanvasRef.current ||
+      !gridCanvasRef.current ||
+      !gridImgDataRef.current ||
+      !overlayRef.current
+    )
+      return;
+
+    const stateKey = `${frame.scenarioId}|${selectedReceptorId ?? ""}`;
+    const now = performance.now();
+    const forceUpdate = stateKey !== lastStateKeyRef.current;
+    if (!forceUpdate && now - lastOverlayMsRef.current < 110) {
+      return;
+    }
+    lastStateKeyRef.current = stateKey;
+    lastOverlayMsRef.current = now;
+
     const scen =
       HTXLKT_SCENARIOS.find((s) => s.id === frame.scenarioId) ??
       HTXLKT_SCENARIOS[0];
     const url = renderPlumeOverlayUrl(
       plumeCanvasRef.current,
+      gridCanvasRef.current,
+      gridImgDataRef.current,
       frame,
       scen.qcvnLimit
     );
@@ -428,7 +468,7 @@ export default function HtxlktSatelliteMapView({
   }, [frame, ready, selectedReceptorId]);
 
   return (
-    <div className="relative w-full h-full min-h-[340px] bg-slate-900 rounded-xl overflow-hidden border border-slate-700/80">
+    <div className="relative isolate z-0 w-full h-full min-h-[340px] bg-slate-900 rounded-xl overflow-hidden border border-slate-700/80">
       <style>{`
         .htc-map-tooltip {
           background: rgba(15, 23, 42, 0.9) !important;
