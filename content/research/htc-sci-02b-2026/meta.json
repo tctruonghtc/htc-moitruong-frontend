@@ -1,0 +1,36 @@
+{
+  "title": "Từ cân bằng nguồn thải đến lựa chọn công nghệ xử lý khí thải ngành gỗ",
+  "code": "HTC-SCI-02B",
+  "year": 2026,
+  "summary": "Cân bằng lưu huỳnh, mô phỏng tháp rửa và phân tích hấp phụ giúp xác định dữ liệu cần đo trước khi so sánh phương án xử lý khí lò và khí thải sơn.",
+  "keywords": [
+    "khí thải",
+    "cân bằng cháy",
+    "hấp thụ SO₂",
+    "PHREEQC",
+    "hấp phụ đa cấu tử",
+    "IAST–LDF",
+    "RTO"
+  ],
+  "pdfUrl": "https://files.moitruonghtc.com/nghien-cuu/HTC-SCI-02B.pdf",
+  "zenodoDoi": "10.5281/zenodo.25560668",
+  "coverImage": "1.webp",
+  "figures": [
+    {
+      "file": "1.webp",
+      "caption": "Cân bằng khí lò hơi tính bằng Cantera (HTC-SCI-02B, tr. 26)."
+    },
+    {
+      "file": "2.webp",
+      "caption": "Kiểm tra pH của 22 trạng thái với PHREEQC (HTC-SCI-02B, tr. 41)."
+    },
+    {
+      "file": "3.webp",
+      "caption": "pH và sulfate cuối tuần ở ca thử K4 với tải SO₂ 250 mg/m³ (HTC-SCI-02B, tr. 43)."
+    },
+    {
+      "file": "4.webp",
+      "caption": "So sánh phương án xử lý ở cùng mức loại bỏ 90% (HTC-SCI-02B, tr. 50)."
+    }
+  ]
+}

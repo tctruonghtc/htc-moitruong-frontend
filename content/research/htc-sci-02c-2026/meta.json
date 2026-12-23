@@ -1,0 +1,37 @@
+{
+  "title": "Thông gió buồng sơn và nguy cơ bỏ sót vùng hút yếu",
+  "summary": "Khi sức cản màng lọc tăng gấp đôi ở một vùng, mô phỏng khoang chung cho thấy lưu lượng tại đó giảm 30% dù tổng lưu lượng chỉ giảm 2,8%.",
+  "keywords": [
+    "thông gió buồng sơn",
+    "mô phỏng khí sạch đẳng nhiệt",
+    "sức cản màng",
+    "phân bố lưu lượng",
+    "suy giảm quạt",
+    "đo đồng bộ ba vùng",
+    "vách ngăn",
+    "HTC-SCI-02C"
+  ],
+  "code": "HTC-SCI-02C",
+  "year": 2026,
+  "pdfUrl": "https://files.moitruonghtc.com/nghien-cuu/HTC-SCI-02C.pdf",
+  "zenodoDoi": "10.5281/zenodo.25560670",
+  "coverImage": "1.webp",
+  "figures": [
+    {
+      "file": "1.webp",
+      "caption": "Vận tốc trên màng của bốn ca kép, lưới điều chỉnh (HTC-SCI-02C, tr. 34)."
+    },
+    {
+      "file": "2.webp",
+      "caption": "Áp tĩnh tương đối sau chín ô lọc tại y = 0,375 m trên lưới 23.652 ô (HTC-SCI-02C, tr. 35)."
+    },
+    {
+      "file": "3.webp",
+      "caption": "Vận tốc trước màng và áp suất sau màng ở H1 và H2 (HTC-SCI-02C, tr. 36)."
+    },
+    {
+      "file": "4.webp",
+      "caption": "Khoảng dự phòng theo ngân sách đo ở lưới điều chỉnh (HTC-SCI-02C, tr. 39)."
+    }
+  ]
+}
