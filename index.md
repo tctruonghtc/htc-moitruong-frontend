@@ -37,3 +37,5 @@
 
 - **Total wiki pages:** 7
 - **Last updated:** 2026-12-04
+
+- [Nghiên cứu khoa học](feature-nghien-cuu-khoa-hoc.md)

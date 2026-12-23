@@ -47,6 +47,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/nghien-cuu-khoa-hoc" className="hover:text-brand-400 transition-colors">
+                  Nghiên cứu khoa học
+                </Link>
+              </li>
+              <li>
                 <Link href="/#news" className="hover:text-brand-400 transition-colors">
                   Tin tức
                 </Link>

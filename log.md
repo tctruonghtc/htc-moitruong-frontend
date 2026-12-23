@@ -90,3 +90,5 @@ Format: `## [YYYY-MM-DD] <action> | <title>`
 
 - Bổ sung `/mo-phong/bien` (3D Sigma Vịnh Gành Rái 72h: Tràn dầu, NEBA, Vệt nhiệt, Nêm mặn 3D), `/mo-phong/ngap-lut` (DEM Thảo Điền – Sông Sài Gòn 12h: Độ sâu D & Nguy hiểm H1–H6), `/mo-phong/xlnt` (BIM 3D LOD 300 `WT-*` + SCADA BioWin 24h) và `/mo-phong/xlkt` (BIM 3D LOD 300 `AIR-*` + OpenFOAM CFD & PSDM 140h).
 - Chụp 6 ảnh thu nhỏ WebP thực tế vào `public/mo-phong/thumbs/`, thiết kế lại banner 3×2 cân đối và cập nhật đầy đủ 6 route vào `src/app/sitemap.ts`.
+
+- [Ngày 23/12/2026 · HTC-SCI-02C](session-summary-2026-12-23-02c.md)
