@@ -1,0 +1,34 @@
+{
+  "title": "Nước thải nhà máy bia sau đợt vệ sinh dây chuyền sẽ thay đổi thế nào?",
+  "summary": "Tám cặp mẫu theo quý giúp kiểm tra khả năng dự báo COD. Mô phỏng 31 ngày cho thấy vì sao cần theo dõi cả điện cấp khí và chất lượng nước sau hồ.",
+  "year": 2026,
+  "code": "HTC-SCI-01A",
+  "pdfUrl": "https://files.moitruonghtc.com/nghien-cuu/HTC-SCI-01A.pdf",
+  "keywords": [
+    "nước thải nhà máy bia",
+    "UASB",
+    "ASM2d",
+    "Sobol",
+    "CIP"
+  ],
+  "zenodoDoi": "10.5281/zenodo.25586850",
+  "coverImage": "1.webp",
+  "figures": [
+    {
+      "file": "1.webp",
+      "caption": "Phối cảnh trạm và cụm hồ sinh học trong mô hình Revit."
+    },
+    {
+      "file": "2.webp",
+      "caption": "Đối chiếu mô hình sinh học và quan hệ lắng của bùn."
+    },
+    {
+      "file": "3.webp",
+      "caption": "Độ nhạy Sobol và khoảng tin cậy theo từng chỉ tiêu."
+    },
+    {
+      "file": "4.webp",
+      "caption": "Đáp ứng của hệ thống trong chuỗi mô phỏng 31 ngày có xung vệ sinh CIP."
+    }
+  ]
+}

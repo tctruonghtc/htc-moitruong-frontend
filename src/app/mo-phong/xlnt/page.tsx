@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { BookOpen, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -34,9 +36,19 @@ export default function WwtpProcessTwinPage() {
               Đánh giá Hiệu suất Trạm Xử lý Nước thải 4D (BIM 3D + SCADA 24h)
             </h1>
           </div>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-md">
-            Mô hình BIM 3D thực tế tích hợp động học QCVN 40:2025/BTNMT — Công ty TNHH Tài nguyên và Môi trường HTC.
-          </p>
+          <div className="flex flex-col gap-2">
+            <p className="text-xs sm:text-sm text-slate-300 max-w-md">
+              Mô hình BIM 3D thực tế tích hợp động học QCVN 40:2025/BTNMT — Công ty TNHH Tài nguyên và Môi trường HTC.
+            </p>
+            <Link
+              href="/nghien-cuu-khoa-hoc"
+              className="inline-flex items-center gap-1.5 w-fit rounded-full border border-white/25 bg-white/10 hover:bg-white/20 px-3.5 py-1.5 text-xs font-semibold text-teal-100 transition-colors"
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              Đọc báo cáo khoa học XLNT (01A · 01B · 01C)
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
       </section>
       <WwtpCompareStudio />

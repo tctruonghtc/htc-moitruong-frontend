@@ -98,4 +98,4 @@ Format: `## [YYYY-MM-DD] <action> | <title>`
 
 [01A](content/research/htc-sci-01a-2026/article.md) · [01B](content/research/htc-sci-01b-2026/article.md) · [01C](content/research/htc-sci-01c-2026/article.md)
 
-Tạm ẩn 01A/01B/01C khỏi Website & R2 để làm sạch Phụ lục A (Mức 2) và đồng bộ Trang 2 + DOI mới; chờ Zenodo rút 3 bản ghi cũ (25586185, 25586189, 25586200).
+Đã xuất bản **01A / 01B / 01C (PA1_Final)** với Trang 2 hợp nhất, Phụ lục A sạch 2 mã QR + ghi chú thẩm quyền (`NQ 66.19/2026/NQ-CP`, `QĐ 2996/QĐ-UBND`), PDF trên Cloudflare R2 và DOI Zenodo mới (`10.5281/zenodo.25586850`, `25586852`, `25586854`). Thay thế 3 bản ghi cũ đã thu hồi (`25586185`, `25586189`, `25586200`).
