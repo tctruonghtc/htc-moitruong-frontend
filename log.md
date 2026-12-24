@@ -92,3 +92,10 @@ Format: `## [YYYY-MM-DD] <action> | <title>`
 - Chụp 6 ảnh thu nhỏ WebP thực tế vào `public/mo-phong/thumbs/`, thiết kế lại banner 3×2 cân đối và cập nhật đầy đủ 6 route vào `src/app/sitemap.ts`.
 
 - [Ngày 23/12/2026 · HTC-SCI-02C](session-summary-2026-12-23-02c.md)
+
+
+## 24/12/2026 · XLNT · PA1
+
+[01A](content/research/htc-sci-01a-2026/article.md) · [01B](content/research/htc-sci-01b-2026/article.md) · [01C](content/research/htc-sci-01c-2026/article.md)
+
+Trang mô phỏng XLNT liên kết đến danh mục nghiên cứu. Đã phát hành R2 + Zenodo (01A: 10.5281/zenodo.25586185 · 01B: 10.5281/zenodo.25586189 · 01C: 10.5281/zenodo.25586200).

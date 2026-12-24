@@ -39,3 +39,10 @@
 - **Last updated:** 2026-12-04
 
 - [Nghiên cứu khoa học](feature-nghien-cuu-khoa-hoc.md)
+
+
+## 24/12/2026 · XLNT · PA1
+
+[01A](content/research/htc-sci-01a-2026/article.md) · [01B](content/research/htc-sci-01b-2026/article.md) · [01C](content/research/htc-sci-01c-2026/article.md)
+
+Trang mô phỏng XLNT liên kết đến danh mục nghiên cứu. Đã phát hành R2 + Zenodo (01A: 10.5281/zenodo.25586185 · 01B: 10.5281/zenodo.25586189 · 01C: 10.5281/zenodo.25586200).
