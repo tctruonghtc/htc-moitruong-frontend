@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { BookOpen, ArrowRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HtxlktCompareStudio from "@/components/HtxlktCompareStudio";
@@ -34,9 +36,19 @@ export default function HtxlktTimeLapsePage() {
               Mô phỏng Time-Lapse Lan truyền Khí thải theo 5 Kịch bản
             </h1>
           </div>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-md">
-            Chế độ buồng lái hợp nhất &amp; trình chiếu toàn màn hình — Công ty TNHH Tài nguyên và Môi trường HTC.
-          </p>
+          <div className="flex flex-col md:items-end gap-2 max-w-md">
+            <p className="text-xs sm:text-sm text-slate-300 md:text-right">
+              Chế độ buồng lái hợp nhất &amp; trình chiếu toàn màn hình — Công ty TNHH Tài nguyên và Môi trường HTC.
+            </p>
+            <Link
+              href="/nghien-cuu-khoa-hoc"
+              className="inline-flex items-center gap-1.5 w-fit rounded-full border border-white/25 bg-white/10 hover:bg-white/20 px-3.5 py-1.5 text-xs font-semibold text-teal-100 transition-colors"
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              Đọc báo cáo khoa học XLKT (02A · 02B · 02C)
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
       </section>
       <HtxlktCompareStudio />
