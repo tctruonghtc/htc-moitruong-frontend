@@ -1,6 +1,6 @@
 {
   "title": "Khi nào cần châm thêm hóa chất để giảm phốt pho trong nước thải bia?",
-  "summary": "Tám mẫu đầu ra và 7.000 mẻ mô phỏng cho thấy cách giữ bông, điều kiện khí và chuyển hóa nitơ ảnh hưởng đến lựa chọn tác nhân xử lý.",
+  "summary": "Cùng 500 bộ nước giả định, thứ tự giữa hai hóa chất có thể đảo chiều khi đổi giả thiết về pha rắn. Cần thử keo tụ bằng nước thực trước khi chọn liều.",
   "year": 2026,
   "code": "HTC-SCI-01B",
   "pdfUrl": "https://files.moitruonghtc.com/nghien-cuu/HTC-SCI-01B.pdf",
@@ -16,19 +16,21 @@
   "figures": [
     {
       "file": "1.webp",
-      "caption": "Mạng đường ống và vị trí các bể trong mô hình Revit."
+      "caption": "Mạng đường ống và vị trí các bể trong mô hình trạm (HTC-SCI-01B, tr. 43)."
     },
     {
       "file": "2.webp",
-      "caption": "Chỉ số bão hòa calcit và vivianit qua các trạng thái nước."
+      "caption": "Chỉ số bão hòa calcit, LSI và vivianit ở sáu trạng thái nước (HTC-SCI-01B, tr. 21)."
     },
     {
       "file": "3.webp",
-      "caption": "Phốt pho hòa tan theo pH ban đầu của từng mẻ."
+      "caption": "Phốt pho hòa tan theo pH ban đầu của mẻ (HTC-SCI-01B, tr. 25)."
     },
     {
       "file": "4.webp",
-      "caption": "Kiềm dư và pH theo lượng nitơ bị oxy hóa."
+      "caption": "Kiềm dư và pH theo lượng nitơ bị oxy hóa (HTC-SCI-01B, tr. 27)."
     }
-  ]
+  ],
+  "pdfPages": 45,
+  "license": "CC BY-NC-ND 4.0"
 }

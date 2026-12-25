@@ -2,7 +2,7 @@
   "title": "Vị trí lấy áp ảnh hưởng thế nào đến đánh giá tuyến xử lý khói lò hơi?",
   "code": "HTC-SCI-02A",
   "year": 2026,
-  "summary": "Đổi mặt lấy áp ở cyclone làm tổng chênh áp tĩnh thay đổi gần 134 Pa. Mô phỏng cho thấy vì sao cần cố định vị trí đo trước khi so sánh chế độ phun nước.",
+  "summary": "Trong mô phỏng, đổi mặt lấy áp trên cyclone làm tổng chênh áp tĩnh thay đổi 133,98 Pa. Chênh lệch qua tháp giữa phun liên tục và tháp khô trong giây thứ hai là 17,33 Pa.",
   "keywords": [
     "cyclone",
     "phân cấp bụi",
@@ -31,5 +31,7 @@
       "file": "4.webp",
       "caption": "Chênh áp và nước di động tại tải ghép (HTC-SCI-02A, tr. 37)."
     }
-  ]
+  ],
+  "pdfPages": 77,
+  "license": "CC BY-NC-ND 4.0"
 }

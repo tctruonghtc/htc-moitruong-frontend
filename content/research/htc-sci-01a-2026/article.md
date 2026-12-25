@@ -2,9 +2,9 @@ Khi tải hữu cơ tăng trong một đợt vệ sinh dây chuyền, người v
 
 ## Một phép thử dự báo với bốn quý chưa dùng để hiệu chỉnh
 
-Nhóm nghiên cứu dùng dữ liệu năm 2024 để hiệu chỉnh rồi đối chiếu kết quả với bốn kỳ năm 2025. Có một cách rất đơn giản để kiểm tra giá trị của mô hình. Nếu chỉ lấy trung bình nồng độ đầu ra của năm trước làm dự báo cho từng quý năm sau, sai số sẽ là bao nhiêu?
+Nhóm dùng bốn kỳ năm 2024 để hiệu chỉnh rồi kiểm tra trên bốn kỳ năm 2025. Hai mốc đầu trong lịch mô phỏng là ngày giả định. Khoảng cách từ mốc đầu đến mốc cuối là 641 ngày theo lịch này và 635 ngày theo phiếu lấy mẫu. Kết quả mô hình dưới đây dùng lịch 641 ngày.
 
-Với nhu cầu oxy hóa học (COD), căn bậc hai của trung bình bình phương sai số là 18,18 mg/L khi dùng giá trị trung bình năm trước. Mô hình cho sai số 22,72 mg/L. Trong sáu chỉ tiêu được đối chiếu, chỉ tổng phốt pho có sai số thấp hơn cách dự báo đơn giản. Bốn lần đối chiếu cho mỗi chỉ tiêu cũng chưa đủ để xác định quy luật theo mùa.
+Nếu lấy trung bình năm 2024 làm dự báo cho từng quý năm 2025, sai số căn trung bình bình phương của nhu cầu oxy hóa học (COD) là 18,18 mg/L. Với mô hình, sai số này là 22,72 mg/L. Trong sáu chỉ tiêu, chỉ tổng phốt pho có sai số thấp hơn cách dùng trung bình năm trước. Bốn kỳ kiểm tra chưa đủ để dự báo theo ngày hay xác định quy luật theo mùa.
 
 Kết quả này đặt giới hạn cho cách dùng các đường cong tính toán. Một kỹ sư có thể giữ điều kiện đầu vào như nhau rồi so hai cách cấp khí. Để dự báo COD vào sáng hôm sau, người đó còn cần lịch sản xuất, thời điểm xả nước vệ sinh, lưu lượng theo giờ và trạng thái bùn trước khi có xung tải.
 
@@ -22,9 +22,9 @@ Nghiên cứu đặt một đợt vệ sinh tại chỗ (CIP) trong chuỗi mô 
 
 Hai đỉnh này gợi ý cách bố trí lấy mẫu. Nếu chỉ đo sau hồ vào lúc kết thúc vệ sinh, có thể bỏ qua thời điểm tải cao ở đầu hồ hoặc thời điểm đáp ứng muộn ở cửa ra. Nhật ký vận hành nên ghi giờ bắt đầu và kết thúc mỗi lần vệ sinh theo cùng đồng hồ với thiết bị đo lưu lượng.
 
-Khi chuyển sang điều khiển bằng biến tần, công suất cấp khí trung bình trong mô phỏng là 37,36 kW. Điện năng bình quân kể cả phần phụ trợ giảm từ 1.603,20 xuống 1.179,84 kWh/ngày, tương ứng 26,41%. Cùng lúc, oxy hòa tan trung bình giảm từ 4,118 xuống 1,918 mg/L. Đánh giá riêng hóa đơn điện sẽ bỏ qua thay đổi điều kiện sinh học này.
+Cả hai chế độ bắt đầu từ cùng trạng thái ổn định của chế độ biến tần (VFD). Khi điều khiển bằng VFD, máy thổi dùng trung bình 37,36 kW. So với chạy cố định, riêng khâu thổi khí giảm 32,07% điện năng. Tính cả phụ tải cố định 11,8 kW, điện toàn trạm giảm từ 1.603,20 xuống 1.179,84 kWh/ngày, tức 423,36 kWh/ngày hay 26,41%.
 
-Phép thử thay cách khởi tạo và hệ số giữ bùn cho mức giảm điện 27,79% trong một trường hợp khác. Hai tỷ lệ mô tả độ nhạy của phép tính. Để lập dự toán vận hành, cần đo điện theo nhánh thiết bị và đối chiếu các chu kỳ có tải xử lý tương đương.
+Đổi cách điều khiển cũng làm nồng độ oxy hòa tan trung bình giảm từ 4,118 xuống 1,918 mg/L. Trong một phép thử khác, khi tính lại hệ số giữ bùn và trạng thái ban đầu, mức giảm điện toàn trạm là 27,79%. Cần đo điện từng nhánh, oxy hòa tan và chất lượng nước trong các chu kỳ có tải tương đương để kiểm tra kết quả.
 
 ## Biến nào nên được đo kỹ hơn?
 

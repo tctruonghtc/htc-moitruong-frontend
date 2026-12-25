@@ -1,4 +1,4 @@
-Một bể khử trùng chứa 96,6 m³ nước ở lưu lượng 1.000 m³/ngày có thời gian lưu danh định gần 139 phút. Tuy nhiên, mô phỏng cho thấy chỉ sau khoảng 40 phút, 10% lượng chất chỉ thị thu hồi đã qua cửa ra. Khoảng cách gần 100 phút này đặt ra một câu hỏi quan trọng cho người vận hành. Nước thực sự đi theo đường nào trong bể?
+Với thể tích 96,6 m³ và lưu lượng 1.000 m³/ngày, bể tiếp xúc có thời gian lưu danh định gần 139 phút. Trong mô phỏng cấu hình một tường dọc (G1), chỉ sau khoảng 40 phút đã có 10% lượng chất chỉ thị thu hồi đi qua cửa ra. Nước đã đi theo những đường nào trong bể?
 
 Nghiên cứu HTC-SCI-01C khảo sát dòng chảy ở bể khử trùng và bể lắng thứ cấp của một trạm xử lý nước thải nhà máy bia. Nhóm nghiên cứu dùng hình học từ bản vẽ để thiết lập các kịch bản thủy lực ba chiều và kiểm tra độ nhạy của kết quả với cách chia lưới, hình dạng cửa vào và thời điểm ghi nhận tín hiệu.
 
@@ -18,9 +18,11 @@ Trong kịch bản cửa vào hình vuông cạnh 0,50 m và không sục khí, 
 
 Khi đánh giá hiệu quả sử dụng thể tích bể, kỹ sư còn xét tỷ số T₁₀/T. Vách ngăn chiếm chỗ của nước nên thời gian danh định cũng thay đổi. Vì thế, phần trăm tăng của tỷ số này có thể lớn hơn phần trăm tăng của số phút thực tế. So sánh phương án cần trình bày cả hai đại lượng.
 
-Trên lưới L3, R8 có tỷ số 0,49963 khi tính theo lượng chỉ thị thu hồi trong cửa sổ ghi. Nếu cộng phần đuôi ngoại suy, tỷ số thành 0,50031. Trên lưới L2, dịch thời điểm tham chiếu của xung vào khoảng 0,215 giây làm kết quả chuyển từ 0,500023 xuống 0,499996.
+Với R8–L3, cửa vào cạnh 0,50 m, tỷ số T₁₀/T phụ thuộc vào cách tính lượng chỉ thị thu hồi. Dùng lượng thu trong cửa sổ 3,5T cho W = 0,4996. Cộng phần đuôi ngoại suy cho X = 0,5003. Trên lưới L2, chỉ cần dịch thời điểm tham chiếu của xung vào khoảng 0,215 giây, tỷ số đã chuyển từ 0,500023 xuống 0,499996.
 
-Mốc 0,5 trong nghiên cứu là giá trị tham khảo từ lĩnh vực nước cấp. Việc thay cách xử lý tín hiệu đủ làm kết quả đổi phía quanh mốc này. Do đó, kết luận phù hợp là R8 tiến gần 0,5 trong các điều kiện đã xét. Người thiết kế vẫn cần kiểm tra kích thước cửa, tổn thất áp suất, điều kiện sục khí và khả năng thi công trước khi chọn số vách.
+Mốc 0,5 chỉ để so sánh thủy lực. Hai giá trị nằm hai bên mốc này chưa chứng minh hiệu quả khử trùng. Độ bất định tổng hợp (U_total) bằng 0,0217 chỉ áp dụng cho G1–L3. Muốn đánh giá R8 cần kiểm riêng phương án đó và đo thêm chất khử trùng dư cùng chỉ tiêu vi sinh.
+
+Trong phép thử DN150 trên G1–L2, nhóm thay cả tiết diện lẫn vị trí tâm cửa vào. So với G1 gốc cùng lưới L2, biến thiên của T₁₀/T là −46,64% và của chỉ số phân tán Morrill là +93,42%. Không thể quy riêng hai thay đổi này cho kích thước cửa.
 
 ## Ở bể lắng, cần phân biệt vận tốc điểm với lưu lượng qua mặt
 
@@ -28,7 +30,7 @@ Mốc 0,5 trong nghiên cứu là giá trị tham khảo từ lĩnh vực nướ
 
 Một điểm có vận tốc hướng xuống ở cao độ này chưa cho biết bao nhiêu nước đi ngược qua cửa. Muốn trả lời câu hỏi về lưu lượng, cần cộng thông lượng có dấu qua từng mặt ô của cửa ra. Phép tính dùng 480 mặt và theo dõi cả tổng thông lượng lẫn tổng trị tuyệt đối.
 
-Trong khoảng từ 2,25 đến 3 lần thời gian lưu danh định của bể lắng, tỷ số tích phân phần dòng đi vào so với dòng thuần là 0,0644%. Nếu tính trên toàn bộ thời gian từ lúc khởi động đến 3T, tỷ số là 0,0201%. Việc ghi rõ cửa sổ giúp người đọc hiểu vì sao hai số cùng mô tả một lần chạy.
+Trong cửa sổ muộn từ 2,25T đến 3,00T của bể lắng, tỷ số giữa thể tích nước đi ngược qua cửa và thể tích thuần qua cửa là 0,0644%. Cả hai thể tích đều được tính bằng cách tích phân lưu lượng trên cùng khoảng thời gian. Tỷ số này trả lời câu hỏi khác với số điểm có vận tốc hướng xuống bên dưới máng.
 
 Mô hình đang xét nước đồng nhất. Để đánh giá nguy cơ cuốn bùn qua máng, cần bổ sung số đo chất rắn lơ lửng, cao độ lớp bùn và vận tốc ở hai phía vùng thu nước. Tỷ lệ điểm có vận tốc âm không thể dùng thay tỷ lệ bùn thất thoát.
 

@@ -2,7 +2,7 @@
   "title": "Từ cân bằng nguồn thải đến lựa chọn công nghệ xử lý khí thải ngành gỗ",
   "code": "HTC-SCI-02B",
   "year": 2026,
-  "summary": "Cân bằng lưu huỳnh, mô phỏng tháp rửa và phân tích hấp phụ giúp xác định dữ liệu cần đo trước khi so sánh phương án xử lý khí lò và khí thải sơn.",
+  "summary": "Mô hình tháp rửa cho thấy đổi chế độ xả có thể giảm nhu cầu nước nhưng tăng tích lũy sulfate. Với khí thải sơn, cần kiểm cả thời điểm đột phá của cột than và nhiệt giải hấp.",
   "keywords": [
     "khí thải",
     "cân bằng cháy",
@@ -22,15 +22,17 @@
     },
     {
       "file": "2.webp",
-      "caption": "Kiểm tra pH của 22 trạng thái với PHREEQC (HTC-SCI-02B, tr. 41)."
+      "caption": "Đối chiếu pH của 22 trạng thái với PHREEQC (HTC-SCI-02B, tr. 41)."
     },
     {
       "file": "3.webp",
-      "caption": "pH và sulfate cuối tuần ở ca thử K4 với tải SO₂ 250 mg/m³ (HTC-SCI-02B, tr. 43)."
+      "caption": "Diễn biến pH và sulfate trong tuần ở ca thử độc lập K4 với 250 mg SO₂/m³ khí khô tại 25 °C (HTC-SCI-02B, tr. 43)."
     },
     {
       "file": "4.webp",
-      "caption": "So sánh phương án xử lý ở cùng mức loại bỏ 90% (HTC-SCI-02B, tr. 50)."
+      "caption": "Chi phí vận hành và nhu cầu nhiệt ở cùng mức loại bỏ 90% (HTC-SCI-02B, tr. 50)."
     }
-  ]
+  ],
+  "pdfPages": 84,
+  "license": "CC BY-NC-ND 4.0"
 }

@@ -1,6 +1,6 @@
 {
   "title": "Nước thải nhà máy bia sau đợt vệ sinh dây chuyền sẽ thay đổi thế nào?",
-  "summary": "Tám cặp mẫu theo quý giúp kiểm tra khả năng dự báo COD. Mô phỏng 31 ngày cho thấy vì sao cần theo dõi cả điện cấp khí và chất lượng nước sau hồ.",
+  "summary": "Trong mô phỏng 31 ngày, điều khiển biến tần giảm 26,41% điện toàn trạm và 32,07% điện thổi khí. Muốn kiểm tra lợi ích này, cần đo cả điện và oxy hòa tan.",
   "year": 2026,
   "code": "HTC-SCI-01A",
   "pdfUrl": "https://files.moitruonghtc.com/nghien-cuu/HTC-SCI-01A.pdf",
@@ -16,19 +16,21 @@
   "figures": [
     {
       "file": "1.webp",
-      "caption": "Phối cảnh trạm và cụm hồ sinh học trong mô hình Revit."
+      "caption": "Phối cảnh trạm và cụm hồ sinh học (HTC-SCI-01A, tr. 40)."
     },
     {
       "file": "2.webp",
-      "caption": "Đối chiếu mô hình sinh học và quan hệ lắng của bùn."
+      "caption": "Tổng phốt pho sau lắng khi bật hoặc tắt cơ chế tích lũy phốt pho sinh học và phân bố bùn trong bể lắng (HTC-SCI-01A, tr. 20)."
     },
     {
       "file": "3.webp",
-      "caption": "Độ nhạy Sobol và khoảng tin cậy theo từng chỉ tiêu."
+      "caption": "Độ nhạy Sobol và khoảng tin cậy theo chỉ tiêu (HTC-SCI-01A, tr. 26)."
     },
     {
       "file": "4.webp",
-      "caption": "Đáp ứng của hệ thống trong chuỗi mô phỏng 31 ngày có xung vệ sinh CIP."
+      "caption": "Diễn biến COD, amoni và oxy hòa tan trong mô phỏng 31 ngày có xung vệ sinh 60 giờ (HTC-SCI-01A, tr. 25)."
     }
-  ]
+  ],
+  "pdfPages": 43,
+  "license": "CC BY-NC-ND 4.0"
 }

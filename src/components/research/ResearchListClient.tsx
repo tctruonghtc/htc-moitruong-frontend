@@ -1,0 +1,223 @@
+'use client'
+
+import { useMemo, useState } from 'react'
+import Link from 'next/link'
+import Image from 'next/image'
+import { ArrowRight, Award, BookOpen, ExternalLink, FileText, Globe2, ShieldCheck } from 'lucide-react'
+import type { ResearchCategory, Study } from '@/lib/research-types'
+import { CATEGORY_LABELS } from '@/lib/research-types'
+
+type FilterKey = 'all' | ResearchCategory
+
+export default function ResearchListClient({ items }: { items: Study[] }) {
+  const [filter, setFilter] = useState<FilterKey>('all')
+
+  const counts = useMemo(
+    () => ({
+      all: items.length,
+      wwtp: items.filter((s) => s.category === 'wwtp').length,
+      apcd: items.filter((s) => s.category === 'apcd').length,
+      river: items.filter((s) => s.category === 'river').length,
+    }),
+    [items]
+  )
+
+  const doiCount = items.filter((s) => Boolean(s.zenodoDoi)).length
+  const bilingualCount = items.filter((s) => Boolean(s.pdfEnUrl)).length
+
+  const visible = useMemo(
+    () => (filter === 'all' ? items : items.filter((s) => s.category === filter)),
+    [filter, items]
+  )
+
+  return (
+    <div className="bg-slate-50 text-slate-800">
+      {/* Hero Banner */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-brand-900 to-accent-900 pt-28 pb-16 text-white md:pt-36 md:pb-20">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 18% 24%, #22c55e 0, transparent 38%), radial-gradient(circle at 82% 76%, #38bdf8 0, transparent 42%)',
+          }}
+        />
+        <div className="relative mx-auto max-w-7xl px-6 md:px-10">
+          <div className="max-w-3xl">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-200 backdrop-blur-sm">
+              <BookOpen className="h-3.5 w-3.5" />
+              Trung tâm Nghiên cứu Khoa học và Công nghệ · HTC
+            </p>
+            <h1 className="mt-5 text-4xl font-bold tracking-tight text-white md:text-5xl">
+              Nghiên cứu khoa học độc lập
+            </h1>
+            <p className="mt-4 text-lg leading-relaxed text-slate-200">
+              Tuyển tập công trình mô hình hóa, kiểm chứng số và đối chiếu dữ liệu gốc trong xử lý nước thải, khí thải và chất lượng nước mặt — phục vụ minh bạch kỹ thuật cho doanh nghiệp và cộng đồng học thuật.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
+            <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
+              <p className="text-3xl font-bold text-white">{items.length}</p>
+              <p className="mt-1 text-xs font-medium text-slate-200">Công trình công bố</p>
+            </div>
+            <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
+              <p className="text-3xl font-bold text-emerald-300">{doiCount}</p>
+              <p className="mt-1 text-xs font-medium text-slate-200">Định danh DOI Zenodo</p>
+            </div>
+            <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
+              <p className="text-3xl font-bold text-sky-300">3</p>
+              <p className="mt-1 text-xs font-medium text-slate-200">Nhóm chuyên đề kỹ thuật</p>
+            </div>
+            <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
+              <p className="text-3xl font-bold text-cyan-200">{bilingualCount}</p>
+              <p className="mt-1 text-xs font-medium text-slate-200">Hồ sơ song ngữ VI–EN</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Filter Bar + Cards */}
+      <section className="mx-auto max-w-7xl px-6 py-12 md:px-10 md:py-16">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-6">
+          <div className="flex flex-wrap gap-2">
+            {(
+              [
+                { key: 'all', label: `Tất cả (${counts.all})` },
+                { key: 'river', label: `${CATEGORY_LABELS.river.short} (${counts.river})` },
+                { key: 'apcd', label: `${CATEGORY_LABELS.apcd.short} (${counts.apcd})` },
+                { key: 'wwtp', label: `${CATEGORY_LABELS.wwtp.short} (${counts.wwtp})` },
+              ] as { key: FilterKey; label: string }[]
+            ).map((btn) => (
+              <button
+                key={btn.key}
+                type="button"
+                onClick={() => setFilter(btn.key)}
+                className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
+                  filter === btn.key
+                    ? 'bg-brand-800 text-white shadow-sm'
+                    : 'border border-slate-200 bg-white text-slate-700 hover:border-brand-300 hover:text-brand-800'
+                }`}
+              >
+                {btn.label}
+              </button>
+            ))}
+          </div>
+          <p className="text-xs font-medium text-slate-500">
+            Đang hiển thị <strong className="text-slate-800">{visible.length}</strong> nghiên cứu
+          </p>
+        </div>
+
+        <div className="mt-10 grid gap-8 md:grid-cols-2">
+          {visible.map((s) => {
+            const cat = CATEGORY_LABELS[s.category]
+            return (
+              <article
+                key={s.slug}
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:border-brand-300 hover:shadow-xl"
+              >
+                <Link href={`/nghien-cuu-khoa-hoc/${s.slug}`} className="relative block aspect-[16/10] overflow-hidden bg-slate-100">
+                  <Image
+                    src={`/research/${s.slug}/${s.coverImage}`}
+                    alt={s.title}
+                    width={1600}
+                    height={1000}
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-900/60 to-transparent" />
+                  <div className="absolute left-4 top-4 flex flex-wrap gap-2">
+                    <span className="rounded-full bg-slate-900/85 px-3 py-1 text-xs font-bold tracking-wide text-white backdrop-blur-sm">
+                      {s.code} · {s.year}
+                    </span>
+                    {s.version && (
+                      <span className="rounded-full bg-emerald-600/95 px-2.5 py-1 text-xs font-semibold text-white">
+                        v{s.version}
+                      </span>
+                    )}
+                    {s.pdfEnUrl && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-sky-600/95 px-2.5 py-1 text-xs font-semibold text-white">
+                        <Globe2 className="h-3 w-3" />
+                        VI · EN
+                      </span>
+                    )}
+                  </div>
+                  <div className="absolute bottom-3 left-4 flex flex-wrap gap-2">
+                    <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${cat.badgeClass}`}>
+                      {cat.label}
+                    </span>
+                  </div>
+                </Link>
+
+                <div className="flex flex-1 flex-col p-6">
+                  <h2 className="text-xl font-bold leading-snug text-slate-900 transition group-hover:text-brand-800">
+                    <Link href={`/nghien-cuu-khoa-hoc/${s.slug}`}>{s.title}</Link>
+                  </h2>
+                  <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-slate-600">{s.summary}</p>
+
+                  {s.author && (
+                    <p className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-slate-700">
+                      <Award className="h-3.5 w-3.5 text-brand-700" />
+                      {s.author.name}
+                      {s.author.orcid && (
+                        <span className="font-mono text-[11px] text-slate-500">· ORCID {s.author.orcid}</span>
+                      )}
+                    </p>
+                  )}
+
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {s.keywords.slice(0, 4).map((kw) => (
+                      <span
+                        key={kw}
+                        className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600"
+                      >
+                        {kw}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-5">
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      {s.zenodoDoi ? (
+                        <span className="inline-flex items-center gap-1 font-medium text-emerald-700">
+                          <ShieldCheck className="h-3.5 w-3.5" />
+                          DOI Zenodo
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 text-slate-400">
+                          <FileText className="h-3.5 w-3.5" />
+                          PDF công khai
+                        </span>
+                      )}
+                      {s.pdfPages && (
+                        <span className="text-slate-400">· {s.pdfPages} trang</span>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-3">
+                      {s.zenodoDoi && (
+                        <a
+                          href={`https://doi.org/${s.zenodoDoi}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-slate-400 transition hover:text-accent-600"
+                          title={`Mở DOI ${s.zenodoDoi}`}
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                        </a>
+                      )}
+                      <Link
+                        href={`/nghien-cuu-khoa-hoc/${s.slug}`}
+                        className="inline-flex items-center gap-1 text-sm font-bold text-brand-800 transition group-hover:gap-2"
+                      >
+                        Xem nghiên cứu
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            )
+          })}
+        </div>
+      </section>
+    </div>
+  )
+}

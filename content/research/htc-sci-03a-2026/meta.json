@@ -1,0 +1,98 @@
+{
+  "title": "Chất lượng nước sông Sài Gòn dưới tác động của nguồn xả ven bờ",
+  "code": "HTC-SCI-03A",
+  "year": 2026,
+  "version": "2.0",
+  "category": "river",
+  "pdfPages": 70,
+  "summary": "Đối chứng oxy hòa tan (DO) và amoni (NH₄) trên đoạn sông Sài Gòn chịu triều dài 13,82 km bằng MIKE 21 FM ghép nối ECO Lab trên hai lưới L2/L3, tích hợp sổ cân bằng khối lượng oxy, thử nghiệm tái sinh nitơ nội sinh và bản vẽ BIM 3D.",
+  "author": {
+    "name": "Trương Công Trường",
+    "orcid": "0009-0005-6682-1391",
+    "affiliation": "CÔNG TY TNHH TÀI NGUYÊN VÀ MÔI TRƯỜNG HTC"
+  },
+  "license": "CC BY-NC-ND 4.0",
+  "keywords": [
+    "sông Sài Gòn",
+    "MIKE 21 FM",
+    "ECO Lab",
+    "oxy hòa tan (DO)",
+    "amoni (NH₄)",
+    "nitrat hóa",
+    "cân bằng khối lượng oxy",
+    "nhạy lưới L2/L3",
+    "BIM Revit"
+  ],
+  "pdfUrl": "https://zenodo.org/records/25599383/files/HTC-SCI-03A.pdf?download=1",
+  "pdfEnUrl": "https://zenodo.org/records/25599383/files/HTC-SCI-03A_EN.pdf?download=1",
+  "zenodoDoi": "10.5281/zenodo.25203115",
+  "coverImage": "1.webp",
+  "interactiveMode": "saigon-03a",
+  "highlights": [
+    {
+      "value": "−85,20% / −90,08%",
+      "label": "Giảm đỉnh ΔNH₄ (KB5 vs KB2)",
+      "note": "Trên lưới trung bình L2 và lưới mịn L3"
+    },
+    {
+      "value": "< 0,000007%",
+      "label": "Phần dư cân bằng khối lượng oxy",
+      "note": "+0,02054 kg O₂ ở Dry; +0,04788 kg O₂ ở Ref"
+    },
+    {
+      "value": "95,99%",
+      "label": "Khớp cực trị mực nước 04/2020",
+      "note": "287/299 đỉnh–chân triều trong 5 cm tại 4 trạm"
+    },
+    {
+      "value": "70 tr. VI + 70 tr. EN",
+      "label": "Hồ sơ song ngữ & 16 bản vẽ A3",
+      "note": "Tích hợp GIS – BIM – MIKE · Zenodo v2.0"
+    }
+  ],
+  "limitations": [
+    "Lệch lịch giữa chuỗi mực nước đối chứng (tháng 4/2020) và mẫu quan trắc chất lượng nước công khai (tháng 4/2021), chưa có chuỗi ghép cặp theo giờ (matched_hourly = 0).",
+    "Thủy lực 2D chưa hiệu chỉnh khép kín tại Thủ Dầu Một (Bias −20,78 / −16,27 cm, RMSE 38,11 / 36,22 cm, trễ +1 giờ, cố định nhám Manning n = 0,030).",
+    "Mô hình 2D trung bình theo chiều sâu quy đổi 8 cửa khuếch tán Duckbill (BIM) thành 5 vị trí nguồn trên 4 ô lưới; KB5 gộp đồng thời giảm tải và phân bố nhiều cửa nên chưa tách riêng tác dụng số cửa.",
+    "Kiểm nhạy trên hai cấp lưới (L2/L3), chưa có chuỗi 3 lưới hội tụ GCI trên Ref/KB2/KB5; phép thử bước thời gian dt15 chỉ thực hiện trên nền Dry.",
+    "Hiệu chỉnh dịch tọa độ hiển thị lưới NON-UTM (+196,51 m E, −111,99 m N) chỉ phục vụ đối chiếu nền bản đồ OSM, không thay thế đo đạc trắc địa; khác nhãn NH3_N/NH4_N tại SG2 tháng 4/2021."
+  ],
+  "figures": [
+    {
+      "file": "1.webp",
+      "tag": "GIS-01",
+      "afterSection": 0,
+      "caption": "Toàn cảnh vệ tinh Sentinel-2 L2A đoạn sông Sài Gòn 13,82 km cùng 6 điểm kiểm soát (HTC-SCI-03A, tờ GIS-01)."
+    },
+    {
+      "file": "2.webp",
+      "tag": "BIM · SN-01",
+      "afterSection": 1,
+      "caption": "Cấu tạo tuyến ống và cụm khuếch tán 8 họng Duckbill trong mô hình BIM Revit 2027 LOD 350 (HTC-SCI-03A, tờ SN-01)."
+    },
+    {
+      "file": "3.webp",
+      "tag": "MIKE · MH-02",
+      "afterSection": 2,
+      "caption": "Bảng quá trình sinh hóa ECO Lab và trường phân bố DO, NH₄ trên lưới mịn L3 tại h120 (HTC-SCI-03A, tờ MH-02)."
+    },
+    {
+      "file": "4.webp",
+      "tag": "KT-01",
+      "afterSection": 3,
+      "caption": "Sổ cân bằng khối lượng oxy trong 96 giờ sau khởi động trên hai nền Dry và Ref (HTC-SCI-03A, tờ KT-01)."
+    },
+    {
+      "file": "5.webp",
+      "tag": "KT-02",
+      "afterSection": 4,
+      "caption": "Tái sinh amoni và chuyển hóa nitơ theo ba mức hệ số y = 0,30; 0,06 và 0,08 g N/g BOD (HTC-SCI-03A, tờ KT-02)."
+    },
+    {
+      "file": "6.webp",
+      "tag": "KT-04",
+      "afterSection": 5,
+      "caption": "Chênh lệch DO đồng thời D = KB5 − KB2 trong 97 mốc giờ tại DX-01 và S2 trên L2/L3 (HTC-SCI-03A, tờ KT-04)."
+    }
+  ]
+}

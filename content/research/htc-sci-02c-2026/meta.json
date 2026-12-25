@@ -1,6 +1,6 @@
 {
   "title": "Thông gió buồng sơn và nguy cơ bỏ sót vùng hút yếu",
-  "summary": "Khi sức cản màng lọc tăng gấp đôi ở một vùng, mô phỏng khoang chung cho thấy lưu lượng tại đó giảm 30% dù tổng lưu lượng chỉ giảm 2,8%.",
+  "summary": "Khi sức cản màng đầu tăng gấp đôi, mô phỏng khí sạch ở khoang chung cho thấy lưu lượng vùng đầu giảm 30,0% dù tổng lưu lượng chỉ giảm 2,8%.",
   "keywords": [
     "thông gió buồng sơn",
     "mô phỏng khí sạch đẳng nhiệt",
@@ -33,5 +33,7 @@
       "file": "4.webp",
       "caption": "Khoảng dự phòng theo ngân sách đo ở lưới điều chỉnh (HTC-SCI-02C, tr. 39)."
     }
-  ]
+  ],
+  "pdfPages": 78,
+  "license": "CC BY-NC-ND 4.0"
 }

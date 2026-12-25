@@ -99,3 +99,9 @@ Format: `## [YYYY-MM-DD] <action> | <title>`
 [01A](content/research/htc-sci-01a-2026/article.md) · [01B](content/research/htc-sci-01b-2026/article.md) · [01C](content/research/htc-sci-01c-2026/article.md)
 
 Đã xuất bản **01A / 01B / 01C (PA1_Final)** với Trang 2 hợp nhất, Phụ lục A sạch 2 mã QR + ghi chú thẩm quyền (`NQ 66.19/2026/NQ-CP`, `QĐ 2996/QĐ-UBND`), PDF trên Cloudflare R2 và DOI Zenodo mới (`10.5281/zenodo.25586850`, `25586852`, `25586854`). Thay thế 3 bản ghi cũ đã thu hồi (`25586185`, `25586189`, `25586200`).
+
+## 25/12/2026 · Nâng cấp giao diện Nghiên cứu khoa học, đồng bộ 01A–02C & phát hành 03A v2.0
+
+- Nâng cấp giao diện `/nghien-cuu-khoa-hoc` và `/nghien-cuu-khoa-hoc/[slug]` (`ResearchListClient.tsx`, `ResearchArticleClient.tsx`, `Saigon03aInteractivePanel.tsx`, `research-types.ts`).
+- Áp dụng nội dung đã kiểm chứng Đợt 1 (`web.patch`) cho `HTC-SCI-01A/01B/01C/02A/02B/02C` và đồng bộ `pdfPages` thực tế (`43/45/46/77/84/78` tr.) cùng `license: CC BY-NC-ND 4.0` (`01B` R5.1 đã vá `Bảng 5.2 = 27 °C` trên R2 live).
+- Công bố `HTC-SCI-03A v2.0` (`70` tr. VI + `70` tr. EN, Zenodo DOI `10.5281/zenodo.25203115`).
