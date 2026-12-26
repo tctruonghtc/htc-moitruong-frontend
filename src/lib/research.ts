@@ -16,7 +16,12 @@ function inferCategory(code: string, explicit?: ResearchCategory): ResearchCateg
 }
 
 function isAllowedPdfUrl(url: string, code: string): boolean {
-  if (url === `https://files.moitruonghtc.com/nghien-cuu/${code}.pdf`) return true
+  if (
+    url === `https://files.moitruonghtc.com/nghien-cuu/${code}.pdf` ||
+    url === `https://files.moitruonghtc.com/nghien-cuu/${code}_Preprint_EN.pdf`
+  ) {
+    return true
+  }
   const zenodoRe = new RegExp(`^https://zenodo\\.org/records/\\d+/files/${code}[^/]*\\.pdf(\\?download=1)?$`)
   return zenodoRe.test(url)
 }

@@ -105,3 +105,8 @@ Format: `## [YYYY-MM-DD] <action> | <title>`
 - Nâng cấp giao diện `/nghien-cuu-khoa-hoc` và `/nghien-cuu-khoa-hoc/[slug]` (`ResearchListClient.tsx`, `ResearchArticleClient.tsx`, `Saigon03aInteractivePanel.tsx`, `research-types.ts`).
 - Áp dụng nội dung đã kiểm chứng Đợt 1 (`web.patch`) cho `HTC-SCI-01A/01B/01C/02A/02B/02C` và đồng bộ `pdfPages` thực tế (`43/45/46/77/84/78` tr.) cùng `license: CC BY-NC-ND 4.0` (`01B` R5.1 đã vá `Bảng 5.2 = 27 °C` trên R2 live).
 - Công bố `HTC-SCI-03A v2.0` (`70` tr. VI + `70` tr. EN, Zenodo DOI `10.5281/zenodo.25203115`).
+
+## 26/12/2026 · Gắn 6 bản Preprint tiếng Anh (`VI · EN`) cho `HTC-SCI-01A–02C`
+
+- Mở cho phép `https://files.moitruonghtc.com/nghien-cuu/${code}_Preprint_EN.pdf` trong `src/lib/research.ts`.
+- Gắn `pdfEnUrl` cho cả 6 nghiên cứu `01A–02C` (nâng tổng số hồ sơ song ngữ `VI · EN` trên website lên **`7/7`** cùng `03A v2.0`).
