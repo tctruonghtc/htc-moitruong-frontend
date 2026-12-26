@@ -16,22 +16,66 @@
   "figures": [
     {
       "file": "1.webp",
+      "tag": "MH-01 · Sơ đồ trạm",
+      "afterSection": 0,
       "caption": "Mạng đường ống và vị trí các bể trong mô hình trạm (HTC-SCI-01B, tr. 43)."
     },
     {
       "file": "2.webp",
+      "tag": "PHREEQC · HH-01",
+      "afterSection": 1,
       "caption": "Chỉ số bão hòa calcit, LSI và vivianit ở sáu trạng thái nước (HTC-SCI-01B, tr. 21)."
     },
     {
       "file": "3.webp",
+      "tag": "PHREEQC · HH-02",
+      "afterSection": 2,
       "caption": "Phốt pho hòa tan theo pH ban đầu của mẻ (HTC-SCI-01B, tr. 25)."
     },
     {
       "file": "4.webp",
+      "tag": "KIỀM · HH-03",
+      "afterSection": 3,
       "caption": "Kiềm dư và pH theo lượng nitơ bị oxy hóa (HTC-SCI-01B, tr. 27)."
     }
   ],
   "pdfPages": 45,
   "license": "CC BY-NC-ND 4.0",
-  "pdfEnUrl": "https://files.moitruonghtc.com/nghien-cuu/HTC-SCI-01B_Preprint_EN.pdf"
+  "pdfEnUrl": "https://files.moitruonghtc.com/nghien-cuu/HTC-SCI-01B_Preprint_EN.pdf",
+  "author": {
+    "name": "Trung tâm Nghiên cứu Khoa học và Công nghệ — HTC",
+    "orcid": "0009-0005-6682-1391",
+    "affiliation": "CÔNG TY TNHH TÀI NGUYÊN VÀ MÔI TRƯỜNG HTC"
+  },
+  "version": "1.1",
+  "interactiveMode": "wwtp-01b",
+  "highlights": [
+    {
+      "value": "0,03421%",
+      "label": "Sai số điện tích tuyệt đối cực đại",
+      "note": "Kiểm tính toán trên 5.702 mẻ nền"
+    },
+    {
+      "value": "500 vs 127",
+      "label": "Số bộ đạt: PAC 10 mg/L so FeCl₃ 160 mg/L",
+      "note": "CO₂ cố định, 500 bộ ghép cặp; tách nitơ; chuyển hóa nitơ 500 vs 124"
+    },
+    {
+      "value": "151 vs 398",
+      "label": "Đảo thứ tự khi đổi kép log K Variscite + HFO",
+      "note": "Tách nitơ; chuyển hóa nitơ 156 vs 387; lọc Al ≤ 0,2 mg/L giữ 438/500 và 443/500"
+    },
+    {
+      "value": "45 tr. VI + 10 tr. EN",
+      "label": "Hồ sơ song ngữ, kèm 4 bản vẽ A3",
+      "note": "Kèm 4 bản vẽ A3 & DOI Zenodo (10.5281/zenodo.25586852)"
+    }
+  ],
+  "limitations": [
+    "Mô hình cân bằng từng mẻ (PHREEQC, bản v1.1 ở 27 °C) chưa mô tả động học khuấy, tạo bông, lắng và hồi lưu bùn; bắt buộc thử jar-test bằng nước thực trước khi chọn hóa chất hoặc liều.",
+    "So sánh chạy trên 500 bộ nước nền ghép cặp giả định, chỉ mô tả tập nước đó chứ chưa cho biết xác suất đạt mục tiêu tại trạm.",
+    "Phép đếm ban đầu ở điều kiện CO₂ cố định, ba tiêu chí và chưa xét nhôm dư; thứ tự hai tác nhân đảo chiều khi đổi đồng thời giả thiết về cân bằng khoáng và vị trí hấp phụ trên oxit sắt ngậm nước.",
+    "Kết quả nhạy với giả thiết hóa học: ngăn chuyển hóa nitơ làm phốt pho hòa tan tăng từ 1,977 lên 2,049 mg P/L; cho 5% bông phốt pho thoát theo nước đẩy tổng phốt pho từ 1,977 lên 2,038 mg P/L.",
+    "Kiềm dư và chỉ số bão hòa calcit phụ thuộc độ kiềm hóa của sản phẩm (83,3% so 50% cho kiềm dư 69,17 so 57,04 mg CaCO₃/L ở 35 mg N/L, PAC 40 mg/L); cần kiểm bề mặt thiết bị để ước lượng cặn thực tế."
+  ]
 }

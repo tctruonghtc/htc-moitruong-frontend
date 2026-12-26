@@ -16,26 +16,72 @@
   "figures": [
     {
       "file": "1.webp",
+      "tag": "MH-01 · Phối cảnh",
+      "afterSection": 0,
       "caption": "Mặt cắt phối cảnh bể tiếp xúc và bể lắng thứ cấp (HTC-SCI-01C, tr. 45)."
     },
     {
       "file": "2.webp",
+      "tag": "CFD · MH-02",
+      "afterSection": 1,
       "caption": "Đường nước và vị trí vách ngăn trong năm cấu hình (HTC-SCI-01C, tr. 18)."
     },
     {
       "file": "3.webp",
+      "tag": "CFD · LƯỚI-01",
+      "afterSection": 2,
       "caption": "Mặt bằng và mặt đứng lưới G1–L3 (HTC-SCI-01C, tr. 18)."
     },
     {
       "file": "4.webp",
+      "tag": "RTD · KT-01",
+      "afterSection": 3,
       "caption": "Mật độ và phân bố tích lũy thời gian lưu của chất chỉ thị (HTC-SCI-01C, tr. 25)."
     },
     {
       "file": "5.webp",
+      "tag": "CFD · KT-02",
+      "afterSection": 4,
       "caption": "Vận tốc và phân bố chất chỉ thị trên mặt cắt ngang bể (HTC-SCI-01C, tr. 25)."
     }
   ],
   "pdfPages": 46,
   "license": "CC BY-NC-ND 4.0",
-  "pdfEnUrl": "https://files.moitruonghtc.com/nghien-cuu/HTC-SCI-01C_Preprint_EN.pdf"
+  "pdfEnUrl": "https://files.moitruonghtc.com/nghien-cuu/HTC-SCI-01C_Preprint_EN.pdf",
+  "author": {
+    "name": "Trung tâm Nghiên cứu Khoa học và Công nghệ — HTC",
+    "orcid": "0009-0005-6682-1391",
+    "affiliation": "CÔNG TY TNHH TÀI NGUYÊN VÀ MÔI TRƯỜNG HTC"
+  },
+  "version": "1.0",
+  "interactiveMode": "wwtp-01c",
+  "highlights": [
+    {
+      "value": "T ≈ 139 phút",
+      "label": "Thời gian lưu danh định bể tiếp xúc",
+      "note": "96,6 m³ ở 1.000 m³/ngày; T₁₀ chỉ 40,4 phút với cấu hình G1"
+    },
+    {
+      "value": "0,4996 / 0,5003",
+      "label": "T₁₀/T của R8–L3, cửa 0,50 m",
+      "note": "W (cửa sổ 3,5T) và X (cộng phần đuôi ngoại suy); tám vách chiếm 4,97 m³"
+    },
+    {
+      "value": "97,64% / 99,49%",
+      "label": "Thu hồi chỉ thị trên G1–L3 (W / X)",
+      "note": "Thời gian trung bình/T 0,950 → 1,014; U_total ±0,0217 chỉ áp dụng cho G1–L3"
+    },
+    {
+      "value": "46 tr. VI + 10 tr. EN",
+      "label": "Hồ sơ song ngữ, kèm 4 bản vẽ A3",
+      "note": "Kèm 4 bản vẽ A3 & DOI Zenodo (10.5281/zenodo.25586854)"
+    }
+  ],
+  "limitations": [
+    "Mô hình CFD xét nước đồng nhất, chưa có chất rắn lơ lửng, cao độ lớp bùn hay vận tốc hai phía vùng thu nước nên tỷ lệ điểm có vận tốc hướng xuống không thể dùng thay tỷ lệ bùn thất thoát.",
+    "Hình học lấy từ bản vẽ; chưa xác nhận hiện trường lối đi tắt, chiều rộng khe quay đầu, vị trí đường ống, mực nước và chế độ cấp khí.",
+    "Kết quả phụ thuộc cách tính lượng chỉ thị thu hồi (W trong cửa sổ 3,5T so X có ngoại suy đuôi) và thời điểm tham chiếu xung: dịch khoảng 0,215 giây trên lưới L2 đổi T₁₀/T từ 0,500023 xuống 0,499996.",
+    "U_total = ±0,0217 chỉ áp dụng cho G1–L3, chưa hiệu riêng cho R8; mốc 0,5 chỉ để so sánh thủy lực, chưa chứng minh hiệu quả khử trùng (cần đo chất khử trùng dư và chỉ tiêu vi sinh).",
+    "Phép thử cửa DN150 trên G1–L2 thay đồng thời vị trí tâm và tiết diện cửa vào (T₁₀/T −46,64%, chỉ số phân tán Morrill +93,42%) nên không tách riêng được tác dụng kích thước cửa."
+  ]
 }

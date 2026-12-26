@@ -25,6 +25,8 @@ import {
 import type { ArticleSection, ResearchFigure, Study } from '@/lib/research-types'
 import { CATEGORY_LABELS } from '@/lib/research-types'
 import Saigon03aInteractivePanel from './Saigon03aInteractivePanel'
+import Bo01WwtpInteractivePanel from './Bo01WwtpInteractivePanel'
+import Bo02ApcdInteractivePanel from './Bo02ApcdInteractivePanel'
 
 type Props = {
   study: Study
@@ -403,6 +405,18 @@ export default function ResearchArticleClient({ study, intro, sections, related 
                     {study.interactiveMode === 'saigon-03a' && idx === sections.length - 1 && (
                       <Saigon03aInteractivePanel />
                     )}
+                    {(study.interactiveMode === 'wwtp-01a' ||
+                      study.interactiveMode === 'wwtp-01b' ||
+                      study.interactiveMode === 'wwtp-01c') &&
+                      idx === sections.length - 1 && (
+                        <Bo01WwtpInteractivePanel mode={study.interactiveMode} />
+                      )}
+                    {(study.interactiveMode === 'apcd-02a' ||
+                      study.interactiveMode === 'apcd-02b' ||
+                      study.interactiveMode === 'apcd-02c') &&
+                      idx === sections.length - 1 && (
+                        <Bo02ApcdInteractivePanel mode={study.interactiveMode} />
+                      )}
 
                     {figs.map(({ fig, index }) => (
                       <figure

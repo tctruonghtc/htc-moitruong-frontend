@@ -110,3 +110,9 @@ Format: `## [YYYY-MM-DD] <action> | <title>`
 
 - Mở cho phép `https://files.moitruonghtc.com/nghien-cuu/${code}_Preprint_EN.pdf` trong `src/lib/research.ts`.
 - Gắn `pdfEnUrl` cho cả 6 nghiên cứu `01A–02C` (nâng tổng số hồ sơ song ngữ `VI · EN` trên website lên **`7/7`** cùng `03A v2.0`).
+
+## 26/12/2026 · Nâng cấp toàn diện `01A–02C` ngang chuẩn `03A` (Mức 2)
+
+- Phối hợp 3 Hermes Worker (`xpl-daily`) + kiểm toán trực tiếp trên 6 PDF gốc (đính chính bảng 9.7 tr.47 của `02C`: `H1-719` NPV `−8,06 / −0,58`, `H2-647` `−3,57 / +3,49` triệu VND).
+- Bổ sung `author` (`Trung tâm Nghiên cứu Khoa học và Công nghệ — HTC`, ORCID `0009-0005-6682-1391`), `version` (`v1.0` cho `01A/01C/02A/02B/02C`, `v1.1` cho `01B` R5.1), 4 thẻ KPI `highlights`, hộp `limitations`, `tag`/`afterSection` hình, bảng tóm tắt Markdown trong `article.md`.
+- Bổ sung 3 ảnh bìa A3 sạch PA1 (`cover.webp`: `02A HH-02`, `02B HH-04`, `02C KT-03`) và 2 component tương tác `Bo01WwtpInteractivePanel.tsx` + `Bo02ApcdInteractivePanel.tsx` cho đủ **7/7 nghiên cứu**.

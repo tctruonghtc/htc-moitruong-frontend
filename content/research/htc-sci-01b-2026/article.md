@@ -32,6 +32,18 @@ Khi cho phép chuyển hóa nitơ, cùng phép so sánh cho kết quả 500/500 
 
 Chỉ số bão hòa của calcit giúp nhận diện điều kiện thuận lợi cho tạo cặn. Để ước tính lượng cặn thực sự hình thành, cần kiểm tra bề mặt thiết bị và so pH lúc lấy mẫu với pH sau khi nước tiếp xúc không khí.
 
+
+**Bảng tóm tắt các chỉ tiêu chính**
+
+| Chỉ tiêu | Giá trị | Ghi chú |
+|---|---|---|
+| Kiểm tra điện tích | Sai số tuyệt đối cực đại 0,03421% | Trên 5.702 mẻ nền |
+| Bộ ghép cặp | 500 bộ | CO₂ cố định; P hòa tan ≤ 2 mg P/L, pH ≥ 6,8, kiềm dư ≥ 60 mg CaCO₃/L |
+| Tách nitơ: PAC 10 vs FeCl₃ 160 (mg/L) | 500 vs 127 bộ đạt | Đổi kép log K Variscite + HFO: 151 vs 398 |
+| Chuyển hóa nitơ: PAC 10 vs FeCl₃ 160 | 500 vs 124 bộ đạt | Đổi kép: 156 vs 387 |
+| Lọc nhôm hòa tan ≤ 0,2 mg/L | Còn 438/500 (tách nitơ) và 443/500 (chuyển hóa nitơ) | Bổ sung tiêu chí kim loại dư |
+| Mất 5% bông phốt pho | Tổng phốt pho 1,977 → 2,038 mg P/L | Vượt mục tiêu 2 mg P/L; bắt buộc jar-test trên nước thực |
+
 ## Cách tổ chức thử nghiệm trước khi chọn liều
 
 Mô hình tính cân bằng từng mẻ, chưa mô tả động học khuấy, tạo bông, lắng và hồi lưu bùn. Trước khi chọn hóa chất hay liều vận hành, cần thử keo tụ trong cốc (jar-test) bằng nước thực. Có thể lấy nước sau lắng và sau cụm hồ trong cùng đợt, chia từng mẫu thành các cốc đối chứng và các cốc thử liều.

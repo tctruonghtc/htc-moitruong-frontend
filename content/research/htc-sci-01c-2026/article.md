@@ -34,6 +34,18 @@ Trong cửa sổ muộn từ 2,25T đến 3,00T của bể lắng, tỷ số gi�
 
 Mô hình đang xét nước đồng nhất. Để đánh giá nguy cơ cuốn bùn qua máng, cần bổ sung số đo chất rắn lơ lửng, cao độ lớp bùn và vận tốc ở hai phía vùng thu nước. Tỷ lệ điểm có vận tốc âm không thể dùng thay tỷ lệ bùn thất thoát.
 
+
+**Bảng tóm tắt các chỉ tiêu chính**
+
+| Chỉ tiêu | Giá trị | Ghi chú |
+|---|---|---|
+| Thời gian lưu danh định | T ≈ 139 phút | Thể tích 96,6 m³, lưu lượng 1.000 m³/ngày |
+| T₁₀ ở lưu lượng thiết kế | 40,4 phút (G1) vs 73,5 phút (G2) | G1 một tường dọc, G2 ba vách ngang; cùng thể tích nước |
+| Bổ sung vách vào G1 | T₁₀ 58,6 phút (R6) và 66,0 phút (R8) | Cửa vào vuông 0,50 m, không sục khí |
+| R8–L3, cửa 0,50 m | W = 0,4996; X = 0,5003 | Vách chiếm 4,97 m³ |
+| G1–L3 | Thu hồi 97,64% (W) / 99,49% (X); thời gian trung bình/T 0,950 → 1,014 | U_total ±0,0217 chỉ cho G1–L3 |
+| Cửa DN150 trên G1–L2 | T₁₀/T −46,64%; chỉ số phân tán Morrill +93,42% | Thay đồng thời tâm và tiết diện cửa vào |
+
 ## Từ kết quả mô phỏng đến kế hoạch đo
 
 Trước khi thử chất chỉ thị, nhóm hiện trường cần xác nhận lối đi tắt, chiều rộng khe quay đầu, vị trí đường ống, mực nước và chế độ cấp khí. Một thay đổi ở cửa vào có thể làm phân bố dòng chảy khác với hình học lấy từ bản vẽ.

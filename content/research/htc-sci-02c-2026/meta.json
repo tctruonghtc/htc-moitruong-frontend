@@ -15,26 +15,76 @@
   "year": 2026,
   "pdfUrl": "https://files.moitruonghtc.com/nghien-cuu/HTC-SCI-02C.pdf",
   "zenodoDoi": "10.5281/zenodo.25560670",
-  "coverImage": "1.webp",
+  "coverImage": "cover.webp",
   "figures": [
     {
+      "file": "cover.webp",
+      "tag": "KT-03",
+      "afterSection": 0,
+      "caption": "Mặt cắt buồng sơn và hai cấu hình khoang hút trên mô hình tham chiếu (HTC-SCI-02C, tờ KT-03)."
+    },
+    {
       "file": "1.webp",
+      "tag": "Vận tốc trên màng – 4 ca kép, lưới điều chỉnh",
+      "afterSection": 0,
       "caption": "Vận tốc trên màng của bốn ca kép, lưới điều chỉnh (HTC-SCI-02C, tr. 34)."
     },
     {
       "file": "2.webp",
+      "tag": "Áp tĩnh sau 9 ô lọc (y = 0,375 m)",
+      "afterSection": 1,
       "caption": "Áp tĩnh tương đối sau chín ô lọc tại y = 0,375 m trên lưới 23.652 ô (HTC-SCI-02C, tr. 35)."
     },
     {
       "file": "3.webp",
+      "tag": "Vận tốc trước màng & áp sau màng – H1/H2",
+      "afterSection": 2,
       "caption": "Vận tốc trước màng và áp suất sau màng ở H1 và H2 (HTC-SCI-02C, tr. 36)."
     },
     {
       "file": "4.webp",
+      "tag": "Khoảng dự phòng theo ngân sách đo",
+      "afterSection": 3,
       "caption": "Khoảng dự phòng theo ngân sách đo ở lưới điều chỉnh (HTC-SCI-02C, tr. 39)."
     }
   ],
   "pdfPages": 78,
   "license": "CC BY-NC-ND 4.0",
-  "pdfEnUrl": "https://files.moitruonghtc.com/nghien-cuu/HTC-SCI-02C_Preprint_EN.pdf"
+  "pdfEnUrl": "https://files.moitruonghtc.com/nghien-cuu/HTC-SCI-02C_Preprint_EN.pdf",
+  "author": {
+    "name": "Trung tâm Nghiên cứu Khoa học và Công nghệ — HTC",
+    "orcid": "0009-0005-6682-1391",
+    "affiliation": "CÔNG TY TNHH TÀI NGUYÊN VÀ MÔI TRƯỜNG HTC"
+  },
+  "version": "1.0",
+  "interactiveMode": "apcd-02c",
+  "highlights": [
+    {
+      "value": "2,8% vs 30,0%",
+      "label": "Giảm tổng buồng so với giảm vùng đầu",
+      "note": "Lưới 7.380 ô, khoang chung H1: gấp đôi sức cản màng vùng đầu làm vùng này giảm từ 3,016 xuống 2,112 m³/s (−30,0%) trong khi tổng lưu lượng buồng chỉ giảm 2,8%."
+    },
+    {
+      "value": "2,819 / 2,762 m³/s",
+      "label": "Phương án 719 ở H1 và H2, lưới 23.652 ô",
+      "note": "Sau khi trừ độ bất định đo mở rộng, cận dưới còn 2,6547 và 2,6000 m³/s — cả hai đều thấp hơn mốc sàng lọc 2,70 m³/s mỗi vùng."
+    },
+    {
+      "value": "9,34 năm",
+      "label": "Hoàn vốn đơn H1-575, hiệu suất 50%",
+      "note": "Vốn 10 triệu VND, 10 năm, 8%/năm, 4.000 giờ/năm, chi phí thêm 0,5 triệu VND/năm; nhưng NPV trung vị vẫn −2,81 triệu VND (4/4 phương án âm). Ở hiệu suất 55%: H1-575 +4,19 và H2-647 +3,49 triệu VND."
+    },
+    {
+      "value": "78 tr. VI + 10 tr. EN",
+      "label": "Ấn phẩm song ngữ",
+      "note": "16 bản vẽ A3 & DOI Zenodo (10.5281/zenodo.25560670)."
+    }
+  ],
+  "limitations": [
+    "Mô hình giải bài toán khí sạch đẳng nhiệt: chỉ mô tả phân bố khí, chưa cho biết khả năng thu sương sơn, hơi dung môi hay mức phơi nhiễm; không thể suy mức phơi nhiễm từ lưu lượng hút đơn thuần.",
+    "H1 và H2 là hai giả thiết về cấu tạo khoang (chung / hai vách kín); vách trên bản vẽ vẫn cần kiểm tra khe hở, độ kín và đường nối tới từng quạt tại chỗ.",
+    "Ba phiếu thử nghiệm ghi lưu lượng 17.587–17.883 m³/h nhưng chưa chứng minh cả ba đo đồng thời; cộng ba giá trị có thể tạo tổng chưa từng xuất hiện trong vận hành.",
+    "Khoảng dự phòng nhỏ hơn độ bất định đo (cận dưới 2,6547 và 2,6000 m³/s đều dưới 2,70 m³/s) nên phải tạm hoãn lựa chọn và kiểm tra bằng ca đo độc lập; kết quả trên lưới 23.652 ô chỉ có 27 điểm đo.",
+    "Kết luận kinh tế phụ thuộc hiệu suất giả định: ở 50% NPV 4/4 phương án đều âm (H1-719 −8,06; H2-719 −8,11 triệu VND); chỉ dương khi hiệu suất tăng lên 55% và phải xác nhận từng vùng đủ hút trước khi so chi phí."
+  ]
 }

@@ -28,6 +28,18 @@ Với hạt 10 µm, mô hình rối LRR cho tỷ lệ hạt đã thu 56,04%, cò
 
 Dữ liệu thực chứng hiện có gồm ba trong chín đợt ghép được phiếu. Nồng độ bụi cuối tuyến nằm trong khoảng 55–148 mg/Nm³. Mức độ bao phủ dữ liệu còn hạn chế, nên các kết quả cần được xem là cơ sở định hướng cho bước khảo sát tiếp theo. Để đánh giá hiệu quả từng cấp, cần đo phổ bụi đồng thời ở hai phía của mỗi thiết bị, cùng với các thông số vận hành liên quan.
 
+
+**Bảng tóm tắt các chỉ tiêu chính**
+
+| Chỉ tiêu | Giá trị | Ghi chú |
+|---|---|---|
+| Chênh áp tĩnh tổng khi duy trì phun | 811,24 Pa – 945,21 Pa | lấy áp đến mặt chung cyclone – đến hết ống nối (số gốc 794,02 – 928,00 Pa, chênh 133,98 Pa) |
+| Chênh áp qua tháp, giây thứ 2 | 48,97 – 57,66 – 66,30 Pa | khô – ngắt phun – tiếp tục phun |
+| Ảnh hưởng duy trì phun / ngắt phun | +17,33 Pa / −8,64 Pa | so với tháp khô; sau ngắt phun còn 331,35 g nước (56,72%) |
+| Hạt 10 µm đã thu, LRR / SSG | 56,04% / 55,50% | còn dở quỹ đạo 11,88% / 11,78% |
+| Lưu lượng ngược tại biên ra cyclone | 15,15–25,70% lưu lượng thuần | thời điểm 0,08 s, tùy ca |
+| Quy đổi tải khí | 10.000 m³/h ở 130 °C ↔ 8.387,7 m³/h ở 65 °C | cùng khối lượng khí khô và áp suất tuyệt đối |
+
 ## Ưu tiên kiểm chứng và kết luận
 
 Các ưu tiên khảo sát gồm xác minh đoạn chuyển vào cyclone, đường kính trong của tháp, kết cấu tách ẩm và vị trí các cửa đo. Tại mỗi cấp, nên ghi nhận đồng thời áp suất, độ ẩm, lưu lượng và phổ bụi ở đầu vào và đầu ra. Các điều kiện đo cần được chuẩn hóa để có thể đối chiếu giữa các trạng thái phun và các cấu hình lấy áp.

@@ -38,6 +38,18 @@ Trong kịch bản màng và quạt cùng suy giảm, dữ liệu mô phỏng ch
 
 Nếu số đo cho thấy vùng yếu phục hồi sau vệ sinh, có thể dùng diễn biến chênh áp và lưu lượng để xem xét thời điểm bảo dưỡng. Nếu vùng đó vẫn thiếu hút, cần kiểm tra cửa cấp, tuyến ống rồi đến quạt. Mỗi bước cần có số đo đối chiếu để xác định phần thay đổi có liên quan tới can thiệp vừa thực hiện.
 
+
+**Bảng tóm tắt các chỉ tiêu chính**
+
+| Chỉ tiêu | Giá trị | Ghi chú |
+|---|---|---|
+| Gấp đôi sức cản màng vùng đầu (H1, lưới 7.380 ô) | vùng đầu 3,016 → 2,112 m³/s | −30,0% so với ban đầu |
+| Cùng lúc, tổng lưu lượng buồng | −2,8% | khác mẫu số nên không trừ được trực tiếp |
+| Phương án 719, lưới 23.652 ô | H1 2,819; H2 2,762 m³/s | cận dưới 2,6547 và 2,6000 m³/s |
+| Mốc sàng lọc mỗi vùng | 2,70 m³/s | cả hai cận dưới đều thấp hơn mốc |
+| Hoàn vốn đơn H1-575 (hiệu suất 50%) | 9,34 năm | vốn 10 triệu VND; NPV −2,81 triệu VND, 4/4 âm |
+| NPV trung vị ở hiệu suất 55% | H1-575 +4,19; H2-647 +3,49 triệu VND | H1-719 −0,58; H2-719 −0,63 |
+
 ## Giới hạn khi dùng kết quả để xét đầu tư
 
 Mô hình giải bài toán dòng khí sạch đẳng nhiệt. Kết quả mô tả cách phân phối khí trong các điều kiện giả định. Muốn đánh giá lượng hơi dung môi hoặc giọt sơn đi vào vùng làm việc cần thêm bằng chứng về nguồn phát sinh, vận chuyển và phép đo phù hợp. Không thể suy ra mức phơi nhiễm từ lưu lượng hút đơn thuần.

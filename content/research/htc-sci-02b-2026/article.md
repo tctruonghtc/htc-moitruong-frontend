@@ -28,6 +28,18 @@ Với cột than, nhóm theo dõi thời điểm nồng độ ra đạt 5% nồn
 
 Trong phép kiểm riêng trên toàn lưu lượng với hiệu suất thu gom 96% và hiệu suất phá hủy 98,2%, nồng độ ra tính được là 12,60 mg/m³. Phép kiểm này dùng cấu hình tham chiếu khác với so sánh ở mức loại bỏ 90%. Cần đo riêng dòng khí sạch qua bánh quay và dòng sau buồng oxy hóa để kiểm tra cân bằng.
 
+
+**Bảng tóm tắt các chỉ tiêu chính**
+
+| Chỉ tiêu | Giá trị | Ghi chú |
+|---|---|---|
+| Nước cấp khi chuyển sang xả theo tuần | 35,18 → 13,48 m³/tuần | ca thử 75 mg SO₂/m³ khô, 25 °C |
+| Sulfate cuối kỳ cùng ca | 0,70 → 6,54 mmol/L | xả liên tục → xả theo tuần |
+| Sulfate ca độc lập K4 | 2,33 → 21,79 mmol/L | 250 mg SO₂/m³ khô, 25 °C |
+| SO₂ thu ở pH 6,5 | ≈68,6 kg/năm | 4.800 giờ vận hành giả định, cả hai chế độ xả |
+| Sai số tuyệt đối trung bình của t₅ (4 ca 15 ppm) | 950,8 → 58,5 → 31,2 phút | ca V12 còn lệch 107 phút |
+| Nhu cầu nhiệt ở mức loại bỏ 90% VOC | 4.656 → 651 GJ/năm | Direct RTO → bánh quay + RTO thu nhiệt |
+
 ## Ưu tiên khảo sát
 
 Bước tiếp theo nên tập trung xác định tải chất đi vào từng thiết bị. Ở tuyến lò hơi, cần ghép số đo nhiên liệu và hơi với lưu lượng khí ở hai phía tháp để kiểm tra sự tương thích của cân bằng và điều kiện dòng. Ở tuyến sơn, cần đo theo ca sản xuất trước lớp lọc và tại ống xả. Hai nhóm dữ liệu này giúp xác định liệu tải giả định dùng trong so sánh năng lượng có đại diện cho quá trình hay không.

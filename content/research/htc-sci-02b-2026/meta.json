@@ -14,26 +14,76 @@
   ],
   "pdfUrl": "https://files.moitruonghtc.com/nghien-cuu/HTC-SCI-02B.pdf",
   "zenodoDoi": "10.5281/zenodo.25560668",
-  "coverImage": "1.webp",
+  "coverImage": "cover.webp",
   "figures": [
     {
+      "file": "cover.webp",
+      "tag": "HH-04",
+      "afterSection": 0,
+      "caption": "Hóa học hấp thụ SO₂–CO₂ và vòng nước tuần hoàn tháp phun với bể 3,5 m³ ở hai chế độ xả (HTC-SCI-02B, tờ HH-04)."
+    },
+    {
       "file": "1.webp",
+      "tag": "Cân bằng khí lò hơi – Cantera",
+      "afterSection": 0,
       "caption": "Cân bằng khí lò hơi tính bằng Cantera (HTC-SCI-02B, tr. 26)."
     },
     {
       "file": "2.webp",
+      "tag": "Đối chiếu pH 22 trạng thái – PHREEQC",
+      "afterSection": 1,
       "caption": "Đối chiếu pH của 22 trạng thái với PHREEQC (HTC-SCI-02B, tr. 41)."
     },
     {
       "file": "3.webp",
+      "tag": "pH & sulfate trong tuần – K4, 250 mg SO₂/m³",
+      "afterSection": 1,
       "caption": "Diễn biến pH và sulfate trong tuần ở ca thử độc lập K4 với 250 mg SO₂/m³ khí khô tại 25 °C (HTC-SCI-02B, tr. 43)."
     },
     {
       "file": "4.webp",
+      "tag": "Chi phí vận hành & nhu cầu nhiệt – 90%",
+      "afterSection": 3,
       "caption": "Chi phí vận hành và nhu cầu nhiệt ở cùng mức loại bỏ 90% (HTC-SCI-02B, tr. 50)."
     }
   ],
   "pdfPages": 84,
   "license": "CC BY-NC-ND 4.0",
-  "pdfEnUrl": "https://files.moitruonghtc.com/nghien-cuu/HTC-SCI-02B_Preprint_EN.pdf"
+  "pdfEnUrl": "https://files.moitruonghtc.com/nghien-cuu/HTC-SCI-02B_Preprint_EN.pdf",
+  "author": {
+    "name": "Trung tâm Nghiên cứu Khoa học và Công nghệ — HTC",
+    "orcid": "0009-0005-6682-1391",
+    "affiliation": "CÔNG TY TNHH TÀI NGUYÊN VÀ MÔI TRƯỜNG HTC"
+  },
+  "version": "1.0",
+  "interactiveMode": "apcd-02b",
+  "highlights": [
+    {
+      "value": "35,18 → 13,48 m³/tuần",
+      "label": "Nước cấp giảm khi chuyển sang xả theo tuần",
+      "note": "Ca thử 75 mg SO₂/m³ khí khô ở 25 °C: sulfate cuối kỳ tăng từ 0,70 lên 6,54 mmol/L; ở pH 6,5 lượng SO₂ thu khoảng 68,6 kg/năm cho cả hai chế độ xả (4.800 giờ vận hành giả định)."
+    },
+    {
+      "value": "2,33 → 21,79 mmol/L",
+      "label": "Sulfate ở ca thử độc lập K4, 250 mg SO₂/m³ khô",
+      "note": "Ca nặng hơn được tách riêng khỏi ca 75 mg/m³: xả liên tục 2,33 mmol/L, xả theo tuần 21,79 mmol/L, đọc ngay trước lúc tháo và cấp lại nước."
+    },
+    {
+      "value": "4.656 → 651 GJ/năm",
+      "label": "Nhu cầu nhiệt ở cùng mức loại bỏ 90% VOC",
+      "note": "Direct RTO so với bánh quay cô đặc + RTO thu nhiệt, trên tải giả định 220 mg/m³ khí khô tại 25 °C và 1 atm (báo cáo nêu 443 GJ/năm nếu tận dụng nhiệt dư giữa hai công đoạn)."
+    },
+    {
+      "value": "84 tr. VI + 10 tr. EN",
+      "label": "Ấn phẩm song ngữ",
+      "note": "16 bản vẽ A3 & DOI Zenodo (10.5281/zenodo.25560668)."
+    }
+  ],
+  "limitations": [
+    "Cân bằng nguồn chưa đủ: chỉ ghép được phiếu gốc cho 3 trong 9 đợt đo lò hơi và 87 trong 183 ống thải sơn; các ca K1–K3 là quy đổi theo giả thiết độ ẩm và khí lọt, không trùng tập có phiếu.",
+    "Hai tải thử 75 và 250 mg SO₂/m³ khí khô ở 25 °C là hai ca khác nhau, không được trộn số liệu; nồng độ xả theo tuần chỉ đọc được ngay trước lúc tháo và cấp lại nước.",
+    "Sau khi hiệu chỉnh đồng thời dung lượng hấp phụ và hệ số truyền khối, sai số tuyệt đối trung bình của t₅ trên bốn ca 15 ppm giảm 950,8 → 58,5 → 31,2 phút, nhưng ca V12 vẫn lệch dự báo 107 phút — đây là sai số của một ca, không phải chu kỳ thay than.",
+    "So sánh năng lượng dựa trên tải giả định 220 mg/m³ khô (25 °C, 1 atm) và 4.800 giờ/năm; phép kiểm 96% thu gom và 98,2% phá hủy (ra 12,60 mg/m³) dùng cấu hình tham chiếu khác, không so trực tiếp với mức loại bỏ 90%.",
+    "Chưa đo tách riêng dòng khí sạch qua bánh quay và dòng sau buồng oxy hóa, và tải thực tế đầu vào từng thiết bị chưa được xác nhận tại hiện trường."
+  ]
 }

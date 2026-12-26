@@ -32,6 +32,18 @@ Phân tích Sobol phân chia biến thiên đầu ra theo các đầu vào đư�
 
 Hai khoảng tin cậy 95% chồng lấn. Chênh lệch nhỏ giữa hai ước lượng chưa đủ để khẳng định mức ảnh hưởng đã thay đổi. Khi đọc biểu đồ, cần xem cả miền biến thiên đầu vào và cách biểu diễn nền amoni của hồ. Nếu nền được giữ cố định, phần biến thiên quy cho lưu lượng có thể khác.
 
+
+**Bảng tóm tắt các chỉ tiêu chính**
+
+| Chỉ tiêu | Giá trị | Ghi chú |
+|---|---|---|
+| Chuỗi mô phỏng | 641 ngày lịch mô phỏng / 635 ngày theo phiếu | Bốn kỳ 2024 hiệu chỉnh, bốn kỳ 2025 kiểm tra |
+| RMSE COD | 22,72 mg/L (mô hình) vs 18,18 mg/L (trung bình năm trước) | NSE −0,676; chỉ tổng phốt pho có sai số thấp hơn |
+| Điện thổi khí | −32,07% trên 1.320 kWh/ngày | VFD 37,36 kW so với chạy cố định 55 kW |
+| Điện toàn trạm | 1.603,20 → 1.179,84 kWh/ngày (−423,36 kWh/ngày; −26,41%) | Đã gồm phụ tải cố định 11,8 kW |
+| DO trung bình | 4,118 → 1,918 mg/L | Khi chuyển sang điều khiển biến tần |
+| Sobol amoni sau hồ | Chỉ số ảnh hưởng tổng của lưu lượng 0,8779 (N = 2.048; 18.432 mẫu) | 0,899 với N = 1.024; hai khoảng tin cậy 95% chồng lấn |
+
 ## Một đợt đo có thể kiểm chứng điều gì?
 
 Trước tiên, nhóm vận hành có thể ghép lưu lượng và nồng độ theo cùng khoảng thời gian để lập đường tải đầu vào. Tại bể hiếu khí, cần ghi oxy hòa tan, công suất máy thổi, lượng bùn xả và thời điểm thay đổi chế độ điều khiển. Sau lắng và sau hồ, lịch lấy mẫu cần kéo dài qua cả giai đoạn hồi phục sau vệ sinh.

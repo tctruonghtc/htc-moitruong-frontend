@@ -13,26 +13,76 @@
   ],
   "pdfUrl": "https://files.moitruonghtc.com/nghien-cuu/HTC-SCI-02A.pdf",
   "zenodoDoi": "10.5281/zenodo.25560666",
-  "coverImage": "1.webp",
+  "coverImage": "cover.webp",
   "figures": [
     {
+      "file": "cover.webp",
+      "tag": "HH-02",
+      "afterSection": 0,
+      "caption": "Trường vận tốc và áp suất trong cyclone C3 ở cao độ z = 2,798 m, thời điểm 0,08 s, mô hình LRR (HTC-SCI-02A, tờ HH-02)."
+    },
+    {
       "file": "1.webp",
+      "tag": "Chênh áp theo lưới & bước thời gian",
+      "afterSection": 0,
       "caption": "Chênh áp tại cùng mặt cắt theo lưới và bước thời gian (HTC-SCI-02A, tr. 29)."
     },
     {
       "file": "2.webp",
+      "tag": "Tỷ lệ thu & hạt còn trong miền theo cỡ hạt",
+      "afterSection": 3,
       "caption": "Tỷ lệ thu và hạt còn trong miền theo kích thước hạt (HTC-SCI-02A, tr. 34)."
     },
     {
       "file": "3.webp",
+      "tag": "Khối lượng giọt tích lũy – xung nước 4 m³/h",
+      "afterSection": 1,
       "caption": "Khối lượng tích lũy của giọt trong xung nước 4 m³/h (HTC-SCI-02A, tr. 36)."
     },
     {
       "file": "4.webp",
+      "tag": "Chênh áp & nước di động tại tải ghép",
+      "afterSection": 2,
       "caption": "Chênh áp và nước di động tại tải ghép (HTC-SCI-02A, tr. 37)."
     }
   ],
   "pdfPages": 77,
   "license": "CC BY-NC-ND 4.0",
-  "pdfEnUrl": "https://files.moitruonghtc.com/nghien-cuu/HTC-SCI-02A_Preprint_EN.pdf"
+  "pdfEnUrl": "https://files.moitruonghtc.com/nghien-cuu/HTC-SCI-02A_Preprint_EN.pdf",
+  "author": {
+    "name": "Trung tâm Nghiên cứu Khoa học và Công nghệ — HTC",
+    "orcid": "0009-0005-6682-1391",
+    "affiliation": "CÔNG TY TNHH TÀI NGUYÊN VÀ MÔI TRƯỜNG HTC"
+  },
+  "version": "1.0",
+  "interactiveMode": "apcd-02a",
+  "highlights": [
+    {
+      "value": "133,98 Pa",
+      "label": "Ảnh hưởng của vị trí mặt lấy áp",
+      "note": "Tổng chênh áp tĩnh khi duy trì phun là 794,02 Pa nếu lấy áp đến mặt chung của cyclone và 928,00 Pa nếu tính đến hết ống nối; chênh 133,98 Pa tính từ số trước khi làm tròn."
+    },
+    {
+      "value": "+17,33 Pa",
+      "label": "Ảnh hưởng của phun trong giây thứ hai",
+      "note": "Tại tháp: 48,97 Pa (khô) – 57,66 Pa (ngắt phun) – 66,30 Pa (tiếp tục phun). Ngắt phun chỉ bớt 8,64 Pa vì trong tháp còn 331,35 g nước (56,72%) đang chuyển động; tổng ghép 811,24 Pa (đến mặt chung cyclone) và 945,21 Pa (đến hết ống nối)."
+    },
+    {
+      "value": "56,04% / 55,50%",
+      "label": "Hạt 10 µm đã thu: LRR / SSG",
+      "note": "Hạt chưa kết thúc quỹ đạo còn 11,88% (LRR) và 11,78% (SSG), nên tỷ lệ đã thu chưa dùng được để công bố hiệu suất thu bụi toàn tuyến hay điểm làm việc của quạt."
+    },
+    {
+      "value": "77 tr. VI + 10 tr. EN",
+      "label": "Ấn phẩm song ngữ",
+      "note": "16 bản vẽ A3 & DOI Zenodo (10.5281/zenodo.25560666)."
+    }
+  ],
+  "limitations": [
+    "Hai mô hình cyclone và tháp có đồng hồ tính riêng; tổng ghép mới cho so sánh ở cùng tải khí, chưa xác định được điểm làm việc của quạt — cần ghi đồng thời lưu lượng và áp suất hai phía mỗi thiết bị.",
+    "Lưu lượng ngược ở biên ra cyclone chiếm 15,15–25,70% lưu lượng thuần tại thời điểm 0,08 s, tùy ca: tổng chênh áp nhạy với cách đặt biên và cách tổng hợp trường dòng.",
+    "Mô hình tháp giả định khí vào từ phía thấp trong khi bản vẽ thể hiện đầu nối ngoài ở phần cao; phải kiểm tra đường dẫn bên trong trước khi dùng mô hình giải thích tổn thất áp.",
+    "Còn 11,88% (LRR) và 11,78% (SSG) hạt 10 µm chưa kết thúc quỹ đạo và chưa biết sẽ bị giữ lại hay đi ra; không thể suy hiệu suất toàn tuyến từ tỷ lệ đã thu.",
+    "Bằng chứng hiện trường mỏng: chỉ 3 trong 9 đợt ghép được phiếu, nồng độ bụi cuối tuyến 55–148 mg/Nm³, nên kết quả là cơ sở định hướng cho khảo sát tiếp theo."
+  ]
 }
