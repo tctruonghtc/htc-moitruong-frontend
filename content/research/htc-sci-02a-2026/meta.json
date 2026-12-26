@@ -84,5 +84,27 @@
     "Mô hình tháp giả định khí vào từ phía thấp trong khi bản vẽ thể hiện đầu nối ngoài ở phần cao; phải kiểm tra đường dẫn bên trong trước khi dùng mô hình giải thích tổn thất áp.",
     "Còn 11,88% (LRR) và 11,78% (SSG) hạt 10 µm chưa kết thúc quỹ đạo và chưa biết sẽ bị giữ lại hay đi ra; không thể suy hiệu suất toàn tuyến từ tỷ lệ đã thu.",
     "Bằng chứng hiện trường mỏng: chỉ 3 trong 9 đợt ghép được phiếu, nồng độ bụi cuối tuyến 55–148 mg/Nm³, nên kết quả là cơ sở định hướng cho khảo sát tiếp theo."
+  ],
+  "coverSlides": [
+    {
+      "file": "cover.webp",
+      "tag": "HH-02",
+      "caption": "Trường vận tốc & áp suất trong cyclone C3 ở z = 2,798 m, t = 0,08 s, mô hình LRR (HTC-SCI-02A, tờ HH-02)."
+    },
+    {
+      "file": "slide-2.webp",
+      "tag": "HH-04",
+      "caption": "Quỹ đạo & phân cấp hạt bụi trong cyclone C3 theo LRR và SSG (HTC-SCI-02A, tờ HH-04)."
+    },
+    {
+      "file": "slide-3.webp",
+      "tag": "HH-05",
+      "caption": "Tương tác khí & giọt nước trong tháp phun P3, xung 4 m³/h (HTC-SCI-02A, tờ HH-05)."
+    },
+    {
+      "file": "slide-4.webp",
+      "tag": "KT-03",
+      "caption": "Mặt cắt thiết bị cyclone, tháp phun và buồng sơn (HTC-SCI-02A, tờ KT-03)."
+    }
   ]
 }

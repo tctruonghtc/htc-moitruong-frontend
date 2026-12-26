@@ -94,5 +94,27 @@
       "afterSection": 5,
       "caption": "Chênh lệch DO đồng thời D = KB5 − KB2 trong 97 mốc giờ tại DX-01 và S2 trên L2/L3 (HTC-SCI-03A, tờ KT-04)."
     }
+  ],
+  "coverSlides": [
+    {
+      "file": "1.webp",
+      "tag": "GIS-01",
+      "caption": "Toàn cảnh vệ tinh Sentinel-2 L2A đoạn sông Sài Gòn 13,82 km cùng 6 điểm kiểm soát (HTC-SCI-03A, tờ GIS-01)."
+    },
+    {
+      "file": "2.webp",
+      "tag": "BIM · SN-01",
+      "caption": "Cấu tạo tuyến ống và cụm khuếch tán 8 họng Duckbill trong mô hình BIM Revit 2027 LOD 350 (HTC-SCI-03A, tờ SN-01)."
+    },
+    {
+      "file": "3.webp",
+      "tag": "MIKE · MH-02",
+      "caption": "Bảng quá trình sinh hóa ECO Lab và trường phân bố DO, NH₄ trên lưới mịn L3 tại h120 (HTC-SCI-03A, tờ MH-02)."
+    },
+    {
+      "file": "4.webp",
+      "tag": "KT-01",
+      "caption": "Sổ cân bằng khối lượng oxy trong 96 giờ sau khởi động trên hai nền Dry và Ref (HTC-SCI-03A, tờ KT-01)."
+    }
   ]
 }

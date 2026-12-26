@@ -166,10 +166,20 @@ function MarkdownWithTables({ content }: { content: string }) {
 }
 
 export default function ResearchArticleClient({ study, intro, sections, related }: Props) {
-  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null)
+  const heroSlides = useMemo(
+    () => (study.coverSlides && study.coverSlides.length > 0 ? study.coverSlides : study.figures),
+    [study.coverSlides, study.figures]
+  )
+  const [heroIdx, setHeroIdx] = useState(0)
+  const [heroPaused, setHeroPaused] = useState(false)
+  const [touchStartX, setTouchStartX] = useState<number | null>(null)
+  const [lightbox, setLightbox] = useState<{ source: 'hero' | 'figures'; index: number } | null>(null)
   const [copiedType, setCopiedType] = useState<'apa' | 'bib' | null>(null)
 
   const cat = CATEGORY_LABELS[study.category]
+  const activeHero = heroSlides[heroIdx] ?? heroSlides[0]
+  const activeLightboxList = lightbox ? (lightbox.source === 'hero' ? heroSlides : study.figures) : []
+  const activeLightboxItem = lightbox ? activeLightboxList[lightbox.index] : null
 
   // Assign figures neatly after sections so images break up prose instead of stacking at bottom
   const figuresBySection = useMemo(() => {
@@ -189,19 +199,31 @@ export default function ResearchArticleClient({ study, intro, sections, related 
   }, [study.figures, sections.length])
 
   useEffect(() => {
-    if (lightboxIdx === null) return
+    if (heroSlides.length <= 1 || heroPaused || lightbox !== null) return
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
+    const timer = window.setInterval(() => {
+      setHeroIdx((i) => (i + 1) % heroSlides.length)
+    }, 5500)
+    return () => window.clearInterval(timer)
+  }, [heroSlides.length, heroPaused, lightbox])
+
+  useEffect(() => {
+    if (lightbox === null) return
+    const len = lightbox.source === 'hero' ? heroSlides.length : study.figures.length
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightboxIdx(null)
+      if (e.key === 'Escape') setLightbox(null)
       if (e.key === 'ArrowRight') {
-        setLightboxIdx((i) => (i === null ? null : (i + 1) % study.figures.length))
+        setLightbox((cur) => (cur === null ? null : { ...cur, index: (cur.index + 1) % len }))
       }
       if (e.key === 'ArrowLeft') {
-        setLightboxIdx((i) => (i === null ? null : (i - 1 + study.figures.length) % study.figures.length))
+        setLightbox((cur) => (cur === null ? null : { ...cur, index: (cur.index - 1 + len) % len }))
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [lightboxIdx, study.figures.length])
+  }, [lightbox, heroSlides.length, study.figures.length])
 
   const doiUrl = study.zenodoDoi ? `https://doi.org/${study.zenodoDoi}` : study.url
   const apaCitation = study.author
@@ -329,33 +351,116 @@ export default function ResearchArticleClient({ study, intro, sections, related 
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <button
-                type="button"
-                onClick={() => setLightboxIdx(0)}
-                className="group relative block w-full overflow-hidden rounded-2xl border border-white/20 bg-white/5 p-2 shadow-2xl transition hover:border-emerald-300/60"
-                title="Nhấn để phóng to hình"
-              >
-                <div className="relative overflow-hidden rounded-xl bg-white">
-                  <Image
-                    src={`/research/${study.slug}/${study.coverImage}`}
-                    alt={study.figures[0]?.caption ?? study.title}
-                    width={1600}
-                    height={1132}
-                    className="h-auto w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                    priority
-                  />
+            <div
+              className="lg:col-span-5"
+              onMouseEnter={() => setHeroPaused(true)}
+              onMouseLeave={() => setHeroPaused(false)}
+              onFocusCapture={() => setHeroPaused(true)}
+              onBlurCapture={() => setHeroPaused(false)}
+            >
+              <div className="overflow-hidden rounded-2xl border border-white/20 bg-white/5 p-2 shadow-2xl transition hover:border-emerald-300/60">
+                <div
+                  className="group relative aspect-[16/11.3] w-full overflow-hidden rounded-xl bg-white"
+                  onTouchStart={(e) => setTouchStartX(e.touches[0]?.clientX ?? null)}
+                  onTouchEnd={(e) => {
+                    if (touchStartX === null || heroSlides.length <= 1) {
+                      setTouchStartX(null)
+                      return
+                    }
+                    const dx = (e.changedTouches[0]?.clientX ?? touchStartX) - touchStartX
+                    if (Math.abs(dx) > 40) {
+                      setHeroIdx((i) =>
+                        dx < 0 ? (i + 1) % heroSlides.length : (i - 1 + heroSlides.length) % heroSlides.length
+                      )
+                    }
+                    setTouchStartX(null)
+                  }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setLightbox({ source: 'hero', index: heroIdx })}
+                    className="relative block h-full w-full cursor-zoom-in"
+                    title="Nhấn để phóng to ảnh bìa"
+                    aria-label={`Phóng to ảnh bìa ${heroIdx + 1}: ${activeHero?.caption ?? study.title}`}
+                  >
+                    {heroSlides.map((slide, i) => (
+                      <Image
+                        key={slide.file}
+                        src={`/research/${study.slug}/${slide.file}`}
+                        alt={slide.caption}
+                        width={1600}
+                        height={1132}
+                        className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ${
+                          i === heroIdx ? 'z-10 opacity-100' : 'pointer-events-none z-0 opacity-0'
+                        }`}
+                        priority={i === 0}
+                      />
+                    ))}
+                  </button>
+
+                  {heroSlides.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          setHeroIdx((i) => (i - 1 + heroSlides.length) % heroSlides.length)
+                        }}
+                        aria-label="Ảnh bìa trước"
+                        className="absolute left-2.5 top-1/2 z-20 -translate-y-1/2 rounded-full bg-slate-900/65 p-1.5 text-white backdrop-blur-sm transition hover:bg-emerald-600"
+                      >
+                        <ChevronLeft className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          setHeroIdx((i) => (i + 1) % heroSlides.length)
+                        }}
+                        aria-label="Ảnh bìa tiếp theo"
+                        className="absolute right-2.5 top-1/2 z-20 -translate-y-1/2 rounded-full bg-slate-900/65 p-1.5 text-white backdrop-blur-sm transition hover:bg-emerald-600"
+                      >
+                        <ChevronRight className="h-4 w-4" />
+                      </button>
+                      <span className="pointer-events-none absolute right-2.5 top-2.5 z-20 rounded-full bg-slate-900/75 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white backdrop-blur-sm">
+                        {heroIdx + 1} / {heroSlides.length}
+                      </span>
+                    </>
+                  )}
                 </div>
-                <div className="mt-2.5 flex items-center justify-between px-1 text-xs text-slate-200">
-                  <span className="truncate pr-3 font-medium">
-                    {study.figures[0]?.tag ? `${study.figures[0].tag} · ` : ''}Ảnh minh họa nổi bật
+
+                <div className="mt-2.5 flex items-center justify-between gap-3 px-1 text-xs text-slate-200">
+                  <span className="truncate font-medium" title={activeHero?.caption}>
+                    {activeHero?.tag ? `${activeHero.tag} · ` : ''}
+                    {activeHero?.caption ?? 'Ảnh minh họa nổi bật'}
                   </span>
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-white group-hover:bg-emerald-500/80">
+                  <button
+                    type="button"
+                    onClick={() => setLightbox({ source: 'hero', index: heroIdx })}
+                    className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-white transition hover:bg-emerald-500/80"
+                  >
                     <Maximize2 className="h-3 w-3" />
                     Phóng to
-                  </span>
+                  </button>
                 </div>
-              </button>
+
+                {heroSlides.length > 1 && (
+                  <div className="mt-2 flex items-center justify-center gap-1.5 pb-0.5">
+                    {heroSlides.map((slide, i) => (
+                      <button
+                        key={slide.file}
+                        type="button"
+                        onClick={() => setHeroIdx(i)}
+                        aria-label={`Xem ảnh bìa ${i + 1}${slide.tag ? ` (${slide.tag})` : ''}`}
+                        aria-current={i === heroIdx ? 'true' : undefined}
+                        className={`h-1.5 rounded-full transition-all duration-300 ${
+                          i === heroIdx ? 'w-6 bg-emerald-400' : 'w-2 bg-white/35 hover:bg-white/65'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -425,7 +530,7 @@ export default function ResearchArticleClient({ study, intro, sections, related 
                       >
                         <button
                           type="button"
-                          onClick={() => setLightboxIdx(index)}
+                          onClick={() => setLightbox({ source: 'figures', index })}
                           className="relative block w-full overflow-hidden bg-white text-left"
                         >
                           <Image
@@ -483,7 +588,7 @@ export default function ResearchArticleClient({ study, intro, sections, related 
                   <button
                     key={fig.file}
                     type="button"
-                    onClick={() => setLightboxIdx(idx)}
+                    onClick={() => setLightbox({ source: 'figures', index: idx })}
                     className="group overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-left transition hover:border-brand-400 hover:shadow-md"
                   >
                     <div className="relative aspect-[16/11] overflow-hidden bg-white">
@@ -701,16 +806,16 @@ export default function ResearchArticleClient({ study, intro, sections, related 
       </section>
 
       {/* Lightbox */}
-      {lightboxIdx !== null && (
+      {lightbox !== null && activeLightboxItem && (
         <div
           role="dialog"
           aria-modal="true"
           className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/92 p-4 backdrop-blur-sm"
-          onClick={() => setLightboxIdx(null)}
+          onClick={() => setLightbox(null)}
         >
           <button
             type="button"
-            onClick={() => setLightboxIdx(null)}
+            onClick={() => setLightbox(null)}
             className="absolute right-5 top-5 rounded-full bg-white/15 p-2.5 text-white transition hover:bg-white/25"
             aria-label="Đóng ảnh phóng to"
           >
@@ -721,7 +826,11 @@ export default function ResearchArticleClient({ study, intro, sections, related 
             type="button"
             onClick={(e) => {
               e.stopPropagation()
-              setLightboxIdx((lightboxIdx - 1 + study.figures.length) % study.figures.length)
+              setLightbox((cur) =>
+                cur === null
+                  ? null
+                  : { ...cur, index: (cur.index - 1 + activeLightboxList.length) % activeLightboxList.length }
+              )
             }}
             className="absolute left-4 rounded-full bg-white/15 p-3 text-white transition hover:bg-white/25"
             aria-label="Ảnh trước"
@@ -735,16 +844,16 @@ export default function ResearchArticleClient({ study, intro, sections, related 
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={`/research/${study.slug}/${study.figures[lightboxIdx].file}`}
-              alt={study.figures[lightboxIdx].caption}
+              src={`/research/${study.slug}/${activeLightboxItem.file}`}
+              alt={activeLightboxItem.caption}
               className="max-h-[78vh] w-auto object-contain"
             />
             <div className="border-t border-slate-200 bg-slate-50 px-5 py-3 text-sm text-slate-700">
               <strong className="text-slate-900">
-                Hình {lightboxIdx + 1}/{study.figures.length}
-                {study.figures[lightboxIdx].tag ? ` (${study.figures[lightboxIdx].tag})` : ''}:
+                {lightbox.source === 'hero' ? 'Bản vẽ bìa' : 'Hình'} {lightbox.index + 1}/{activeLightboxList.length}
+                {activeLightboxItem.tag ? ` (${activeLightboxItem.tag})` : ''}:
               </strong>{' '}
-              {study.figures[lightboxIdx].caption}
+              {activeLightboxItem.caption}
             </div>
           </div>
 
@@ -752,7 +861,9 @@ export default function ResearchArticleClient({ study, intro, sections, related 
             type="button"
             onClick={(e) => {
               e.stopPropagation()
-              setLightboxIdx((lightboxIdx + 1) % study.figures.length)
+              setLightbox((cur) =>
+                cur === null ? null : { ...cur, index: (cur.index + 1) % activeLightboxList.length }
+              )
             }}
             className="absolute right-4 rounded-full bg-white/15 p-3 text-white transition hover:bg-white/25"
             aria-label="Ảnh tiếp theo"

@@ -12,7 +12,7 @@
     "bể lắng"
   ],
   "zenodoDoi": "10.5281/zenodo.25586854",
-  "coverImage": "1.webp",
+  "coverImage": "slide-1.webp",
   "figures": [
     {
       "file": "1.webp",
@@ -83,5 +83,27 @@
     "Kết quả phụ thuộc cách tính lượng chỉ thị thu hồi (W trong cửa sổ 3,5T so X có ngoại suy đuôi) và thời điểm tham chiếu xung: dịch khoảng 0,215 giây trên lưới L2 đổi T₁₀/T từ 0,500023 xuống 0,499996.",
     "U_total = ±0,0217 chỉ áp dụng cho G1–L3, chưa hiệu riêng cho R8; mốc 0,5 chỉ để so sánh thủy lực, chưa chứng minh hiệu quả khử trùng (cần đo chất khử trùng dư và chỉ tiêu vi sinh).",
     "Phép thử cửa DN150 trên G1–L2 thay đồng thời vị trí tâm và tiết diện cửa vào (T₁₀/T −46,64%, chỉ số phân tán Morrill +93,42%) nên không tách riêng được tác dụng kích thước cửa."
+  ],
+  "coverSlides": [
+    {
+      "file": "slide-1.webp",
+      "tag": "NT-03",
+      "caption": "Mặt cắt phối cảnh bể tiếp xúc khử trùng & bể lắng thứ cấp (HTC-SCI-01C, tờ NT-03)."
+    },
+    {
+      "file": "slide-2.webp",
+      "tag": "NT-04",
+      "caption": "Mặt bằng 2D, mặt cắt B-B & bố trí vách ngăn bể (HTC-SCI-01C, tờ NT-04)."
+    },
+    {
+      "file": "slide-3.webp",
+      "tag": "NT-01",
+      "caption": "Phối cảnh 3D tổng thể cụm công trình xử lý (HTC-SCI-01C, tờ NT-01)."
+    },
+    {
+      "file": "slide-4.webp",
+      "tag": "NT-02",
+      "caption": "Phối cảnh X-Ray mạng đường ống công nghệ (HTC-SCI-01C, tờ NT-02)."
+    }
   ]
 }

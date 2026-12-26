@@ -86,5 +86,27 @@
     "Ba phiếu thử nghiệm ghi lưu lượng 17.587–17.883 m³/h nhưng chưa chứng minh cả ba đo đồng thời; cộng ba giá trị có thể tạo tổng chưa từng xuất hiện trong vận hành.",
     "Khoảng dự phòng nhỏ hơn độ bất định đo (cận dưới 2,6547 và 2,6000 m³/s đều dưới 2,70 m³/s) nên phải tạm hoãn lựa chọn và kiểm tra bằng ca đo độc lập; kết quả trên lưới 23.652 ô chỉ có 27 điểm đo.",
     "Kết luận kinh tế phụ thuộc hiệu suất giả định: ở 50% NPV 4/4 phương án đều âm (H1-719 −8,06; H2-719 −8,11 triệu VND); chỉ dương khi hiệu suất tăng lên 55% và phải xác nhận từng vùng đủ hút trước khi so chi phí."
+  ],
+  "coverSlides": [
+    {
+      "file": "cover.webp",
+      "tag": "KT-03",
+      "caption": "Mặt cắt buồng sơn & hai cấu hình khoang hút H1/H2 (HTC-SCI-02C, tờ KT-03)."
+    },
+    {
+      "file": "slide-2.webp",
+      "tag": "HH-02",
+      "caption": "Phân bố vận tốc qua 9 ô lọc ở bốn ca kép trên lưới 23.652 ô (HTC-SCI-02C, tờ HH-02)."
+    },
+    {
+      "file": "slide-3.webp",
+      "tag": "HH-03",
+      "caption": "Biên lưu lượng vùng yếu & bất định phép đo 27 điểm (HTC-SCI-02C, tờ HH-03)."
+    },
+    {
+      "file": "slide-4.webp",
+      "tag": "HH-06",
+      "caption": "Độ nhạy NPV theo hiệu suất tổng & tỷ lệ đạt đồng thời (HTC-SCI-02C, tờ HH-06)."
+    }
   ]
 }

@@ -50,7 +50,18 @@ export function studies(): Study[] {
         !isAllowedPdfUrl(m.pdfUrl, m.code) ||
         (m.pdfEnUrl !== undefined && !isAllowedPdfUrl(m.pdfEnUrl, m.code)) ||
         !(m.zenodoDoi === null || /^10\.5281\/zenodo\.\d+$/.test(m.zenodoDoi)) ||
-        !m.figures.some((f) => f.file === m.coverImage) ||
+        (!m.figures.some((f) => f.file === m.coverImage) &&
+          !(Array.isArray(m.coverSlides) && m.coverSlides.some((f) => f.file === m.coverImage))) ||
+        (m.coverSlides !== undefined &&
+          (!Array.isArray(m.coverSlides) ||
+            m.coverSlides.length < 1 ||
+            m.coverSlides.length > 6 ||
+            m.coverSlides.some(
+              (f) =>
+                !f.caption ||
+                !/^[\w-]+\.webp$/.test(f.file) ||
+                !fs.existsSync(path.join(root, slug, 'images', f.file))
+            ))) ||
         m.figures.length < 4 ||
         m.figures.length > 6 ||
         m.figures.some(

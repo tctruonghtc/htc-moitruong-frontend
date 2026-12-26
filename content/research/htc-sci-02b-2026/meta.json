@@ -85,5 +85,27 @@
     "Sau khi hiệu chỉnh đồng thời dung lượng hấp phụ và hệ số truyền khối, sai số tuyệt đối trung bình của t₅ trên bốn ca 15 ppm giảm 950,8 → 58,5 → 31,2 phút, nhưng ca V12 vẫn lệch dự báo 107 phút — đây là sai số của một ca, không phải chu kỳ thay than.",
     "So sánh năng lượng dựa trên tải giả định 220 mg/m³ khô (25 °C, 1 atm) và 4.800 giờ/năm; phép kiểm 96% thu gom và 98,2% phá hủy (ra 12,60 mg/m³) dùng cấu hình tham chiếu khác, không so trực tiếp với mức loại bỏ 90%.",
     "Chưa đo tách riêng dòng khí sạch qua bánh quay và dòng sau buồng oxy hóa, và tải thực tế đầu vào từng thiết bị chưa được xác nhận tại hiện trường."
+  ],
+  "coverSlides": [
+    {
+      "file": "cover.webp",
+      "tag": "HH-04",
+      "caption": "Hóa học hấp thụ SO₂–CO₂ & vòng nước tuần hoàn tháp phun với bể 3,5 m³ (HTC-SCI-02B, tờ HH-04)."
+    },
+    {
+      "file": "slide-2.webp",
+      "tag": "HH-02",
+      "caption": "Cân bằng cháy, nhiệt & lưu lượng lò hơi đốt gỗ (HTC-SCI-02B, tờ HH-02)."
+    },
+    {
+      "file": "slide-3.webp",
+      "tag": "HH-05",
+      "caption": "Cột than hoạt tính & đường cong đột phá VOC (HTC-SCI-02B, tờ HH-05)."
+    },
+    {
+      "file": "slide-4.webp",
+      "tag": "HH-06",
+      "caption": "So sánh công nghệ & bất định ở mức loại bỏ 90% tổng khối lượng ba VOC (HTC-SCI-02B, tờ HH-06)."
+    }
   ]
 }

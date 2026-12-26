@@ -34,6 +34,7 @@ export type Meta = {
   keywords: string[]
   zenodoDoi: string | null
   coverImage: string
+  coverSlides?: ResearchFigure[]
   interactiveMode?: 'saigon-03a' | 'wwtp-01a' | 'wwtp-01b' | 'wwtp-01c' | 'apcd-02a' | 'apcd-02b' | 'apcd-02c'
   highlights?: ResearchHighlight[]
   limitations?: string[]

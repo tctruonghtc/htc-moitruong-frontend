@@ -116,3 +116,9 @@ Format: `## [YYYY-MM-DD] <action> | <title>`
 - Phối hợp 3 Hermes Worker (`xpl-daily`) + kiểm toán trực tiếp trên 6 PDF gốc (đính chính bảng 9.7 tr.47 của `02C`: `H1-719` NPV `−8,06 / −0,58`, `H2-647` `−3,57 / +3,49` triệu VND).
 - Bổ sung `author` (`Trung tâm Nghiên cứu Khoa học và Công nghệ — HTC`, ORCID `0009-0005-6682-1391`), `version` (`v1.0` cho `01A/01C/02A/02B/02C`, `v1.1` cho `01B` R5.1), 4 thẻ KPI `highlights`, hộp `limitations`, `tag`/`afterSection` hình, bảng tóm tắt Markdown trong `article.md`.
 - Bổ sung 3 ảnh bìa A3 sạch PA1 (`cover.webp`: `02A HH-02`, `02B HH-04`, `02C KT-03`) và 2 component tương tác `Bo01WwtpInteractivePanel.tsx` + `Bo02ApcdInteractivePanel.tsx` cho đủ **7/7 nghiên cứu**.
+
+## 26/12/2026 · Carousel nhiều ảnh bìa A3 (`coverSlides`) cho cả 7/7 nghiên cứu
+
+- Trích 21 tờ bản vẽ A3 sạch PA1 (`1600×1132` WebP) cho `01A–02C` (ghép thành bộ 4 ảnh bìa đồng đều cùng `cover.webp` của Bộ 02 và 4 tờ `1..4.webp` của `03A`; đổi ảnh mở đầu của `01A/01B/01C` lần lượt sang `NT-01/NT-02/NT-03`).
+- Bổ sung `coverSlides?: ResearchFigure[]` trong `src/lib/research-types.ts`, kiểm hợp lệ trong `src/lib/research.ts`, đồng bộ asset qua `scripts/sync-research.mjs`.
+- Triển khai carousel cross-fade (`5,5s`, dừng khi hover/focus/lightbox, tôn trọng `prefers-reduced-motion`, vuốt mobile, nút `<`/`>`, chấm tròn, bộ đếm `1/4`, lightbox riêng cho bộ bìa) trên `ResearchArticleClient.tsx` và bản chuyển thủ công gọn gàng trên thẻ `ResearchListClient.tsx`.

@@ -12,7 +12,7 @@
     "calcit"
   ],
   "zenodoDoi": "10.5281/zenodo.25586852",
-  "coverImage": "1.webp",
+  "coverImage": "slide-1.webp",
   "figures": [
     {
       "file": "1.webp",
@@ -77,5 +77,27 @@
     "Phép đếm ban đầu ở điều kiện CO₂ cố định, ba tiêu chí và chưa xét nhôm dư; thứ tự hai tác nhân đảo chiều khi đổi đồng thời giả thiết về cân bằng khoáng và vị trí hấp phụ trên oxit sắt ngậm nước.",
     "Kết quả nhạy với giả thiết hóa học: ngăn chuyển hóa nitơ làm phốt pho hòa tan tăng từ 1,977 lên 2,049 mg P/L; cho 5% bông phốt pho thoát theo nước đẩy tổng phốt pho từ 1,977 lên 2,038 mg P/L.",
     "Kiềm dư và chỉ số bão hòa calcit phụ thuộc độ kiềm hóa của sản phẩm (83,3% so 50% cho kiềm dư 69,17 so 57,04 mg CaCO₃/L ở 35 mg N/L, PAC 40 mg/L); cần kiểm bề mặt thiết bị để ước lượng cặn thực tế."
+  ],
+  "coverSlides": [
+    {
+      "file": "slide-1.webp",
+      "tag": "NT-02",
+      "caption": "Mạng đường ống công nghệ & vị trí các bể trong mô hình hóa lý (HTC-SCI-01B, tờ NT-02)."
+    },
+    {
+      "file": "slide-2.webp",
+      "tag": "NT-03",
+      "caption": "Cụm định lượng hóa chất & bể lắng thứ cấp (HTC-SCI-01B, tờ NT-03)."
+    },
+    {
+      "file": "slide-3.webp",
+      "tag": "NT-01",
+      "caption": "Phối cảnh 3D tổng thể & vị trí lấy mẫu đối chứng A/B (HTC-SCI-01B, tờ NT-01)."
+    },
+    {
+      "file": "slide-4.webp",
+      "tag": "NT-04",
+      "caption": "Mặt bằng 2D, mặt cắt dọc B-B & tổng hợp khối lượng BIM 5D (HTC-SCI-01B, tờ NT-04)."
+    }
   ]
 }

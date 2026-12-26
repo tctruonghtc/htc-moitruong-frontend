@@ -12,7 +12,7 @@
     "CIP"
   ],
   "zenodoDoi": "10.5281/zenodo.25586850",
-  "coverImage": "1.webp",
+  "coverImage": "slide-1.webp",
   "figures": [
     {
       "file": "1.webp",
@@ -77,5 +77,27 @@
     "Các khối UASB, ASM2d, bể lắng Takács và hồ sinh học nối tiếp nhau nên sai số chất rắn ra khỏi bể lắng có thể truyền sang COD tính ở cuối hệ thống hồ.",
     "Mức giảm điện 26,41% toàn trạm gắn với phụ tải cố định 11,8 kW; khi tính lại hệ số giữ bùn và trạng thái ban đầu mức giảm là 27,79% — chưa có đo điện từng nhánh và DO trong chu kỳ tải tương đương để kiểm chứng.",
     "Phân tích Sobol phụ thuộc miền khảo sát rộng và giả thiết nền amoni thay đổi theo bậc; hai khoảng tin cậy 95% chồng lấn nên chưa khẳng định mức ảnh hưởng đã thay đổi."
+  ],
+  "coverSlides": [
+    {
+      "file": "slide-1.webp",
+      "tag": "NT-01",
+      "caption": "Phối cảnh 3D tổng thể & danh mục 10 công trình công nghệ XLNT-01 (HTC-SCI-01A, tờ NT-01)."
+    },
+    {
+      "file": "slide-2.webp",
+      "tag": "NT-02",
+      "caption": "Phối cảnh X-Ray mạng đường ống 68 đoạn công nghệ & khí cấp (HTC-SCI-01A, tờ NT-02)."
+    },
+    {
+      "file": "slide-3.webp",
+      "tag": "NT-03",
+      "caption": "Mặt cắt bể lắng II tròn & cụm định lượng hóa chất (HTC-SCI-01A, tờ NT-03)."
+    },
+    {
+      "file": "slide-4.webp",
+      "tag": "NT-04",
+      "caption": "Mặt bằng 2D, mặt cắt dọc B-B & tổng hợp khối lượng BIM 5D (HTC-SCI-01A, tờ NT-04)."
+    }
   ]
 }
