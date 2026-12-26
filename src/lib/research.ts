@@ -18,6 +18,7 @@ function inferCategory(code: string, explicit?: ResearchCategory): ResearchCateg
 function isAllowedPdfUrl(url: string, code: string): boolean {
   if (
     url === `https://files.moitruonghtc.com/nghien-cuu/${code}.pdf` ||
+    url === `https://files.moitruonghtc.com/nghien-cuu/${code}_EN.pdf` ||
     url === `https://files.moitruonghtc.com/nghien-cuu/${code}_Preprint_EN.pdf`
   ) {
     return true
