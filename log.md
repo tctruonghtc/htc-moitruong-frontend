@@ -128,3 +128,7 @@ Format: `## [YYYY-MM-DD] <action> | <title>`
 - Đăng tải bản PDF chính thức `HTC-SCI-03D.pdf` (`56 tr. = 47 A4 + 9 A3`, SHA-256 `cf022db4f8ea5cd5236cb4734c518b46e6b142c2c0dad26fb64ccbeadf8a39ba`) lên Cloudflare R2 (`https://files.moitruonghtc.com/nghien-cuu/HTC-SCI-03D.pdf`).
 - Bổ sung `content/research/htc-sci-03d-2026/{meta.json, article.md, images/1..6.webp}` (`6` tờ A3 `1600×1132` WebP: `HH-01`, `HH-03`, `KT-01`, `KT-03`, `KT-05`, `KT-06`; carousel bìa 4 ảnh).
 - Route động `/nghien-cuu-khoa-hoc/htc-sci-03d-2026` khớp URL mã QR in tại trang 2.
+
+## 27/12/2026 · DOI báo cáo tiếng Việt 03D
+
+Thêm DOI phiên bản [10.5281/zenodo.25688265](https://doi.org/10.5281/zenodo.25688265) vào dữ liệu bài 03D để cập nhật nút Zenodo, APA và BibTeX. Nhãn của 03D chỉ nêu báo cáo PDF. Giữ nguyên liên kết tải trên R2 và QR. [Đối chiếu](session-summary-2026-12-27-03d-doi.md)

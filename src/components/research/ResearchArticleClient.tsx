@@ -345,7 +345,7 @@ export default function ResearchArticleClient({ study, intro, sections, related 
                   className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20 aria-disabled:opacity-60"
                 >
                   <ShieldCheck className="h-4 w-4 text-emerald-300" />
-                  {study.zenodoDoi ? 'DOI & Dữ liệu tái lập (Zenodo)' : 'DOI · Chờ công bố'}
+                  {study.zenodoDoi ? (study.code === 'HTC-SCI-03D' ? 'DOI & Báo cáo (Zenodo)' : 'DOI & Dữ liệu tái lập (Zenodo)') : 'DOI · Chờ công bố'}
                   {study.zenodoDoi && <ExternalLink className="h-3.5 w-3.5" />}
                 </a>
               </div>
