@@ -132,3 +132,7 @@ Format: `## [YYYY-MM-DD] <action> | <title>`
 ## 27/12/2026 · DOI báo cáo tiếng Việt 03D
 
 Thêm DOI phiên bản [10.5281/zenodo.25688265](https://doi.org/10.5281/zenodo.25688265) vào dữ liệu bài 03D để cập nhật nút Zenodo, APA và BibTeX. Nhãn của 03D chỉ nêu báo cáo PDF. Giữ nguyên liên kết tải trên R2 và QR. [Đối chiếu](session-summary-2026-12-27-03d-doi.md)
+
+## [2026-12-27] Research preprints
+
+HTC-SCI-03B · R1 · CC BY 4.0 · [HTC](https://www.moitruonghtc.com/nghien-cuu-khoa-hoc/htc-sci-03b-2026) · SHA-256 bba74d99798cb53c453b17f1bfce2878198d9d5bfad9aa1b903deb496dae7df0

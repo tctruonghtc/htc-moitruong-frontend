@@ -50,3 +50,5 @@
 ## 27/12/2026 · [HTC-SCI-03D v1.0 và DOI Zenodo](session-summary-2026-12-27-03d-doi.md)
 
 [Báo cáo tiếng Việt](https://doi.org/10.5281/zenodo.25688265) · [Trang nghiên cứu](https://www.moitruonghtc.com/nghien-cuu-khoa-hoc/htc-sci-03d-2026)
+
+- [English research preprints](feature-research-preprints.md)

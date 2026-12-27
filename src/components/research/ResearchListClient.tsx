@@ -1,5 +1,6 @@
 'use client'
 
+import preprints from '@/app/nghien-cuu-khoa-hoc/[slug]/briefs.json'
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -182,10 +183,10 @@ export default function ResearchListClient({ items }: { items: Study[] }) {
 
   const counts = useMemo(
     () => ({
-      all: items.length,
+      all: items.length + preprints.length,
       wwtp: items.filter((s) => s.category === 'wwtp').length,
       apcd: items.filter((s) => s.category === 'apcd').length,
-      river: items.filter((s) => s.category === 'river').length,
+      river: items.filter((s) => s.category === 'river').length + preprints.length,
     }),
     [items]
   )
@@ -225,11 +226,11 @@ export default function ResearchListClient({ items }: { items: Study[] }) {
 
           <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
             <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
-              <p className="text-3xl font-bold text-white">{items.length}</p>
+              <p className="text-3xl font-bold text-white">{counts.all}</p>
               <p className="mt-1 text-xs font-medium text-slate-200">Công trình công bố</p>
             </div>
             <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
-              <p className="text-3xl font-bold text-emerald-300">{doiCount}</p>
+              <p className="text-3xl font-bold text-emerald-300">{doiCount + preprints.filter((b) => b.doi).length}</p>
               <p className="mt-1 text-xs font-medium text-slate-200">Định danh DOI Zenodo</p>
             </div>
             <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
@@ -271,11 +272,25 @@ export default function ResearchListClient({ items }: { items: Study[] }) {
             ))}
           </div>
           <p className="text-xs font-medium text-slate-500">
-            Đang hiển thị <strong className="text-slate-800">{visible.length}</strong> nghiên cứu
+            Đang hiển thị <strong className="text-slate-800">{visible.length + (filter === 'all' || filter === 'river' ? preprints.length : 0)}</strong> nghiên cứu
           </p>
         </div>
 
         <div className="mt-10 grid gap-8 md:grid-cols-2">
+           {(filter === 'all' || filter === 'river') && preprints.map((b) => (
+            <article key={b.slug} className="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
+              <p className="font-bold text-emerald-800">{b.htc_code} · Preprint {b.revision} · EN</p>
+              <h2 className="text-2xl font-bold text-slate-900"><Link href={'/nghien-cuu-khoa-hoc/'+b.slug}>{b.locales.vi.title}</Link></h2>
+              <p lang="en" className="text-lg text-slate-600">{b.locales.en.title}</p>
+              <p>{b.locales.vi.seo}</p>
+              <div className="rounded-xl bg-emerald-50 p-6"><strong className="text-3xl text-emerald-800">{b.locales.vi.highlight}</strong><p className="mt-2">{b.locales.vi.caption}</p></div>
+              <p className="text-sm text-slate-600">{b.creator.display} · Chưa qua bình duyệt tạp chí</p>
+              <div className="mt-auto flex flex-wrap gap-5 font-semibold text-emerald-800">
+                <Link href={'/nghien-cuu-khoa-hoc/'+b.slug}>Đọc bài và tải PDF →</Link>
+                {b.doi && <a href={'https://doi.org/'+b.doi}>DOI Zenodo</a>}
+              </div>
+            </article>
+          ))}
           {visible.map((s) => (
             <ResearchCard key={s.slug} study={s} />
           ))}

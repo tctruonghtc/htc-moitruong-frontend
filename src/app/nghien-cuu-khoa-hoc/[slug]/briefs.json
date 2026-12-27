@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "htc-sci-03b-2026",
+    "canonical": "https://www.moitruonghtc.com/nghien-cuu-khoa-hoc/htc-sci-03b-2026",
+    "htc_code": "HTC-SCI-03B",
+    "locales": {
+      "vi": {
+        "title": "Giảm tải lượng và bố trí cửa xả trên sông Sài Gòn chịu ảnh hưởng của thủy triều",
+        "keywords": [
+          "sông triều",
+          "thiết kế nhân tố",
+          "bố trí cửa xả",
+          "nitơ amoni",
+          "phần tử hữu hạn",
+          "phân tán số"
+        ],
+        "seo": "Mô hình hai chiều tách ảnh hưởng của vị trí và cách phân bố nguồn xả khỏi mức giảm tải tại bốn điểm trên sông Sài Gòn.",
+        "short": "Cửa xả và tải lượng trên sông Sài Gòn",
+        "summary": "Khi vừa giảm tải lượng vừa thay đổi cửa xả, yếu tố nào làm giảm đỉnh nồng độ tại bờ? Trên đoạn sông dài 13,82 km, nhóm kịch bản kết hợp hai mức tải với hai cách bố trí nguồn. Mô hình phần tử hữu hạn hai chiều theo dõi phần gia tăng COD và amoni trong 96 giờ. Với bước thời gian 0,125 giờ, hiệu ứng bố trí trung bình qua hai mức tải chiếm 59,05% mức giảm đỉnh COD theo giờ tại điểm ven bờ. Ở ba điểm còn lại, phần quy cho tải lượng nằm trong khoảng 99,40–100,45% qua hai bước thời gian. Tỷ phần có thể vượt 100% khi hai tác động ngược chiều.",
+        "highlight": "59,05%",
+        "caption": "Phần mức giảm đỉnh COD tại điểm ven bờ do thay đổi bố trí nguồn trong mô hình.",
+        "limit": "Bố trí gộp cả vị trí, cao độ đáy và phân bố tải. Hệ số phân tán chưa hiệu chỉnh. Một số nút vẫn có giá trị âm. Không dùng tỷ lệ tại bờ để đánh giá hiệu suất ống khuếch tán hoặc mức phơi nhiễm toàn đoạn sông."
+      },
+      "en": {
+        "title": "Load reduction and outfall placement in the tidal Saigon River",
+        "keywords": [
+          "Tidal river transport",
+          "factorial design",
+          "outfall siting",
+          "ammonium nitrogen",
+          "finite elements",
+          "numerical dispersion"
+        ],
+        "seo": "A factorial comparison separates outfall layout and load effects on hourly COD peaks at four fixed receptors in the tidal Saigon River.",
+        "short": "Outfall layout and loading in the Saigon River",
+        "summary": "How much of a lower bank peak comes from moving and redistributing a discharge? In a 13.82 km tidal reach, a two-dimensional model crossed two layouts with two loads over 96 hours. At a 0.125 h step, layout accounted for 59.05% of the reduction in peak hourly COD at the bank. At the other three receptors, the load share was 99.40–100.45% over two time steps. Opposing effects can push that share above 100%.",
+        "highlight": "59.05%",
+        "caption": "Share of the decrease in peak COD attributed to layout at the bank receptor.",
+        "limit": "Layout includes position, bed elevation and load spreading. Dispersion was uncalibrated and some nodal values remained negative. The bank result cannot quantify diffuser efficiency or reach-wide exposure."
+      }
+    },
+    "creator": {
+      "display": "Trương Công Trường",
+      "orcid": "0009-0005-6682-1391",
+      "affiliation": "Center for Science and Technology Research, HTC Natural Resources and Environment Co., Ltd., Ho Chi Minh City, Vietnam"
+    },
+    "revision": "R1",
+    "abstract": "Relocating a discharge while reducing its mass load changes two controls on river concentrations at once. How much of a lower peak at the original bank can be attributed to the outfall configuration, and does that attribution persist away from the source? We crossed two load levels with two discharge layouts in a depth-averaged, finite-element model of a 13.82 km tidal reach of the Saigon River, Vietnam. We compared hourly chemical oxygen demand (COD) and ammonium increments at fixed receptors over 96 hours. At a 0.125 h time step, the layout effect averaged over both loads accounted for 59.05% of the combined decrease in peak COD at the bank receptor. At three other receptors the load share of the decrease in hourly COD peaks ranged from 99.40% to 100.45% across two time steps. The apparent interaction on an additive scale was consistent with nearly proportional responses at both loads. A separate dispersion sweep changed the high-load bank peak by a factor of 3.54, and negative nodal values persisted under time refinement. The layout contrast combines source displacement, bed elevation and load spreading. Its local effect cannot establish the efficiency of a diffuser or a reach-wide reduction in exposure. A defensible comparison therefore requires a fixed receptor, an explicit load contrast and a separate test of numerical sensitivity.",
+    "pdf": "/preprints/htc-sci-03b-2026/r1/HTC-SCI-03B_Preprint_EN_R1.pdf",
+    "sha256": "bba74d99798cb53c453b17f1bfce2878198d9d5bfad9aa1b903deb496dae7df0",
+    "date": "2026-12-27",
+    "doi": ""
+  }
+]

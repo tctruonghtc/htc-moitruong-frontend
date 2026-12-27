@@ -3,12 +3,22 @@ import Footer from '@/components/Footer'
 import ResearchArticleClient from '@/components/research/ResearchArticleClient'
 import { article, parseArticleSections, studies } from '@/lib/research'
 import { notFound } from 'next/navigation'
+import ResearchBrief, { briefMetadata, researchBriefs } from './ResearchBrief'
 
 type Props = { params: Promise<{ slug: string }> }
 
 export const dynamicParams = false
 
-export const generateStaticParams = () => studies().map(({ slug }) => ({ slug }))
+export const generateStaticParams = () => {
+  const slugs = [...studies(), ...researchBriefs()].map(({ slug }) => slug)
+  if (new Set(slugs).size !== slugs.length) throw Error('Duplicate research slug')
+  return slugs.map((slug) => ({ slug }))
+}
+
+async function findBrief({ params }: Props) {
+  const { slug } = await params
+  return researchBriefs().find((brief) => brief.slug === slug)
+}
 
 async function find({ params }: Props) {
   const { slug } = await params
@@ -16,6 +26,8 @@ async function find({ params }: Props) {
 }
 
 export async function generateMetadata(props: Props) {
+  const brief = await findBrief(props)
+  if (brief) return briefMetadata(brief)
   const s = await find(props)
   const authorName = s.author ? s.author.name : 'CÔNG TY TNHH TÀI NGUYÊN VÀ MÔI TRƯỜNG HTC'
   return {
@@ -41,6 +53,16 @@ export async function generateMetadata(props: Props) {
 }
 
 export default async function Page(props: Props) {
+  const brief = await findBrief(props)
+  if (brief) {
+    return (
+      <>
+        <Header />
+        <ResearchBrief item={brief} />
+        <Footer />
+      </>
+    )
+  }
   const s = await find(props)
   const all = studies()
   const related = all.filter((x) => x.slug !== s.slug).slice(0, 3)
