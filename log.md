@@ -140,3 +140,7 @@ HTC-SCI-03B · R1 · CC BY 4.0 · [HTC](https://www.moitruonghtc.com/nghien-cuu-
 ## [2026-12-27] Research preprints
 
 HTC-SCI-03B · R1 · 10.5281/zenodo.25691210
+
+## [2026-12-27] Research preprints
+
+HTC-SCI-07A · R1 · CC BY 4.0 · [HTC](https://www.moitruonghtc.com/nghien-cuu-khoa-hoc/htc-sci-07a-2026) · SHA-256 430711f137470dd2a4bb4999fc17f78f9577ab92ab540302ff8fe19a6c3abe20

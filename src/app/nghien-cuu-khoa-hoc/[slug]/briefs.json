@@ -50,5 +50,57 @@
     "sha256": "bba74d99798cb53c453b17f1bfce2878198d9d5bfad9aa1b903deb496dae7df0",
     "date": "2026-12-27",
     "doi": "10.5281/zenodo.25691210"
+  },
+  {
+    "slug": "htc-sci-07a-2026",
+    "canonical": "https://www.moitruonghtc.com/nghien-cuu-khoa-hoc/htc-sci-07a-2026",
+    "htc_code": "HTC-SCI-07A",
+    "locales": {
+      "vi": {
+        "title": "Chênh lệch mực nước nhỏ giữa các kịch bản xả hồ có thể che khuất biến động phần tải lượng còn lại ở cửa sông Sài Gòn – Đồng Nai",
+        "keywords": [
+          "sông triều",
+          "tải lượng dinh dưỡng",
+          "độ nhạy theo ngưỡng",
+          "chất lượng nước",
+          "lấy mẫu theo không gian",
+          "vận hành hồ chứa"
+        ],
+        "seo": "Tại Nhà Bè, mực nước ít thay đổi giữa các kịch bản xả hồ, trong khi phần tải lượng amoni còn lại đổi dấu trong mô hình.",
+        "short": "Xả hồ và tải lượng tại Nhà Bè",
+        "summary": "Liệu hai kịch bản cho mực nước gần giống nhau có dẫn đến cùng nhận định về tải lượng? Mô hình một chiều so sánh ba kịch bản mùa khô và bốn kịch bản mùa mưa tại tám mặt cắt. Với ngưỡng sàng lọc amoni 0,3 mg N/L, phần tải lượng còn lại tại Nhà Bè trong tháng 10/2020 dao động từ −0,58 đến +1,79 tấn N/ngày và đổi dấu giữa mức xả 100 và 200 m³/s. Cả ba cách chọn vị trí trích nồng độ đều cho dải giá trị đi qua 0.",
+        "highlight": "0,026 m",
+        "caption": "Chênh lệch mực nước theo giờ lớn nhất tại Nhà Bè giữa hai kịch bản xả 100 và 400 m³/s trong tháng 10/2020.",
+        "limit": "Tháng 10, số đo vượt ngưỡng ở cả bốn điểm chung. Kịch bản trung tâm chỉ cho vượt ở một điểm. NSE không gian của amoni tại mười điểm đánh giá là −1,590. Kết quả dùng để sàng lọc độ nhạy, không xác định tuân thủ tại chỗ hay hạn ngạch xả."
+      },
+      "en": {
+        "title": "Small stage differences between release scenarios can conceal changes in load margins in the Saigon–Dong Nai estuary",
+        "keywords": [
+          "Tidal rivers",
+          "nutrient loading",
+          "threshold sensitivity",
+          "water quality",
+          "spatial sampling",
+          "reservoir operation"
+        ],
+        "seo": "Small stage differences coexist with a change in sign of the modelled ammonium load margin at Nhà Bè in the Saigon–Dong Nai estuary.",
+        "short": "Reservoir releases and load margins at Nhà Bè",
+        "summary": "Do similar water levels imply similar load margins? A one-dimensional model covered eight sections and seven seasonal release scenarios. At the 0.3 mg N/L screen in October 2020, the ammonium margin at Nhà Bè ranged from −0.58 to +1.79 t N/day. It changed sign between 100 and 200 m³/s. All three concentration extraction conventions produced ranges spanning zero.",
+        "highlight": "0.026 m",
+        "caption": "Maximum hourly stage difference at Nhà Bè between releases of 100 and 400 m³/s in October 2020.",
+        "limit": "October observations exceeded the screen at four of four shared sites, compared with one of four in the central simulation. Spatial ammonium NSE was −1.590 across ten evaluation sites. The margins describe sensitivity and do not establish compliance or discharge allowances."
+      }
+    },
+    "creator": {
+      "display": "Trương Công Trường",
+      "orcid": "0009-0005-6682-1391",
+      "affiliation": "Center for Science and Technology Research, HTC Natural Resources and Environment Co., Ltd., Ho Chi Minh City, Vietnam"
+    },
+    "revision": "R1",
+    "abstract": "Similar water levels under different reservoir releases can mask a change in the sign of a pollutant load margin. We examined this mismatch in a one-dimensional model of the Saigon–Dong Nai system, Vietnam, using three dry-season and four wet-season reservoir releases. At eight sections we compared signed daily load margins for chemical oxygen demand (COD) and ammonium nitrogen. We also tested whether the sign survived changes in the position at which model concentrations were extracted. The 15 mg/L COD screen yielded positive margins at all eight sections in both central scenarios. At 0.3 mg N/L, central ammonium margins were negative at five sections in March 2021 and three in October 2020. At Nhà Bè in October, the maximum hourly stage difference between releases of 100 and 400 m³/s was 0.026 m. The ammonium margin ranged from −0.58 to +1.79 t N/day and changed sign between 100 and 200 m³/s. The range crossed zero under all three extraction conventions. In contrast, both extraction-sensitive cases among 64 screening combinations occurred at one confluence. In March, none of the four stage stations met all performance criteria. At four shared sites in October, measured ammonium exceeded the benchmark at all four, but the central simulation exceeded it at only one. The margins describe model sensitivity and cannot establish local compliance.",
+    "pdf": "/preprints/htc-sci-07a-2026/r1/HTC-SCI-07A_Preprint_EN_R1.pdf",
+    "sha256": "430711f137470dd2a4bb4999fc17f78f9577ab92ab540302ff8fe19a6c3abe20",
+    "date": "2026-12-27",
+    "doi": ""
   }
 ]
