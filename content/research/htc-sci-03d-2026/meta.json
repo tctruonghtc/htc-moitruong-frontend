@@ -1,0 +1,116 @@
+{
+  "title": "Ảnh hưởng của xử lý nước thải và cấu hình xả đến oxy hòa tan và amoni trên sông Sài Gòn bằng mô hình D-Flow FM ghép DELWAQ",
+  "code": "HTC-SCI-03D",
+  "year": 2026,
+  "version": "1.0",
+  "category": "river",
+  "pdfPages": 56,
+  "summary": "Định lượng tách bạch tác động của xử lý nước thải tại nguồn (CBOD₅ 45/25 mg/L, NH₄-N 8/4 mg N/L) và cấu hình xả (một cửa ven bờ ĐX-01 so với cụm năm cửa phân phối trên bốn đoạn nhận) đến oxy hòa tan (DO) và amoni (NH₄-N) trên đoạn sông Sài Gòn km 79,953–93,771 bằng D-Flow FM ghép ngoại tuyến DELWAQ v7.1 hai chiều (SWVnNit = 1).",
+  "author": {
+    "name": "Trương Công Trường",
+    "orcid": "0009-0005-6682-1391",
+    "affiliation": "CÔNG TY TNHH TÀI NGUYÊN VÀ MÔI TRƯỜNG HTC"
+  },
+  "license": "CC BY-NC-ND 4.0",
+  "keywords": [
+    "sông Sài Gòn",
+    "D-Flow FM",
+    "DELWAQ v7.1",
+    "oxy hòa tan (DO)",
+    "amoni (NH₄-N)",
+    "nitrat hóa Michaelis–Menten",
+    "thiết kế nhân tố 2×2",
+    "ngân sách oxy–nitơ",
+    "phân tán ngang"
+  ],
+  "pdfUrl": "https://files.moitruonghtc.com/nghien-cuu/HTC-SCI-03D.pdf",
+  "zenodoDoi": null,
+  "coverImage": "1.webp",
+  "highlights": [
+    {
+      "value": "169,70 tấn O₂",
+      "label": "Tiêu thụ oxy toàn miền (1.150 ô, 120 h)",
+      "note": "CBOD₅ 53,8 % · Nitrat hóa 39,7 % · SOD 6,5 %"
+    },
+    {
+      "value": "−53,3 % / −73,3 %",
+      "label": "Giảm đỉnh ΔNH₄-N (F04 tại S2 / F03 tại ĐX-01)",
+      "note": "So với kịch bản xả 1 cửa tải cao F02 (Ref)"
+    },
+    {
+      "value": "≤ 0,0013 %",
+      "label": "Sai số khép khối 5 chất (33/33 ca)",
+      "note": "Nước ≤ 1,43×10⁻⁷ % · Không có giá trị âm < −10⁻⁶"
+    },
+    {
+      "value": "56 tr. · 37 ca",
+      "label": "47 tr. A4 + 9 bản vẽ A3 (HH & KT)",
+      "note": "4 H + 7 BF + 5 T + 3 G + 18 ca nhạy D/S/N/R"
+    }
+  ],
+  "limitations": [
+    "Thủy lực 2D có sai lệch mực nước |bias| vượt 0,20 m tại Thủ Dầu Một (H02: −0,22941 m; H04: −0,20325 m) và chưa có số đo ADCP thực địa để kiểm chứng trường vận tốc.",
+    "Chuỗi mực nước đối chứng thuộc tháng 4/2020 (nhãn tệp 2021) và bộ dữ liệu chất lượng nước công khai không có mẫu đồng giờ sau h24 (0/3.711 bản ghi), do đó kết quả mang tính phân tích kịch bản.",
+    "Nồng độ CBOD₅ (45/25 mg/L) là giá trị giả định; mô hình 2D trung bình chiều sâu (một lớp) quy đổi năm cửa thiết kế vào bốn đoạn lưới (378/493/608/723) nên không suy DO tầng đáy, tia phun cận vòi, an toàn cửa thu hay tuân thủ pháp lý của một cơ sở cụ thể."
+  ],
+  "figures": [
+    {
+      "file": "1.webp",
+      "tag": "HH-01",
+      "afterSection": 0,
+      "caption": "Miền nghiên cứu sông Sài Gòn (km 79,953–93,771) và năm vị trí theo dõi trên nền bản đồ mở OpenStreetMap (tờ HH-01)."
+    },
+    {
+      "file": "2.webp",
+      "tag": "HH-03",
+      "afterSection": 1,
+      "caption": "Cấu hình cửa xả bờ Đông ĐX-01 (đoạn 1068) và cụm năm cửa phân phối quy chiếu vào bốn đoạn 378/493/608/723 (tờ HH-03)."
+    },
+    {
+      "file": "3.webp",
+      "tag": "KT-01",
+      "afterSection": 2,
+      "caption": "Hiệu chỉnh nhám Manning P1 (khóa n = 0,025) và đối chiếu chéo P2 tại trạm Thủ Dầu Một trên cửa sổ h24–120 (tờ KT-01)."
+    },
+    {
+      "file": "4.webp",
+      "tag": "KT-03",
+      "afterSection": 3,
+      "caption": "Ngân sách oxy hòa tan và chuyển hóa nitơ toàn miền 1.150 ô trong 120 giờ dưới động học SWVnNit = 1 (tờ KT-03)."
+    },
+    {
+      "file": "5.webp",
+      "tag": "KT-05",
+      "afterSection": 4,
+      "caption": "Phân rã tác động nhân tố 2×2: xử lý (T), cấu hình (P) và tương tác (I) tại năm vị trí theo dõi (tờ KT-05)."
+    },
+    {
+      "file": "6.webp",
+      "tag": "KT-06",
+      "afterSection": 5,
+      "caption": "Tổng hợp độ nhạy bước thời gian (T, G) và tham số vật lý (D, S, N, R) tại ĐX-01 trên nền B02 và ca F02 (tờ KT-06)."
+    }
+  ],
+  "coverSlides": [
+    {
+      "file": "1.webp",
+      "tag": "HH-01",
+      "caption": "Miền nghiên cứu sông Sài Gòn (km 79,953–93,771) và năm vị trí theo dõi trên nền bản đồ mở OpenStreetMap (tờ HH-01)."
+    },
+    {
+      "file": "2.webp",
+      "tag": "HH-03",
+      "caption": "Cấu hình cửa xả bờ Đông ĐX-01 (đoạn 1068) và cụm năm cửa phân phối quy chiếu vào bốn đoạn 378/493/608/723 (tờ HH-03)."
+    },
+    {
+      "file": "4.webp",
+      "tag": "KT-03",
+      "caption": "Ngân sách oxy hòa tan và chuyển hóa nitơ toàn miền 1.150 ô trong 120 giờ dưới động học SWVnNit = 1 (tờ KT-03)."
+    },
+    {
+      "file": "5.webp",
+      "tag": "KT-05",
+      "caption": "Phân rã tác động nhân tố 2×2: xử lý (T), cấu hình (P) và tương tác (I) tại năm vị trí theo dõi (tờ KT-05)."
+    }
+  ]
+}

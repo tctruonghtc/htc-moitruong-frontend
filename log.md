@@ -122,3 +122,9 @@ Format: `## [YYYY-MM-DD] <action> | <title>`
 - Trích 21 tờ bản vẽ A3 sạch PA1 (`1600×1132` WebP) cho `01A–02C` (ghép thành bộ 4 ảnh bìa đồng đều cùng `cover.webp` của Bộ 02 và 4 tờ `1..4.webp` của `03A`; đổi ảnh mở đầu của `01A/01B/01C` lần lượt sang `NT-01/NT-02/NT-03`).
 - Bổ sung `coverSlides?: ResearchFigure[]` trong `src/lib/research-types.ts`, kiểm hợp lệ trong `src/lib/research.ts`, đồng bộ asset qua `scripts/sync-research.mjs`.
 - Triển khai carousel cross-fade (`5,5s`, dừng khi hover/focus/lightbox, tôn trọng `prefers-reduced-motion`, vuốt mobile, nút `<`/`>`, chấm tròn, bộ đếm `1/4`, lightbox riêng cho bộ bìa) trên `ResearchArticleClient.tsx` và bản chuyển thủ công gọn gàng trên thẻ `ResearchListClient.tsx`.
+
+## 27/12/2026 · Phát hành chính thức HTC-SCI-03D (D-Flow FM ghép DELWAQ 2D sông Sài Gòn)
+
+- Đăng tải bản PDF chính thức `HTC-SCI-03D.pdf` (`56 tr. = 47 A4 + 9 A3`, SHA-256 `cf022db4f8ea5cd5236cb4734c518b46e6b142c2c0dad26fb64ccbeadf8a39ba`) lên Cloudflare R2 (`https://files.moitruonghtc.com/nghien-cuu/HTC-SCI-03D.pdf`).
+- Bổ sung `content/research/htc-sci-03d-2026/{meta.json, article.md, images/1..6.webp}` (`6` tờ A3 `1600×1132` WebP: `HH-01`, `HH-03`, `KT-01`, `KT-03`, `KT-05`, `KT-06`; carousel bìa 4 ảnh).
+- Route động `/nghien-cuu-khoa-hoc/htc-sci-03d-2026` khớp URL mã QR in tại trang 2.
