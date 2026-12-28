@@ -56,3 +56,5 @@
 ## 28/12/2026 · [Bố cục nghiên cứu trên điện thoại](session-summary-2026-12-28-research-mobile.md)
 
 [Bìa và thư viện hình kỹ thuật](feature-nghien-cuu-khoa-hoc.md)
+
+## 28/12/2026 · [Hình minh họa kết quả 02C, 07A và 01A](session-summary-2026-12-28-web-study-figures.md)

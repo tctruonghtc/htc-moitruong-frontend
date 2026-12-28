@@ -13,3 +13,9 @@ Dùng `ResearchCover` cho thẻ bài và đầu bài. Bìa nêu chủ đề, k�
 Khi thêm bài, đối chiếu với bản đã công bố và thêm dòng theo slug vào `src/lib/research-covers.json` theo thứ tự chủ đề, kết quả, diễn giải, điều kiện, mã biểu tượng. Chạy `node scripts/render-research-covers.mjs` từ thư mục gốc với sharp và phông Arial. Kiểm tra chữ, dấu, đơn vị và phạm vi trên khung 320 px. Lưu PNG 1200 × 630 tương ứng tại `public/research-covers/` cùng thay đổi JSON. Bài chưa có bìa riêng dùng ảnh danh mục.
 
 Khi kiểm tra trên điện thoại, đo cả cạnh phải của tiêu đề và tóm tắt, thử mở bản vẽ và đối chiếu og:image cùng twitter:image. Giữ đường dẫn bài, PDF và DOI ổn định.
+
+## Hình kết quả trong bài từ 28/12/2026
+
+`OperationsFigure.tsx` ánh xạ theo slug và hiện sau dải số liệu nổi bật. Liên kết `#hinh-ket-qua` đưa người đọc đến hình trên 01A và 02C. Dùng CSS theo bề rộng khung trong `StudyFigure.module.css`. Giữ `figure[data-study]` để nút liên hệ tránh vùng dữ liệu. Khi kiểm tra, cuộn qua cả mép dưới của hình và thử lại nút liên hệ.
+
+Tệp trong `public/research-figures` lấy từ bản HTML được duyệt, SHA-256 `5b16bd148c03fdf98525253c105c23e34c57b3f3e87ee10f5c91125c5a22615c`. Đối chiếu Bảng 8.7 của 02C và chuỗi `dynamic_31day_cip_shock_ode` của 01A khi thay dữ liệu. Đổi số phải cập nhật cả nhãn ảnh, mô tả thay thế, đơn vị và nội dung tương tác. Không gán vị trí thực địa cho phối cảnh thiết bị.

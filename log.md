@@ -152,3 +152,7 @@ HTC-SCI-07A · R1 · 10.5281/zenodo.25691369
 ## [2026-12-28] develop | Chuẩn hóa bố cục nghiên cứu trên điện thoại
 
 Sửa tràn cột, tách ảnh bìa và hình kỹ thuật, thống nhất ảnh chia sẻ cho 10 bài và danh mục. [Tóm tắt và kiểm thử](session-summary-2026-12-28-research-mobile.md).
+
+## [2026-12-28] develop | Hình tương tác trong ba bài nghiên cứu
+
+Tích hợp phối cảnh 02C, 01A và bản đồ Nhà Bè 07A trong trang bài. [Phạm vi và kiểm tra](session-summary-2026-12-28-web-study-figures.md).

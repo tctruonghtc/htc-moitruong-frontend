@@ -2,10 +2,43 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { MessageCircle, Phone, Bot, X, Send, Loader2 } from 'lucide-react';
+import { usePathname } from 'next/navigation';
 import { useChat } from 'ai/react';
 import ReactMarkdown from 'react-markdown';
 
 export default function FloatingContact() {
+  const pathname = usePathname();
+  const [overFigure, setOverFigure] = useState(false);
+
+  // Keep the bottom-right contact shortcut clear of plotted values on narrow screens.
+  useEffect(() => {
+    const figures = document.querySelectorAll('figure[data-study]');
+    let observer: IntersectionObserver | undefined;
+    const observeCorner = () => {
+      observer?.disconnect();
+      const visible = new Set<Element>();
+      setOverFigure(false);
+      if (!figures.length) return;
+      const top = Math.max(0, window.innerHeight - 84);
+      const left = Math.max(0, document.documentElement.clientWidth - 84);
+      observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        setOverFigure(visible.size > 0);
+      }, { rootMargin: `-${top}px 0px 0px -${left}px` });
+      figures.forEach(figure => observer?.observe(figure));
+    };
+    const frame = requestAnimationFrame(observeCorner);
+    if (figures.length) window.addEventListener('resize', observeCorner);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+      window.removeEventListener('resize', observeCorner);
+    };
+  }, [pathname]);
+
   const [isOpen, setIsOpen] = useState(false);
   const [isAIChatOpen, setIsAIChatOpen] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -36,7 +69,7 @@ export default function FloatingContact() {
   return (
     <>
       {/* Floating Action Button & Menu */}
-      <div className="pointer-events-none fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-4">
+      <div style={{ visibility: overFigure && !isOpen && !isAIChatOpen ? 'hidden' : undefined }} className="pointer-events-none fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-4">
         {/* Menu Items */}
         <div inert={!isOpen} className={`flex flex-col items-end gap-3 transition-all duration-300 origin-bottom ${isOpen ? 'scale-100 opacity-100 pointer-events-auto' : 'scale-50 opacity-0 pointer-events-none'}`}>
           <a href="tel:0965151040" className="flex items-center gap-3 bg-white px-4 py-2 rounded-full shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all border border-slate-100 group">

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import ResearchCover from '@/components/research/ResearchCover'
 import Link from 'next/link'
 import Image from 'next/image'
+import OperationsFigure, { figureFor } from './OperationsFigure'
 import Markdown from 'react-markdown'
 import {
   AlertCircle,
@@ -176,6 +177,7 @@ export default function ResearchArticleClient({ study, intro, sections, related 
   const [lightbox, setLightbox] = useState<{ source: 'hero' | 'figures'; index: number } | null>(null)
   const [copiedType, setCopiedType] = useState<'apa' | 'bib' | null>(null)
 
+  const figure = figureFor(study.slug)
   const cat = CATEGORY_LABELS[study.category]
   const activeLightboxList = lightbox ? (lightbox.source === 'hero' ? heroSlides : study.figures) : []
   const activeLightboxItem = lightbox ? activeLightboxList[lightbox.index] : null
@@ -291,6 +293,11 @@ export default function ResearchArticleClient({ study, intro, sections, related 
               <div className="overflow-hidden rounded-2xl border border-white/25 shadow-xl">
                 <ResearchCover slug={study.slug} priority />
               </div>
+              {figure && (
+                <a href="#hinh-ket-qua" className="mt-2 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-100 px-3 py-2 text-sm font-bold text-emerald-950 hover:bg-white">
+                  {figure.link} <ArrowRight size={16} className="rotate-90" aria-hidden="true" />
+                </a>
+              )}
               {heroSlides.length > 0 && (
                 <button type="button" onClick={() => setLightbox({ source: 'hero', index: 0 })}
                   className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-white/10 px-3 py-2 text-sm font-semibold hover:bg-white/20">
@@ -377,6 +384,8 @@ export default function ResearchArticleClient({ study, intro, sections, related 
           </div>
         </section>
       )}
+
+      {figure && <OperationsFigure key={study.slug} figure={figure} />}
 
       {/* Main 2-column reading area */}
       <section className="mx-auto max-w-7xl px-6 py-12 md:px-10 md:py-16">

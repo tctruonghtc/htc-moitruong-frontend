@@ -1,0 +1,136 @@
+.frame {
+  --ink: #102f41;
+  --teal: #006e64;
+  --red: #aa481a;
+  --rule: #d8e3e5;
+  container-type: inline-size;
+  margin: 0;
+  scroll-margin-top: 100px;
+  color: var(--ink);
+  font: 17px/1.5 "Segoe UI", Arial, sans-serif;
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  box-shadow: 0 6px 25px #1a394213;
+  overflow: hidden;
+}
+.frame img { display: block; width: 100%; height: auto; }
+.frame h2 {
+  font-size: clamp(22px, 2.5cqw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+  margin: 0;
+}
+.frame h3 { font-size: clamp(18px, 1.66cqw, 22px); line-height: 1.35; font-weight: 700; }
+.frame button { min-height: 44px; cursor: pointer; }
+.frame button:focus-visible { outline: 3px solid #c1620b; outline-offset: 2px; }
+.frame figcaption {
+  padding: 12px clamp(15px, 2.5cqw, 30px);
+  border-top: 1px solid var(--rule);
+  background: #f8fbfb;
+  color: #425d6a;
+  font-size: clamp(14px, 1.3cqw, 17px);
+  line-height: 1.42;
+}
+.scene { position: relative; background: var(--ink); }
+.scene svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.scene > span, .fan, .oxygen {
+  position: absolute;
+  color: white;
+  font-size: clamp(12px, 1.62cqw, 22px);
+  font-weight: 650;
+  line-height: 1.25;
+  box-shadow: 0 2px 7px #112a4150;
+  background: #0b2a3fef;
+  border-radius: clamp(5px, .7cqw, 8px);
+  padding: clamp(4px, .65cqw, 9px) clamp(6px, 1.2cqw, 15px);
+  white-space: nowrap;
+}
+.scene > span { transform: translate(-50%, -50%); }
+.common { top: 36%; left: 49%; }
+.scene .zone1 { top: 71%; left: 29.2%; background: #92330d; }
+.zone2 { top: 64%; left: 52%; }
+.zone3 { top: 57%; left: 74.7%; }
+.fan { left: 4%; top: 9%; border-left: 4px solid #70ddd2; }
+.oxygen { bottom: 4%; left: 36%; border-left: 4px solid #ffce75; }
+.fan span, .oxygen span { display: block; font-size: max(11px, .9em); color: #bde9ec; margin-top: 2px; }
+.oxygen span { color: #ffe4ac; }
+.controls {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 2.5cqw;
+  background: #f4f8f7;
+  border-bottom: 1px solid var(--rule);
+}
+.controls button {
+  background: white;
+  border: 1px solid #bdcfcf;
+  border-radius: 24px;
+  padding: 6px clamp(9px, 1.6cqw, 18px);
+  color: #0b5260;
+  font-size: clamp(14px, 1.38cqw, 17px);
+  font-weight: 600;
+}
+.controls button:hover, .controls button[aria-pressed=true] { background: var(--teal); color: white; border-color: var(--teal); }
+.twin, .river { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+.twin { padding: 1.6cqw 2.5cqw; gap: 3cqw; }
+.eyebrow { text-transform: uppercase; font-size: clamp(13px, 1.2cqw, 16px); color: var(--teal); letter-spacing: .065em; font-weight: 700; margin-bottom: 7px; }
+.sub { font-size: clamp(16px, 1.53cqw, 20px); color: #3a5463; line-height: 1.45; margin-top: 10px; }
+.note, .chart p { color: #486170; font-size: clamp(15px, 1.35cqw, 18px); padding-top: 8px; }
+.bars { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 5px clamp(8px, 1.3cqw, 14px); align-items: center; font-size: clamp(14px, 1.65cqw, 22px); font-weight: 600; }
+.bars b, .row strong { font-variant-numeric: tabular-nums; font-size: 1.18em; text-align: right; }
+.rail { height: 1em; background: #e9efef; border-left: 2px solid var(--ink); }
+.rail i { display: block; height: 100%; background: currentColor; }
+.bars .rail, .bars b { color: var(--teal); }
+.bars > :nth-child(2), .bars b:first-of-type { color: var(--red); }
+.axis { grid-column: 2; display: flex; justify-content: space-between; font-size: max(12px,.76em); color: #526976; font-weight: 500; }
+.curve { width: 92%; justify-self: center; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 11px; font-size: clamp(13px, 1.2cqw, 16px); margin: 4px 0; }
+.legend span::before { content: ""; display: inline-block; width: 16px; height: 4px; vertical-align: middle; margin-right: 6px; background: #3660a2; }
+.legend span:nth-child(2)::before { background: #008977; }
+.legend span:last-child::before { background: #ffd79a; }
+.details { margin-top: 14px; color: #385568; font-size: 16px; }
+.details summary { cursor: pointer; color: #145c51; font-weight: 650; }
+.details p { margin-top: 10px; max-width: 95ch; }
+.preprint { margin: 1.5rem 0; }
+.title, .chart { padding: clamp(16px, 2.5cqw, 26px); }
+.river { grid-template-columns: 1.05fr 1fr; }
+.map { align-content: center; align-self: stretch; background: #e7efe2; }
+.unit, .row {
+  display: grid;
+  grid-template-columns: 15% minmax(0, 1fr) 25%;
+  align-items: center;
+  width: 100%;
+  gap: 3%;
+  padding: 0 2%;
+  text-align: left;
+}
+.unit { margin-top: 14px; color: #456273; font-size: 14px; }
+.unit i { text-indent: -.28em; font-style: normal; }
+.unit span:last-child { text-align: right; white-space: nowrap; justify-self: end; }
+.frame .row { font-size: clamp(17px, 2cqw, 22px); color: var(--teal); min-height: 52px; border-radius: 7px; }
+.frame .row:first-of-type { color: var(--red); }
+.row b { color: var(--ink); }
+.row:hover, .row[aria-pressed=true] { background: #eff5f4; }
+.row[aria-pressed=true] { box-shadow: inset 0 0 0 2px #7dada7; }
+.track { position: relative; align-self: stretch; }
+.track i { position: absolute; height: 100%; width: 2px; background: #405869; }
+.track span { position: absolute; height: 34%; top: 33%; background: currentColor; border-radius: 2px; }
+.read { font-size: clamp(16px, 1.8cqw, 19px); margin-top: 14px; min-height: 4.5em; color: #274959; }
+.caution { padding: 16px clamp(15px, 2.5cqw, 26px); font-size: clamp(16px, 1.75cqw, 19px); background: #fffaee; color: #624216; border-left: 5px solid #d98621; }
+@container (max-width: 790px) {
+  .twin, .river { grid-template-columns: minmax(0, 1fr); }
+  .twin { gap: 18px; padding: 18px; }
+  .map img, .curve { max-width: 580px; width: 100%; margin: auto; }
+  .read { min-height: 0; }
+}
+@container (max-width: 500px) {
+  .fan { top: 3%; left: 2%; }
+  .oxygen { bottom: 2%; }
+  .twin { padding: 16px; }
+  .unit { font-size: 12px; }
+  .unit, .row { grid-template-columns: 15% minmax(0, 1fr) 28%; }
+}

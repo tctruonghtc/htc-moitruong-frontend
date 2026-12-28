@@ -1,3 +1,4 @@
+import NhaBeFigure from '@/components/research/NhaBeFigure'
 import Link from 'next/link'
 import ResearchCover, { socialImages } from '@/components/research/ResearchCover'
 import entries from './briefs.json'
@@ -30,6 +31,7 @@ export function briefMetadata(b: Brief) {
 }
 
 export default function ResearchBrief({ item }: { item: Brief }) {
+  const showMap = item.slug === 'htc-sci-07a-2026'
   return (
     <main className="htc-brief">
       <style>{styles}</style>
@@ -62,6 +64,7 @@ export default function ResearchBrief({ item }: { item: Brief }) {
                 </p>
                 <p className="affil" lang="en">{item.creator.affiliation}</p>
                 <div className="tools">
+                  {showMap && <a href={`#nha-be-${lang}`}>{vi ? 'Xem bản đồ Nhà Bè' : 'View the Nhà Bè map'}</a>}
                   <a className="download" href={item.pdf} download>{vi ? 'Tải preprint tiếng Anh' : 'Download English preprint'} · PDF · 9 {vi ? 'trang' : 'pages'}</a>
                   {item.doi && <a href={'https://doi.org/'+item.doi}>DOI {item.doi}</a>}
                   <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
@@ -76,6 +79,7 @@ export default function ResearchBrief({ item }: { item: Brief }) {
                     <p>{text.caption}</p>
                   </aside>
                 </div>
+                {showMap && <NhaBeFigure lang={lang} />}
                 <section className="boundary">
                   <h2>{vi ? 'Giới hạn áp dụng' : 'Limitations'}</h2>
                   <p>{text.limit}</p>
