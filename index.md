@@ -58,3 +58,5 @@
 [Bìa và thư viện hình kỹ thuật](feature-nghien-cuu-khoa-hoc.md)
 
 ## 28/12/2026 · [Hình minh họa kết quả 02C, 07A và 01A](session-summary-2026-12-28-web-study-figures.md)
+
+## 28/12/2026 · [Bản đồ và phối cảnh 03B, 03D, 01C](session-summary-2026-12-28-water-figures.md)

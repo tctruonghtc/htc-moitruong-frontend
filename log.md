@@ -156,3 +156,7 @@ Sửa tràn cột, tách ảnh bìa và hình kỹ thuật, thống nhất ảnh
 ## [2026-12-28] develop | Hình tương tác trong ba bài nghiên cứu
 
 Tích hợp phối cảnh 02C, 01A và bản đồ Nhà Bè 07A trong trang bài. [Phạm vi và kiểm tra](session-summary-2026-12-28-web-study-figures.md).
+
+## [2026-12-28] develop | Hình kết quả về nước
+
+Tích hợp bản đồ, phối cảnh và đường thu hồi vào 03B, 03D và 01C. [Phạm vi và kiểm tra](session-summary-2026-12-28-water-figures.md).

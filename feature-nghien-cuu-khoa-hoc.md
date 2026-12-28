@@ -19,3 +19,9 @@ Khi kiểm tra trên điện thoại, đo cả cạnh phải của tiêu đề v
 `OperationsFigure.tsx` ánh xạ theo slug và hiện sau dải số liệu nổi bật. Liên kết `#hinh-ket-qua` đưa người đọc đến hình trên 01A và 02C. Dùng CSS theo bề rộng khung trong `StudyFigure.module.css`. Giữ `figure[data-study]` để nút liên hệ tránh vùng dữ liệu. Khi kiểm tra, cuộn qua cả mép dưới của hình và thử lại nút liên hệ.
 
 Tệp trong `public/research-figures` lấy từ bản HTML được duyệt, SHA-256 `5b16bd148c03fdf98525253c105c23e34c57b3f3e87ee10f5c91125c5a22615c`. Đối chiếu Bảng 8.7 của 02C và chuỗi `dynamic_31day_cip_shock_ode` của 01A khi thay dữ liệu. Đổi số phải cập nhật cả nhãn ảnh, mô tả thay thế, đơn vị và nội dung tương tác. Không gán vị trí thực địa cho phối cảnh thiết bị.
+
+## Bản đồ và phối cảnh về nước · 28/12/2026
+
+OperationsFigure chọn AmmoniumFigure cho 03D và ContactTankFigure cho 01C, cùng điểm đến #hinh-ket-qua. ResearchBrief dùng CodFigure cho 03B. WaterFigure.module.css giới hạn kiểu theo khung, bao gồm lề tiêu đề ở bài song ngữ. Khi sửa hãy kiểm tra điều hướng dưới thanh đầu trang và nút liên hệ nổi.
+
+Hai bản đồ dùng dữ liệu VN-2000 của từng nghiên cứu. Phối cảnh đáy sông lấy lưới FM của 03D để định vị, không thay lưới tính 03B. Các lớp và mặt cắt tĩnh ở public/research-figures. Không thêm nền đường phố lệch đường bờ lưới. Khi đổi dữ liệu 01C phải đồng bộ đường thu hồi, thời điểm từ tâm xung và các lát cắt cao độ 1,75 m.

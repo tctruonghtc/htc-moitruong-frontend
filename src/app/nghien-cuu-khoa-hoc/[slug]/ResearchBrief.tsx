@@ -1,3 +1,4 @@
+import { CodFigure } from '@/components/research/SaigonFigure'
 import NhaBeFigure from '@/components/research/NhaBeFigure'
 import Link from 'next/link'
 import ResearchCover, { socialImages } from '@/components/research/ResearchCover'
@@ -31,6 +32,7 @@ export function briefMetadata(b: Brief) {
 }
 
 export default function ResearchBrief({ item }: { item: Brief }) {
+  const showCod = item.slug === 'htc-sci-03b-2026'
   const showMap = item.slug === 'htc-sci-07a-2026'
   return (
     <main className="htc-brief">
@@ -64,6 +66,7 @@ export default function ResearchBrief({ item }: { item: Brief }) {
                 </p>
                 <p className="affil" lang="en">{item.creator.affiliation}</p>
                 <div className="tools">
+                  {showCod && <a href={`#sai-gon-${lang}`}>{vi ? 'Xem bản đồ và tỷ phần COD' : 'View the map and COD shares'}</a>}
                   {showMap && <a href={`#nha-be-${lang}`}>{vi ? 'Xem bản đồ Nhà Bè' : 'View the Nhà Bè map'}</a>}
                   <a className="download" href={item.pdf} download>{vi ? 'Tải preprint tiếng Anh' : 'Download English preprint'} · PDF · 9 {vi ? 'trang' : 'pages'}</a>
                   {item.doi && <a href={'https://doi.org/'+item.doi}>DOI {item.doi}</a>}
@@ -79,6 +82,7 @@ export default function ResearchBrief({ item }: { item: Brief }) {
                     <p>{text.caption}</p>
                   </aside>
                 </div>
+                {showCod && <CodFigure lang={lang} />}
                 {showMap && <NhaBeFigure lang={lang} />}
                 <section className="boundary">
                   <h2>{vi ? 'Giới hạn áp dụng' : 'Limitations'}</h2>

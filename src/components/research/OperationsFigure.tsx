@@ -1,10 +1,14 @@
 'use client'
 
+import { AmmoniumFigure } from './SaigonFigure'
+import ContactTankFigure from './ContactTankFigure'
 import Image from 'next/image'
 import { useState } from 'react'
 import s from './StudyFigure.module.css'
 
 const figures = {
+  'htc-sci-03d-2026': { code: '03D', link: 'Xem địa hình đáy sông và mức giảm amoni' },
+  'htc-sci-01c-2026': { code: '01C', link: 'Xem phối cảnh bể và thời gian lưu' },
   'htc-sci-02c-2026': {
     code: '02C',
     link: 'Xem ba vùng hút',
@@ -17,7 +21,7 @@ const figures = {
     asset: 'plant',
     alt: 'Trạm xử lý nước thải nhà máy bia. Máy thổi khí bên trái nối với bể hiếu khí ở giữa trạm.',
   },
-}
+} as const
 
 export function figureFor(slug: string) {
   return Object.hasOwn(figures, slug) ? figures[slug as keyof typeof figures] : null
@@ -72,6 +76,13 @@ function OxygenData() {
 export default function OperationsFigure({ figure }: Props) {
   const [labels, setLabels] = useState(true)
   const [minimum, setMinimum] = useState(false)
+  if (figure.code === '03D' || figure.code === '01C') {
+    return (
+      <div className="mx-auto mt-9 max-w-7xl px-3 sm:px-6 md:px-10">
+        {figure.code === '03D' ? <AmmoniumFigure /> : <ContactTankFigure />}
+      </div>
+    )
+  }
   const booth = figure.code === '02C'
   return (
     <div className="mx-auto mt-9 max-w-7xl px-3 sm:px-6 md:px-10">
