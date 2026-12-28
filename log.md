@@ -160,3 +160,7 @@ Tích hợp phối cảnh 02C, 01A và bản đồ Nhà Bè 07A trong trang bài
 ## [2026-12-28] develop | Hình kết quả về nước
 
 Tích hợp bản đồ, phối cảnh và đường thu hồi vào 03B, 03D và 01C. [Phạm vi và kiểm tra](session-summary-2026-12-28-water-figures.md).
+
+## [2026-12-28] develop | Bốn hình tương tác giai đoạn 4
+
+Tích hợp biểu đồ quan trắc, hai phối cảnh xử lý khí và bản đồ so sánh lưới. [Phạm vi và kiểm tra](session-summary-2026-12-28-field-figures.md).

@@ -25,3 +25,9 @@ Tệp trong `public/research-figures` lấy từ bản HTML được duyệt, SH
 OperationsFigure chọn AmmoniumFigure cho 03D và ContactTankFigure cho 01C, cùng điểm đến #hinh-ket-qua. ResearchBrief dùng CodFigure cho 03B. WaterFigure.module.css giới hạn kiểu theo khung, bao gồm lề tiêu đề ở bài song ngữ. Khi sửa hãy kiểm tra điều hướng dưới thanh đầu trang và nút liên hệ nổi.
 
 Hai bản đồ dùng dữ liệu VN-2000 của từng nghiên cứu. Phối cảnh đáy sông lấy lưới FM của 03D để định vị, không thay lưới tính 03B. Các lớp và mặt cắt tĩnh ở public/research-figures. Không thêm nền đường phố lệch đường bờ lưới. Khi đổi dữ liệu 01C phải đồng bộ đường thu hồi, thời điểm từ tâm xung và các lát cắt cao độ 1,75 m.
+
+## Bốn hình giai đoạn 4 · 28/12/2026
+
+FieldFigures.tsx chứa PhosphorusFigure, PressureFigure, ScrubberFigure và MeshFigure. OperationsFigure chọn thành phần theo slug. WaterFigure.module.css dùng lớp science để giới hạn kiểu của hình mới. Các tệp nền và nhãn dùng chung thư mục public/research-figures. Giữ lớp nhãn cùng tỷ lệ với ảnh gốc.
+
+Khi sửa, kiểm tra cả bốn cặp lưới và chỉ tiêu MIKE, các số liệu sau khi đổi tải SO₂ và trạng thái phun, cùng ngày lấy mẫu với cột được chọn. Kiểm tra đường dẫn trực tiếp, nút liên hệ, chú giải và các bài đã đăng trước đó.

@@ -1,5 +1,6 @@
 'use client'
 
+import { PhosphorusFigure, PressureFigure, ScrubberFigure, MeshFigure } from './FieldFigures'
 import { AmmoniumFigure } from './SaigonFigure'
 import ContactTankFigure from './ContactTankFigure'
 import Image from 'next/image'
@@ -7,8 +8,12 @@ import { useState } from 'react'
 import s from './StudyFigure.module.css'
 
 const figures = {
-  'htc-sci-03d-2026': { code: '03D', link: 'Xem địa hình đáy sông và mức giảm amoni' },
-  'htc-sci-01c-2026': { code: '01C', link: 'Xem phối cảnh bể và thời gian lưu' },
+  'htc-sci-01b-2026': { code: '01B', link: 'Xem 8 đợt đo phốt pho', Component: PhosphorusFigure },
+  'htc-sci-02a-2026': { code: '02A', link: 'So sánh hai mặt lấy áp', Component: PressureFigure },
+  'htc-sci-02b-2026': { code: '02B', link: 'Xem nước cấp và sulfate', Component: ScrubberFigure },
+  'htc-sci-03a-2026': { code: '03A', link: 'So sánh hai lưới trên bản đồ', Component: MeshFigure },
+  'htc-sci-03d-2026': { code: '03D', link: 'Xem địa hình đáy sông và mức giảm amoni', Component: AmmoniumFigure },
+  'htc-sci-01c-2026': { code: '01C', link: 'Xem phối cảnh bể và thời gian lưu', Component: ContactTankFigure },
   'htc-sci-02c-2026': {
     code: '02C',
     link: 'Xem ba vùng hút',
@@ -76,10 +81,11 @@ function OxygenData() {
 export default function OperationsFigure({ figure }: Props) {
   const [labels, setLabels] = useState(true)
   const [minimum, setMinimum] = useState(false)
-  if (figure.code === '03D' || figure.code === '01C') {
+  if ('Component' in figure) {
+    const { Component } = figure
     return (
       <div className="mx-auto mt-9 max-w-7xl px-3 sm:px-6 md:px-10">
-        {figure.code === '03D' ? <AmmoniumFigure /> : <ContactTankFigure />}
+        <Component />
       </div>
     )
   }

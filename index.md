@@ -60,3 +60,5 @@
 ## 28/12/2026 · [Hình minh họa kết quả 02C, 07A và 01A](session-summary-2026-12-28-web-study-figures.md)
 
 ## 28/12/2026 · [Bản đồ và phối cảnh 03B, 03D, 01C](session-summary-2026-12-28-water-figures.md)
+
+## 28/12/2026 · [Hình tương tác 01B, 02A, 02B và 03A](session-summary-2026-12-28-field-figures.md)

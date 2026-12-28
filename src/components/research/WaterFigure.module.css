@@ -145,3 +145,86 @@
   .frame .magnify { gap: 14px; padding: 12px; }
   .frame .key { font-size: 23px; }
 }
+
+/* Monitoring, pressure, scrubbing and river mesh comparisons. */
+@media (max-width: 767px) {
+  .frame.science[data-study] { scroll-margin-top: 148px; }
+}
+.frame.science .photo img + img { position: absolute; inset: 0; pointer-events: none; }
+.frame.science .chart svg { width: 100%; height: auto; display: block; }
+.frame.science .picker button { min-height: 44px; }
+.frame.science .grid { grid-template-columns: 1.22fr 1fr; gap: 26px; align-items: start; }
+.frame.science .photo { position: relative; overflow: hidden; border-radius: 13px; background: #ddebe9; }
+.frame.science h2 { font-size: clamp(26px,2.47cqw,34px); }
+.frame.science .figfield { border: 1px solid var(--line); border-radius: 13px; padding: 17px 18px; }
+.frame.science .switch button { padding: 8px 11px; min-height: 43px; }
+.frame.science .info { margin-top: 13px; font-size: 16px; color: #365362; }
+.frame.science .call { margin-top: 14px; }
+.frame.science .meter { display: grid; grid-template-columns: 112px 1fr 70px; gap: 9px; align-items: center; font-size: 16px; margin-top: 12px; }
+.frame.science .meter b { text-align: right; }
+.frame.science .meter span { height: 14px; border-radius: 4px; background: #dde9ec; }
+.frame.science .meter i { height: 100%; display: block; background: #597689; border-radius: 4px; }
+.frame.science .meter.after i { background: #007567; }
+.frame.science .meter.rise i { background: #b04b19; }
+.frame.science .cue { display: flex; gap: 12px; margin-top: 12px; align-items: baseline; line-height: 1.32; font-size: 15px; }
+.frame.science .cue b { font-size: 24px; white-space: nowrap; }
+.frame.science .flow { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; padding: 13px 18px; border-radius: 10px; background: #edf4f5; font-size: 15px; color: #355668; margin-top: 13px; }
+.frame.science .flow strong { display: block; font-size: 20px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.frame.science .flow>span { text-align: center; font-weight: 650; }
+.frame.science .chart { margin: 6px auto 0; max-width: 565px; }
+.frame.science .picker { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; margin-top: 9px; }
+.frame.science .picker button { background: #edf4f5; padding: 7px 2px; font-size: 14px; min-height: 42px; }
+.frame.science .picker button[aria-pressed=true] { background: var(--ink); }
+.frame.science .unitline { color: #516a78; font-size: 14px; font-weight: 500; display: block; margin-top: 3px; }
+.frame.science .keyrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 15px; margin: 8px 0 0; color: #3b5668; }
+.frame.science .keyrow b { white-space: nowrap; }
+.frame.science .stamp { width: 12px; height: 12px; border-radius: 50%; background: currentColor; display: inline-block; margin-right: 5px; }
+.frame.science .river { grid-template-columns: 1fr 1.04fr; }
+.frame.science .river .switch { margin: 0; }
+.frame.science .river .tools { justify-content: flex-start; gap: 12px; }
+.frame.science .river .tools>div { flex: auto; }
+.frame.science .river button { flex: 1; }
+.frame.science .river table td, .frame.science .river table th { padding-block: 10px; }
+.frame.science .river td:nth-child(2) { color: var(--ink); }
+.frame.science .river td:nth-child(3) { color: var(--ink); }
+.frame.science .river tr:first-child td { background: none; }
+.frame.science .river tr.selected td { background: #e9f4f1; }
+.frame.science .river h3 { margin-top: 2px; }
+.frame.science .river .caption { margin-top: 9px; }
+.frame.science .river .call { margin-top: 12px; }
+@container(max-width:1080px) {
+  .frame.science .grid { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .frame.science .figfield { padding: 13px; }
+  .frame.science .meter { grid-template-columns: 106px 1fr 66px; }
+  .frame.science .switch button { font-size: 14px; }
+  .frame.science .tools { gap: 6px; }
+}
+@container(max-width:890px) {
+  .frame.science .grid { grid-template-columns: 1fr; }
+  .frame.science .photo, .frame.science .map { max-width: 660px; margin: auto; }
+  .frame.science .chart { max-width: 490px; }
+  .frame.science .tools>.switch { flex: auto; }
+  .frame.science .tools button { flex: 1; }
+  .frame.science .river .tools { gap: 6px; }
+  .frame.science .figfield { padding: 14px; }
+}
+@container(max-width:550px) {
+  .frame.science h2 { font-size: 23px; }
+  .frame.science .meter, .frame.science .keyrow, .frame.science .cue, .frame.science .unitline { font-size: 14px; }
+  .frame.science .flow { font-size: 13px; padding: 11px; gap: 5px; }
+  .frame.science .flow strong { font-size: 16px; }
+  .frame.science .cue { flex-wrap: wrap; gap: 4px 9px; }
+  .frame.science .cue b { font-size: 20px; }
+  .frame.science .info { font-size: 15px; }
+  .frame.science .meter { grid-template-columns: 94px 1fr 53px; gap: 6px; }
+  .frame.science .picker button { font-size: 13px; }
+  .frame.science .switch button { padding: 7px 5px; }
+  .frame.science .river table td, .frame.science .river table th { font-size: 13px; }
+  .frame.science .river .tools { display: grid; grid-template-columns: 1fr 1.15fr; gap: 6px; }
+  .frame.science .river .tools button { font-size: 13px; white-space: nowrap; }
+  .frame.science .lead { margin-bottom: 14px; }
+  .frame.science .figfield { padding: 12px; }
+  .frame.science .grid { gap: 17px; }
+  .frame.science .photo { border-radius: 9px; }
+  .frame.science .river .call { font-size: 15px; }
+}
