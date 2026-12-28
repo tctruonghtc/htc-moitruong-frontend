@@ -134,3 +134,8 @@
   .unit { font-size: 12px; }
   .unit, .row { grid-template-columns: 15% minmax(0, 1fr) 28%; }
 }
+
+/* Reserve one more line for mobile font reflow during an early anchor jump. */
+@media (max-width: 767px) {
+  .frame[data-study='01A'], .frame[data-study='02C'] { scroll-margin-top: 148px; }
+}
