@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 
 import { useState, useRef, useEffect } from 'react';
@@ -20,7 +19,7 @@ export default function FloatingContact() {
         content: 'Xin chào! 👋 Mình là trợ lý AI của HTC Môi Trường. Mình có thể giúp bạn giải đáp các vấn đề về pháp lý môi trường, tài nguyên nước, hoặc tư vấn dịch vụ. Bạn cần hỗ trợ gì ạ?'
       }
     ]
-  }) as any;
+  });
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -37,9 +36,9 @@ export default function FloatingContact() {
   return (
     <>
       {/* Floating Action Button & Menu */}
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4">
+      <div className="pointer-events-none fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-4">
         {/* Menu Items */}
-        <div className={`flex flex-col items-end gap-3 transition-all duration-300 origin-bottom ${isOpen ? 'scale-100 opacity-100' : 'scale-50 opacity-0 pointer-events-none'}`}>
+        <div inert={!isOpen} className={`flex flex-col items-end gap-3 transition-all duration-300 origin-bottom ${isOpen ? 'scale-100 opacity-100 pointer-events-auto' : 'scale-50 opacity-0 pointer-events-none'}`}>
           <a href="tel:0965151040" className="flex items-center gap-3 bg-white px-4 py-2 rounded-full shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all border border-slate-100 group">
             <span className="font-semibold text-slate-700 group-hover:text-brand-600 transition-colors">Gọi điện</span>
             <div className="w-10 h-10 bg-brand-100 text-brand-600 rounded-full flex items-center justify-center group-hover:bg-brand-600 group-hover:text-white transition-colors">
@@ -71,7 +70,9 @@ export default function FloatingContact() {
               setIsOpen(!isOpen);
             }
           }}
-          className={`w-14 h-14 rounded-full flex items-center justify-center text-white shadow-xl transition-all duration-300 hover:scale-110 ${isOpen || isAIChatOpen ? 'bg-slate-800 rotate-90' : 'bg-brand-600 hover:shadow-brand-500/50'}`}
+          aria-label={isOpen || isAIChatOpen ? "Đóng liên hệ" : "Mở liên hệ"}
+          aria-expanded={isOpen || isAIChatOpen}
+          className={`pointer-events-auto w-11 h-11 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-white shadow-xl transition-all duration-300 hover:scale-110 ${isOpen || isAIChatOpen ? 'bg-slate-800 rotate-90' : 'bg-brand-600 hover:shadow-brand-500/50'}`}
         >
           {isOpen || isAIChatOpen ? <X className="w-6 h-6" /> : <MessageCircle className="w-6 h-6" />}
         </button>
@@ -79,7 +80,7 @@ export default function FloatingContact() {
 
       {/* AI Chat Window Modal */}
       {isAIChatOpen && (
-        <div className="fixed bottom-24 right-6 w-[340px] md:w-[380px] bg-white rounded-2xl shadow-2xl border border-slate-200 z-50 flex flex-col overflow-hidden animate-in slide-in-from-bottom-5 fade-in duration-300">
+        <div className="fixed bottom-16 right-3 max-w-[calc(100vw-1.5rem)] max-h-[calc(100dvh-5rem)] sm:bottom-24 sm:right-6 sm:max-h-[calc(100dvh-7rem)] w-[340px] md:w-[380px] bg-white rounded-2xl shadow-2xl border border-slate-200 z-50 flex flex-col overflow-hidden animate-in slide-in-from-bottom-5 fade-in duration-300">
           {/* Header */}
           <div className="bg-gradient-to-r from-purple-600 to-brand-600 p-4 flex items-center justify-between text-white shadow-md z-10">
             <div className="flex items-center gap-3">

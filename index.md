@@ -52,3 +52,7 @@
 [Báo cáo tiếng Việt](https://doi.org/10.5281/zenodo.25688265) · [Trang nghiên cứu](https://www.moitruonghtc.com/nghien-cuu-khoa-hoc/htc-sci-03d-2026)
 
 - [English research preprints](feature-research-preprints.md)
+
+## 28/12/2026 · [Bố cục nghiên cứu trên điện thoại](session-summary-2026-12-28-research-mobile.md)
+
+[Bìa và thư viện hình kỹ thuật](feature-nghien-cuu-khoa-hoc.md)

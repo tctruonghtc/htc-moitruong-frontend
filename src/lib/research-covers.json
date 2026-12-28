@@ -1,0 +1,13 @@
+{
+  "htc-sci-01a-2026": ["Nước thải nhà máy bia", "−26,41%", "Điện toàn trạm khi dùng biến tần", "Mô phỏng 31 ngày", "tank"],
+  "htc-sci-01b-2026": ["Khử phốt pho", "500 bộ nước", "Thứ tự hai hóa chất có thể đổi", "khi thay giả thiết mô hình", "drops"],
+  "htc-sci-01c-2026": ["Bể tiếp xúc khử trùng", "≈ 40 phút", "10% chất chỉ thị thu hồi đã ra", "Mô phỏng G1 · Lưu danh định ≈ 139 phút", "baffle"],
+  "htc-sci-02a-2026": ["Đo áp trên cyclone", "133,98 Pa", "Chênh lệch khi đổi mặt lấy áp", "Mô phỏng tuyến xử lý khói lò hơi", "cyclone"],
+  "htc-sci-02b-2026": ["Vòng nước tháp rửa", "35,18 → 13,48", "m³ nước cấp/tuần · Sulfate tăng", "Xả tuần · Ca 75 mg SO₂/m³ khí khô", "tower"],
+  "htc-sci-02c-2026": ["Thông gió buồng sơn", "−30,0%", "Lưu lượng vùng đầu · Toàn buồng −2,8%", "Mô phỏng khí sạch · Khoang chung", "filter"],
+  "htc-sci-03a-2026": ["Sông Sài Gòn", "Hai cấp lưới", "Đỉnh gia tăng amoni thay đổi", "So sánh KB5 và KB2 trên L2 và L3", "grid"],
+  "htc-sci-03b-2026": ["Cửa xả trên sông Sài Gòn", "59,05%", "Phần giảm đỉnh COD do bố trí nguồn", "Điểm ven bờ · Bước 0,125 giờ · Preprint", "bank"],
+  "htc-sci-03d-2026": ["Sông Sài Gòn", "Gần và xa", "Hiệu ứng bố trí cửa xả", "thay đổi theo vị trí theo dõi", "reach"],
+  "htc-sci-07a-2026": ["Nhà Bè · Tháng 10/2020", "Đổi dấu", "Phần tải lượng amoni còn lại", "Mức xả 100 và 200 m³/s · Preprint", "estuary"],
+  "index": ["HTC / Nghiên cứu", "Môi trường", "Nước thải  ·  Khí thải  ·  Sông ngòi", "Báo cáo khoa học và bản thảo nghiên cứu", "reach"]
+}

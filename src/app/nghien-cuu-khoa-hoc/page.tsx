@@ -1,3 +1,4 @@
+import { socialImages } from '@/components/research/ResearchCover'
 import type { Metadata } from 'next'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
@@ -13,8 +14,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: url },
-  openGraph: { title, description, url, locale: 'vi_VN', type: 'website' },
-  twitter: { card: 'summary', title, description },
+  openGraph: { title, description, url, locale: 'vi_VN', type: 'website', images: socialImages('index') },
+  twitter: { card: 'summary_large_image', images: socialImages('index'), title, description },
 }
 
 export default function Page() {

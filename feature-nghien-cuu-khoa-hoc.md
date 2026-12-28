@@ -5,3 +5,11 @@ type: feature
 # Nghiên cứu khoa học
 
 Chuyên mục /nghien-cuu-khoa-hoc liên kết từ chân trang và sitemap. Giữ cố định /nghien-cuu-khoa-hoc/htc-sci-02c-2026 theo QR. Chỉ có bài giới thiệu và biểu đồ CSS từ số liệu HTC. Không đưa toàn văn hay dữ liệu nguồn vào thư mục public.
+
+## Bìa và hình kỹ thuật từ 28/12/2026
+
+Dùng `ResearchCover` cho thẻ bài và đầu bài. Bìa nêu chủ đề, kết quả và điều kiện áp dụng. Hình nét là ký hiệu minh họa. Dữ liệu mô phỏng và bản vẽ vẫn nằm trong bài và hộp xem hình. Người đọc có thể chuyển hình, dùng phím mũi tên, vuốt ngang, mở ảnh gốc hoặc đóng bằng Escape.
+
+Khi thêm bài, đối chiếu với bản đã công bố và thêm dòng theo slug vào `src/lib/research-covers.json` theo thứ tự chủ đề, kết quả, diễn giải, điều kiện, mã biểu tượng. Chạy `node scripts/render-research-covers.mjs` từ thư mục gốc với sharp và phông Arial. Kiểm tra chữ, dấu, đơn vị và phạm vi trên khung 320 px. Lưu PNG 1200 × 630 tương ứng tại `public/research-covers/` cùng thay đổi JSON. Bài chưa có bìa riêng dùng ảnh danh mục.
+
+Khi kiểm tra trên điện thoại, đo cả cạnh phải của tiêu đề và tóm tắt, thử mở bản vẽ và đối chiếu og:image cùng twitter:image. Giữ đường dẫn bài, PDF và DOI ổn định.

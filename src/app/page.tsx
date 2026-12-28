@@ -1,3 +1,4 @@
+import ResearchCover from '@/components/research/ResearchCover'
 import { ArrowRight, Leaf, Droplets, Map, ShieldCheck, ChevronRight, Calendar, Box, Activity, BookOpen } from "lucide-react";
 import Link from "next/link";
 import Header from "@/components/Header";
@@ -232,14 +233,7 @@ export default async function Home() {
                 href={`/nghien-cuu-khoa-hoc/${s.slug}`}
                 className="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 flex flex-col"
               >
-                <div className="relative aspect-[16/9] overflow-hidden bg-slate-100">
-                  <img
-                    src={`/research/${s.slug}/${s.coverImage}`}
-                    alt={s.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
+                <ResearchCover slug={s.slug} />
                 <div className="p-7 flex flex-col flex-grow">
                   <div className="flex flex-wrap items-center gap-2 mb-3">
                     <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold">
@@ -251,10 +245,10 @@ export default async function Home() {
                       </span>
                     )}
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900 mb-3 line-clamp-2 group-hover:text-brand-600 transition-colors leading-snug">
+                  <h3 className="text-lg font-bold text-slate-900 mb-3 group-hover:text-brand-600 transition-colors leading-snug">
                     {s.title}
                   </h3>
-                  <p className="text-sm text-slate-600 mb-5 line-clamp-3 leading-relaxed">
+                  <p className="text-sm text-slate-600 mb-5 leading-relaxed">
                     {s.summary}
                   </p>
                   <div className="mt-auto pt-4 border-t border-slate-100 inline-flex items-center text-brand-600 font-semibold text-sm group-hover:text-brand-700">

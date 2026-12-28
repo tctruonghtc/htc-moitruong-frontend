@@ -1,3 +1,4 @@
+import { socialImages } from '@/components/research/ResearchCover'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import ResearchArticleClient from '@/components/research/ResearchArticleClient'
@@ -40,8 +41,9 @@ export async function generateMetadata(props: Props) {
       description: s.summary,
       url: s.url,
       type: 'article' as const,
-      images: [`https://www.moitruonghtc.com/research/${s.slug}/${s.coverImage}`],
+      images: socialImages(s.slug),
     },
+    twitter: { card: 'summary_large_image', title: s.title, description: s.summary, images: socialImages(s.slug) },
     other: {
       citation_pdf_url: s.pdfUrl,
       citation_title: s.title,

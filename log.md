@@ -148,3 +148,7 @@ HTC-SCI-07A · R1 · CC BY 4.0 · [HTC](https://www.moitruonghtc.com/nghien-cuu-
 ## [2026-12-27] Research preprints
 
 HTC-SCI-07A · R1 · 10.5281/zenodo.25691369
+
+## [2026-12-28] develop | Chuẩn hóa bố cục nghiên cứu trên điện thoại
+
+Sửa tràn cột, tách ảnh bìa và hình kỹ thuật, thống nhất ảnh chia sẻ cho 10 bài và danh mục. [Tóm tắt và kiểm thử](session-summary-2026-12-28-research-mobile.md).

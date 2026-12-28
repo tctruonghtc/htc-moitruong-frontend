@@ -1,3 +1,5 @@
+import Link from 'next/link'
+import ResearchCover, { socialImages } from '@/components/research/ResearchCover'
 import entries from './briefs.json'
 
 type Brief = (typeof entries)[number]
@@ -22,8 +24,8 @@ export function briefMetadata(b: Brief) {
       ...(b.doi ? { citation_doi: b.doi } : {}),
     },
     alternates: { canonical: b.canonical },
-    openGraph: { title, description: seo, type: 'website' as const, url: b.canonical },
-    twitter: { card: 'summary' as const, title, description: seo },
+    openGraph: { title, description: seo, type: 'website' as const, url: b.canonical, images: socialImages(b.slug) },
+    twitter: { card: 'summary_large_image' as const, images: socialImages(b.slug), title, description: seo },
   }
 }
 
@@ -32,6 +34,7 @@ export default function ResearchBrief({ item }: { item: Brief }) {
     <main className="htc-brief">
       <style>{styles}</style>
       <div className="sheet">
+        <Link className="mb-4 inline-block text-sm font-semibold text-emerald-800" href="/nghien-cuu-khoa-hoc">← Quay lại danh mục Nghiên cứu khoa học</Link>
         <div className="bar">
           <b>{item.htc_code} &nbsp; / &nbsp; PREPRINT {item.revision}</b>
           <span>Nghiên cứu khoa học &nbsp;·&nbsp; Research</span>
@@ -48,6 +51,11 @@ export default function ResearchBrief({ item }: { item: Brief }) {
             return (
               <article key={lang} lang={lang}>
                 <h1>{text.title}</h1>
+                {vi && (
+                  <div className="mb-5 max-w-xl overflow-hidden rounded-2xl">
+                    <ResearchCover slug={item.slug} priority />
+                  </div>
+                )}
                 <p className="byline">
                   <strong>{item.creator.display}</strong> &nbsp; · &nbsp; ORCID{' '}
                   <span>{item.creator.orcid}</span>
@@ -91,7 +99,7 @@ export default function ResearchBrief({ item }: { item: Brief }) {
 }
 
 const styles = `
-.htc-brief {background:#f8fafc;color:#132f42;font:17px/1.67 "Segoe UI",Arial,sans-serif}
+.htc-brief {overflow-wrap:anywhere;background:#f8fafc;color:#132f42;font:17px/1.67 "Segoe UI",Arial,sans-serif}
 .htc-brief .tools {display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:24px}
 .htc-brief .tools a {color:#07584b;text-decoration:underline;font-weight:600;overflow-wrap:anywhere}
 .htc-brief .tools a.download {background:#0c4354;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none}

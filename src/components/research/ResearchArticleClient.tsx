@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import ResearchCover from '@/components/research/ResearchCover'
 import Link from 'next/link'
 import Image from 'next/image'
 import Markdown from 'react-markdown'
@@ -170,14 +171,12 @@ export default function ResearchArticleClient({ study, intro, sections, related 
     () => (study.coverSlides && study.coverSlides.length > 0 ? study.coverSlides : study.figures),
     [study.coverSlides, study.figures]
   )
-  const [heroIdx, setHeroIdx] = useState(0)
-  const [heroPaused, setHeroPaused] = useState(false)
-  const [touchStartX, setTouchStartX] = useState<number | null>(null)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const touch = useRef<number | null>(null)
   const [lightbox, setLightbox] = useState<{ source: 'hero' | 'figures'; index: number } | null>(null)
   const [copiedType, setCopiedType] = useState<'apa' | 'bib' | null>(null)
 
   const cat = CATEGORY_LABELS[study.category]
-  const activeHero = heroSlides[heroIdx] ?? heroSlides[0]
   const activeLightboxList = lightbox ? (lightbox.source === 'hero' ? heroSlides : study.figures) : []
   const activeLightboxItem = lightbox ? activeLightboxList[lightbox.index] : null
 
@@ -198,32 +197,25 @@ export default function ResearchArticleClient({ study, intro, sections, related 
     return map
   }, [study.figures, sections.length])
 
+  const isOpen = lightbox !== null
   useEffect(() => {
-    if (heroSlides.length <= 1 || heroPaused || lightbox !== null) return
-    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-      return
+    const element = dialog.current
+    if (!isOpen || !element) return
+    const previous = document.body.style.overflow
+    element.showModal()
+    document.body.style.overflow = 'hidden'
+    return () => {
+      element.close()
+      document.body.style.overflow = previous
     }
-    const timer = window.setInterval(() => {
-      setHeroIdx((i) => (i + 1) % heroSlides.length)
-    }, 5500)
-    return () => window.clearInterval(timer)
-  }, [heroSlides.length, heroPaused, lightbox])
+  }, [isOpen])
 
-  useEffect(() => {
-    if (lightbox === null) return
-    const len = lightbox.source === 'hero' ? heroSlides.length : study.figures.length
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightbox(null)
-      if (e.key === 'ArrowRight') {
-        setLightbox((cur) => (cur === null ? null : { ...cur, index: (cur.index + 1) % len }))
-      }
-      if (e.key === 'ArrowLeft') {
-        setLightbox((cur) => (cur === null ? null : { ...cur, index: (cur.index - 1 + len) % len }))
-      }
+  function step(delta: number) {
+    const total = activeLightboxList.length
+    if (total > 1) {
+      setLightbox(cur => cur && { ...cur, index: (cur.index + delta + total) % total })
     }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [lightbox, heroSlides.length, study.figures.length])
+  }
 
   const doiUrl = study.zenodoDoi ? `https://doi.org/${study.zenodoDoi}` : study.url
   const apaCitation = study.author
@@ -250,9 +242,9 @@ export default function ResearchArticleClient({ study, intro, sections, related 
   }
 
   return (
-    <div className="bg-slate-50 text-slate-800">
+    <div className="bg-slate-50 text-slate-800 [overflow-wrap:anywhere]">
       {/* Hero Banner */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-brand-900 to-accent-900 pt-28 pb-14 text-white md:pt-36 md:pb-16">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-brand-900 to-accent-900 pt-24 pb-9 text-white md:pt-36 md:pb-16">
         <div
           className="pointer-events-none absolute inset-0 opacity-20"
           style={{
@@ -260,7 +252,7 @@ export default function ResearchArticleClient({ study, intro, sections, related 
               'radial-gradient(circle at 10% 20%, #22c55e 0, transparent 40%), radial-gradient(circle at 90% 80%, #38bdf8 0, transparent 42%)',
           }}
         />
-        <div className="relative mx-auto max-w-7xl px-6 md:px-10">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 md:px-10">
           <Link
             href="/nghien-cuu-khoa-hoc"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-200 transition hover:text-white"
@@ -269,8 +261,8 @@ export default function ResearchArticleClient({ study, intro, sections, related 
             Quay lại danh mục Nghiên cứu khoa học
           </Link>
 
-          <div className="mt-6 grid items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+          <div className="mt-5 grid grid-cols-1 items-center gap-x-10 gap-y-5 lg:grid-cols-12">
+            <div className="min-w-0 lg:col-span-7 lg:self-end">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-bold tracking-wide text-white">
                   {study.code} · {study.year}
@@ -291,10 +283,23 @@ export default function ResearchArticleClient({ study, intro, sections, related 
                 )}
               </div>
 
-              <h1 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-white md:text-4xl lg:text-[2.6rem]">
+              <h1 className="mt-4 text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-white md:text-4xl lg:text-[2.6rem]">
                 {study.title}
               </h1>
-              <p className="mt-4 text-base leading-relaxed text-slate-200 md:text-lg">{study.summary}</p>
+            </div>
+            <div className="mx-auto w-full min-w-0 max-w-xl lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1">
+              <div className="overflow-hidden rounded-2xl border border-white/25 shadow-xl">
+                <ResearchCover slug={study.slug} priority />
+              </div>
+              {heroSlides.length > 0 && (
+                <button type="button" onClick={() => setLightbox({ source: 'hero', index: 0 })}
+                  className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-white/10 px-3 py-2 text-sm font-semibold hover:bg-white/20">
+                  <Maximize2 size={16} /> Xem {heroSlides.length} hình kỹ thuật
+                </button>
+              )}
+            </div>
+            <div className="min-w-0 lg:col-span-7 lg:self-start">
+              <p className="text-base leading-relaxed text-slate-200 md:text-lg">{study.summary}</p>
 
               {study.author && (
                 <div className="mt-5 inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm backdrop-blur-sm">
@@ -351,125 +356,14 @@ export default function ResearchArticleClient({ study, intro, sections, related 
               </div>
             </div>
 
-            <div
-              className="lg:col-span-5"
-              onMouseEnter={() => setHeroPaused(true)}
-              onMouseLeave={() => setHeroPaused(false)}
-              onFocusCapture={() => setHeroPaused(true)}
-              onBlurCapture={() => setHeroPaused(false)}
-            >
-              <div className="overflow-hidden rounded-2xl border border-white/20 bg-white/5 p-2 shadow-2xl transition hover:border-emerald-300/60">
-                <div
-                  className="group relative aspect-[16/11.3] w-full overflow-hidden rounded-xl bg-white"
-                  onTouchStart={(e) => setTouchStartX(e.touches[0]?.clientX ?? null)}
-                  onTouchEnd={(e) => {
-                    if (touchStartX === null || heroSlides.length <= 1) {
-                      setTouchStartX(null)
-                      return
-                    }
-                    const dx = (e.changedTouches[0]?.clientX ?? touchStartX) - touchStartX
-                    if (Math.abs(dx) > 40) {
-                      setHeroIdx((i) =>
-                        dx < 0 ? (i + 1) % heroSlides.length : (i - 1 + heroSlides.length) % heroSlides.length
-                      )
-                    }
-                    setTouchStartX(null)
-                  }}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setLightbox({ source: 'hero', index: heroIdx })}
-                    className="relative block h-full w-full cursor-zoom-in"
-                    title="Nhấn để phóng to ảnh bìa"
-                    aria-label={`Phóng to ảnh bìa ${heroIdx + 1}: ${activeHero?.caption ?? study.title}`}
-                  >
-                    {heroSlides.map((slide, i) => (
-                      <Image
-                        key={slide.file}
-                        src={`/research/${study.slug}/${slide.file}`}
-                        alt={slide.caption}
-                        width={1600}
-                        height={1132}
-                        className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ${
-                          i === heroIdx ? 'z-10 opacity-100' : 'pointer-events-none z-0 opacity-0'
-                        }`}
-                        priority={i === 0}
-                      />
-                    ))}
-                  </button>
-
-                  {heroSlides.length > 1 && (
-                    <>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          setHeroIdx((i) => (i - 1 + heroSlides.length) % heroSlides.length)
-                        }}
-                        aria-label="Ảnh bìa trước"
-                        className="absolute left-2.5 top-1/2 z-20 -translate-y-1/2 rounded-full bg-slate-900/65 p-1.5 text-white backdrop-blur-sm transition hover:bg-emerald-600"
-                      >
-                        <ChevronLeft className="h-4 w-4" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          setHeroIdx((i) => (i + 1) % heroSlides.length)
-                        }}
-                        aria-label="Ảnh bìa tiếp theo"
-                        className="absolute right-2.5 top-1/2 z-20 -translate-y-1/2 rounded-full bg-slate-900/65 p-1.5 text-white backdrop-blur-sm transition hover:bg-emerald-600"
-                      >
-                        <ChevronRight className="h-4 w-4" />
-                      </button>
-                      <span className="pointer-events-none absolute right-2.5 top-2.5 z-20 rounded-full bg-slate-900/75 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white backdrop-blur-sm">
-                        {heroIdx + 1} / {heroSlides.length}
-                      </span>
-                    </>
-                  )}
-                </div>
-
-                <div className="mt-2.5 flex items-center justify-between gap-3 px-1 text-xs text-slate-200">
-                  <span className="truncate font-medium" title={activeHero?.caption}>
-                    {activeHero?.tag ? `${activeHero.tag} · ` : ''}
-                    {activeHero?.caption ?? 'Ảnh minh họa nổi bật'}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setLightbox({ source: 'hero', index: heroIdx })}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-white transition hover:bg-emerald-500/80"
-                  >
-                    <Maximize2 className="h-3 w-3" />
-                    Phóng to
-                  </button>
-                </div>
-
-                {heroSlides.length > 1 && (
-                  <div className="mt-2 flex items-center justify-center gap-1.5 pb-0.5">
-                    {heroSlides.map((slide, i) => (
-                      <button
-                        key={slide.file}
-                        type="button"
-                        onClick={() => setHeroIdx(i)}
-                        aria-label={`Xem ảnh bìa ${i + 1}${slide.tag ? ` (${slide.tag})` : ''}`}
-                        aria-current={i === heroIdx ? 'true' : undefined}
-                        className={`h-1.5 rounded-full transition-all duration-300 ${
-                          i === heroIdx ? 'w-6 bg-emerald-400' : 'w-2 bg-white/35 hover:bg-white/65'
-                        }`}
-                      />
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
       {/* KPI Highlights Strip */}
       {study.highlights && study.highlights.length > 0 && (
-        <section className="relative z-10 mx-auto -mt-7 max-w-7xl px-6 md:px-10">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="relative z-10 mx-auto -mt-7 max-w-7xl px-4 sm:px-6 md:px-10">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {study.highlights.map((h) => (
               <div
                 key={h.label}
@@ -486,7 +380,7 @@ export default function ResearchArticleClient({ study, intro, sections, related 
 
       {/* Main 2-column reading area */}
       <section className="mx-auto max-w-7xl px-6 py-12 md:px-10 md:py-16">
-        <div className="grid gap-10 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Article body */}
           <article className="min-w-0 lg:col-span-8">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
@@ -538,14 +432,14 @@ export default function ResearchArticleClient({ study, intro, sections, related 
                             height={1132}
                             src={`/research/${study.slug}/${fig.file}`}
                             alt={fig.caption}
-                            className="h-auto w-full transition duration-300 group-hover:scale-[1.015]"
+                            className="h-auto w-full"
                           />
-                          <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-slate-900/75 px-3 py-1 text-[11px] font-semibold text-white opacity-90 backdrop-blur-sm transition group-hover:bg-brand-800">
+                          <span className="mx-3 my-2 inline-flex items-center gap-1 rounded-full bg-slate-900/75 px-3 py-1 text-[11px] font-semibold text-white opacity-90 backdrop-blur-sm transition group-hover:bg-brand-800">
                             <Maximize2 className="h-3 w-3" />
                             Xem lớn
                           </span>
                           {fig.tag && (
-                            <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-bold text-slate-800 shadow-sm">
+                            <span className="inline-block rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-bold text-slate-800 shadow-sm">
                               {fig.tag}
                             </span>
                           )}
@@ -583,7 +477,7 @@ export default function ResearchArticleClient({ study, intro, sections, related 
                 </h2>
                 <span className="text-xs text-slate-500">Nhấn vào từng ảnh để xem toàn màn hình</span>
               </div>
-              <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {study.figures.map((fig, idx) => (
                   <button
                     key={fig.file}
@@ -597,16 +491,11 @@ export default function ResearchArticleClient({ study, intro, sections, related 
                         height={566}
                         src={`/research/${study.slug}/${fig.file}`}
                         alt={fig.caption}
-                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                        className="h-full w-full object-contain"
                       />
-                      {fig.tag && (
-                        <span className="absolute left-2 top-2 rounded bg-slate-900/80 px-2 py-0.5 text-[10px] font-bold text-white">
-                          {fig.tag}
-                        </span>
-                      )}
                     </div>
-                    <p className="line-clamp-2 p-3 text-xs leading-snug text-slate-600">
-                      <strong className="text-slate-800">H.{idx + 1}:</strong> {fig.caption}
+                    <p className="p-3 text-xs leading-snug text-slate-600">
+                      <strong className="text-slate-800">{fig.tag || `H.${idx + 1}`}:</strong> {fig.caption}
                     </p>
                   </button>
                 ))}
@@ -615,7 +504,7 @@ export default function ResearchArticleClient({ study, intro, sections, related 
           </article>
 
           {/* Sticky Sidebar */}
-          <aside className="space-y-6 lg:col-span-4">
+          <aside className="min-w-0 space-y-6 lg:col-span-4">
             <div className="sticky top-28 space-y-6">
               {/* TOC */}
               <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -774,27 +663,19 @@ export default function ResearchArticleClient({ study, intro, sections, related 
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-            <div className="mt-6 grid gap-6 md:grid-cols-3">
+            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
               {related.map((r) => (
                 <Link
                   key={r.slug}
                   href={`/nghien-cuu-khoa-hoc/${r.slug}`}
                   className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-lg"
                 >
-                  <div className="aspect-[16/10] overflow-hidden bg-slate-100">
-                    <Image
-                      src={`/research/${r.slug}/${r.coverImage}`}
-                      alt={r.title}
-                      width={800}
-                      height={500}
-                      className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                    />
-                  </div>
+                  <ResearchCover slug={r.slug} />
                   <div className="p-4">
                     <p className="text-xs font-bold text-brand-800">
                       {r.code} · {r.year}
                     </p>
-                    <h3 className="mt-1.5 line-clamp-2 text-sm font-bold leading-snug text-slate-900 group-hover:text-brand-800">
+                    <h3 className="mt-1.5 text-sm font-bold leading-snug text-slate-900 group-hover:text-brand-800">
                       {r.title}
                     </h3>
                   </div>
@@ -805,73 +686,46 @@ export default function ResearchArticleClient({ study, intro, sections, related 
         )}
       </section>
 
-      {/* Lightbox */}
-      {lightbox !== null && activeLightboxItem && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/92 p-4 backdrop-blur-sm"
-          onClick={() => setLightbox(null)}
-        >
-          <button
-            type="button"
-            onClick={() => setLightbox(null)}
-            className="absolute right-5 top-5 rounded-full bg-white/15 p-2.5 text-white transition hover:bg-white/25"
-            aria-label="Đóng ảnh phóng to"
-          >
-            <X className="h-6 w-6" />
-          </button>
-
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation()
-              setLightbox((cur) =>
-                cur === null
-                  ? null
-                  : { ...cur, index: (cur.index - 1 + activeLightboxList.length) % activeLightboxList.length }
-              )
-            }}
-            className="absolute left-4 rounded-full bg-white/15 p-3 text-white transition hover:bg-white/25"
-            aria-label="Ảnh trước"
-          >
-            <ChevronLeft className="h-6 w-6" />
-          </button>
-
-          <div
-            className="max-h-[90vh] max-w-6xl overflow-hidden rounded-2xl bg-white shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={`/research/${study.slug}/${activeLightboxItem.file}`}
-              alt={activeLightboxItem.caption}
-              className="max-h-[78vh] w-auto object-contain"
-            />
-            <div className="border-t border-slate-200 bg-slate-50 px-5 py-3 text-sm text-slate-700">
-              <strong className="text-slate-900">
-                {lightbox.source === 'hero' ? 'Bản vẽ bìa' : 'Hình'} {lightbox.index + 1}/{activeLightboxList.length}
-                {activeLightboxItem.tag ? ` (${activeLightboxItem.tag})` : ''}:
-              </strong>{' '}
-              {activeLightboxItem.caption}
+      <dialog ref={dialog} aria-label="Hình kỹ thuật" onCancel={() => setLightbox(null)}
+        onClick={e => { if (e.target === e.currentTarget) setLightbox(null) }}
+        onKeyDown={e => {
+          if (e.key === 'ArrowRight') step(1)
+          if (e.key === 'ArrowLeft') step(-1)
+        }}
+        className="fixed inset-0 m-auto max-h-[94dvh] w-[min(96vw,80rem)] max-w-none overflow-y-auto rounded-xl bg-slate-900 text-white backdrop:bg-slate-950/90">
+        {lightbox && activeLightboxItem && (
+          <div>
+            <div className="sticky top-0 flex items-center justify-between gap-1 bg-slate-900 px-2 py-1 text-sm">
+              <button type="button" className="p-3" aria-label="Hình trước" onClick={() => step(-1)}>
+                <ChevronLeft size={20} />
+              </button>
+              <span aria-live="polite">{lightbox.index + 1} / {activeLightboxList.length}</span>
+              <button type="button" className="p-3" aria-label="Hình tiếp theo" onClick={() => step(1)}>
+                <ChevronRight size={20} />
+              </button>
+              <a href={`/research/${study.slug}/${activeLightboxItem.file}`} target="_blank" rel="noopener noreferrer"
+                className="flex items-center gap-1 py-3 text-emerald-200 underline">Ảnh gốc <ExternalLink size={14} /></a>
+              <button type="button" className="p-3" aria-label="Đóng hình" onClick={() => setLightbox(null)}>
+                <X size={20} />
+              </button>
             </div>
+            <Image unoptimized width={1600} height={1132} alt={activeLightboxItem.caption}
+              src={`/research/${study.slug}/${activeLightboxItem.file}`}
+              className="h-auto max-h-[72dvh] w-full object-contain"
+              onTouchStart={e => { touch.current = e.touches.length === 1 ? e.touches[0].clientX : null }}
+              onTouchEnd={e => {
+                if (touch.current === null) return
+                const dx = e.changedTouches[0].clientX - touch.current
+                if (Math.abs(dx) > 55) step(dx < 0 ? 1 : -1)
+                touch.current = null
+              }} />
+            <p className="px-4 py-3 text-sm leading-relaxed" aria-live="polite">
+              {activeLightboxItem.tag && <strong>{activeLightboxItem.tag} · </strong>}
+              {activeLightboxItem.caption}
+            </p>
           </div>
-
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation()
-              setLightbox((cur) =>
-                cur === null ? null : { ...cur, index: (cur.index + 1) % activeLightboxList.length }
-              )
-            }}
-            className="absolute right-4 rounded-full bg-white/15 p-3 text-white transition hover:bg-white/25"
-            aria-label="Ảnh tiếp theo"
-          >
-            <ChevronRight className="h-6 w-6" />
-          </button>
-        </div>
-      )}
+        )}
+      </dialog>
     </div>
   )
 }
