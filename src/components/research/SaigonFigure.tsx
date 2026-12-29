@@ -139,3 +139,170 @@ export function AmmoniumFigure() {
     </>
   )
 }
+
+const depthLayers = [
+  {
+    key: 'surface',
+    label: 'Tầng mặt [2/3, 1]',
+    shortLabel: 'Mặt',
+    b02: 0.454222,
+    b02Hour: 'h28',
+    b05: 0.023562,
+    b05Hour: 'h50',
+    diffPeaks: '0,430660',
+    syncDiff: '0,434981 (h28)',
+    reduction: '94,81%',
+    note: 'Đỉnh B02 ở ô bờ mặt (I=12, J=32, K=3, h28). So với tầng đáy, tỷ lệ giảm ở tầng mặt lớn hơn 12,69 điểm phần trăm (≈ 12,7 điểm %).',
+  },
+  {
+    key: 'da',
+    label: 'Trung bình cột (DA)',
+    shortLabel: 'DA',
+    b02: 0.276804,
+    b02Hour: 'h73',
+    b05: 0.026622,
+    b05Hour: 'h50',
+    diffPeaks: '0,250182',
+    syncDiff: '0,270406 (h73)',
+    reduction: '90,38%',
+    note: 'Trung bình có trọng số theo bề dày ướt của cả cột nước sigma tại ĐX-01. Mức giảm nằm giữa tầng mặt và tầng đáy (lệch mặt 4,43 điểm %).',
+  },
+  {
+    key: 'bottom',
+    label: 'Tầng đáy [0, 1/3]',
+    shortLabel: 'Đáy',
+    b02: 0.169203,
+    b02Hour: 'h73',
+    b05: 0.030245,
+    b05Hour: 'h50',
+    diffPeaks: '0,138958',
+    syncDiff: '0,161714 (h73)',
+    reduction: '82,12%',
+    note: 'Tính từ số chưa làm tròn (82,1249%). Ở B05, đỉnh tầng đáy cao hơn đỉnh tầng mặt nhưng vẫn thấp hơn rất nhiều so với B02.',
+  },
+] as const
+
+const fmtMg = (v: number) => v.toFixed(5).replace('.', ',')
+
+export function DepthStratificationFigure() {
+  const [selectedKey, setSelectedKey] = useState<(typeof depthLayers)[number]['key']>('surface')
+  const active = depthLayers.find((d) => d.key === selectedKey) ?? depthLayers[0]
+  const scaleMax = 0.46
+
+  return (
+    <>
+      <figure className={s.frame} data-study="03C" id="hinh-ket-qua">
+        <div className={s.meta}>
+          HTC-SCI-03C · Sông Sài Gòn
+          <span>EFDC+ 12.5 3D · h24–120 (97 mốc giờ)</span>
+        </div>
+        <h2>Đọc riêng tầng mặt phóng đại hiệu quả giảm ở tầng đáy khoảng 12,7 điểm phần trăm</h2>
+        <p className={s.lead}>
+          Tại sát ô xả ĐX-01 (I=12, J=32), so đỉnh riêng ΔCOD của phương án xả bờ mặt tải cao (B02) với phương án xả năm ô cửa đáy tải thấp (B05) trong cửa sổ ổn định h24–120.
+        </p>
+
+        <div className={s.tools}>
+          Chọn dải chiều sâu cần nổi bật
+          <div className={s.switch}>
+            {depthLayers.map((layer) => (
+              <button
+                key={layer.key}
+                type="button"
+                data-layer={layer.key}
+                aria-pressed={selectedKey === layer.key}
+                onClick={() => setSelectedKey(layer.key)}
+              >
+                {layer.shortLabel === 'DA' ? 'Trung bình (DA)' : `Tầng ${layer.shortLabel.toLowerCase()}`}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className={s.grid}>
+          <div>
+            {depthLayers.map((layer) => {
+              const isSelected = layer.key === selectedKey
+              return (
+                <div
+                  key={layer.key}
+                  className={`${s.layerCard} ${isSelected ? s.layerCardActive : ''}`}
+                >
+                  <div className={s.layerHead}>
+                    <h3>{layer.label}</h3>
+                    <strong>Giảm {layer.reduction}</strong>
+                  </div>
+                  <div className={`${s.depthRow} ${s.depthBase}`}>
+                    <small>B02</small>
+                    <span><i style={{ width: `${(100 * layer.b02) / scaleMax}%` }} /></span>
+                    <b>{fmtMg(layer.b02)}</b>
+                  </div>
+                  <div className={s.depthRow}>
+                    <small>B05</small>
+                    <span><i style={{ width: `${Math.max(1.5, (100 * layer.b05) / scaleMax)}%` }} /></span>
+                    <b>{fmtMg(layer.b05)}</b>
+                  </div>
+                  <p className={s.layerMeta}>
+                    Giờ đỉnh riêng: B02 ({layer.b02Hour}) · B05 ({layer.b05Hour}) · Đơn vị: mg/L · Cùng thang 0–0,46 mg/L
+                  </p>
+                </div>
+              )
+            })}
+          </div>
+
+          <div className={s.depthSummary} aria-live="polite" aria-atomic="true">
+            <h3>{active.label} · Giảm {active.reduction}</h3>
+            <p className={s.layerMeta}>
+              B02: <b>{fmtMg(active.b02)} mg/L</b> ({active.b02Hour}) → B05: <b>{fmtMg(active.b05)} mg/L</b> ({active.b05Hour})
+            </p>
+            <p className={s.layerMeta}>
+              Chênh 2 đỉnh riêng: <b>{active.diffPeaks} mg/L</b> · Đỉnh chênh đồng giờ: <b>{active.syncDiff} mg/L</b>
+            </p>
+            <p>{active.note}</p>
+            <span className={s.depthGap}>Chênh mặt–đáy: 94,81% − 82,12% ≈ 12,7 điểm %</span>
+
+            <div className={s.depthTableWrap}>
+              <table className={s.depthTable}>
+                <thead>
+                  <tr>
+                    <th>Tầng</th>
+                    <th>B02</th>
+                    <th>B05</th>
+                    <th>Giảm</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {depthLayers.map((layer) => (
+                    <tr key={layer.key} className={layer.key === selectedKey ? s.depthRowActive : undefined}>
+                      <td>{layer.shortLabel}</td>
+                      <td>{layer.b02.toFixed(4).replace('.', ',')} ({layer.b02Hour})</td>
+                      <td>{layer.b05.toFixed(4).replace('.', ',')} ({layer.b05Hour})</td>
+                      <td>{layer.reduction}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <p className={s.call}>
+              <b>Ranh giới đọc số liệu</b>
+              Đỉnh riêng B02 và B05 có thể rơi vào giờ khác nhau. Đây là số gia mô phỏng ΔCOD; hai phương án khác đồng thời tải lượng và cấu hình xả. Không suy thành nồng độ toàn sông, đạt quy chuẩn hay an toàn cửa thu.
+            </p>
+          </div>
+        </div>
+
+        <figcaption className={s.source}>
+          <strong>03C · v1.0 · PB05 tr.6 &amp; KT-06</strong>
+          Số gia mô phỏng đẳng mật độ (cwq = 0), ΔNH₄ giữ đơn vị trung tính mg/L · Tỷ lệ tính từ số chưa làm tròn.
+        </figcaption>
+      </figure>
+      <details className={common.details}>
+        <summary>Cách đọc đỉnh riêng, đỉnh đồng giờ và ranh giới mô phỏng</summary>
+        <p>
+          Dải mặt [2/3, 1], trung bình cột nước ướt (DA) và dải đáy [0, 1/3] được tính thống nhất trên cùng cửa sổ h24–120 (97 mốc giờ).
+          B02 (một cửa bờ mặt, tải cao) và B05 (năm ô cửa đáy, tải thấp) khác nhau cả về tải lượng và cấu hình xả nên không quy toàn bộ mức giảm 82,12–94,81% cho riêng một yếu tố.
+          Các con số không đại diện cho quan trắc thực địa, oxy hòa tan (DO), mức tuân thủ QCVN hay an toàn khai thác nước mặt.
+        </p>
+      </details>
+    </>
+  )
+}

@@ -78,6 +78,14 @@ Format: `## [YYYY-MM-DD] <action> | <title>`
 - Cấu hình Vercel Rewrites (`/tracuu`, `/tracuu/:path*`, `/api/tracuu/:path*`) tới `https://tracuu-app.moitruonghtc.com`.
 - Cập nhật Header, Footer, `sitemap.ts` và bổ sung ảnh dự phòng `public/vietqr-truong.jpg`.
 
+## [2026-12-29] feat | Triển khai trang nghiên cứu HTC-SCI-03C (/nghien-cuu-khoa-hoc/htc-sci-03c-2026)
+
+- Mốc trước triển khai: `57145ef70626a5d85d1a0bfbaeda720e47f1f1e2` (`main`).
+- Bổ sung `content/research/htc-sci-03c-2026/` (`meta.json`, `article.md`, `images/1.webp..6.webp` từ PB05 A3 `GIS-01`, `GIS-02`, `MH-02`, `KT-03`, `KT-05`, `KT-06`).
+- Bổ sung bìa chia sẻ `1200×630` (`src/lib/research-covers.json`, `public/research-covers/htc-sci-03c-2026.png`) và hình tương tác kênh C `DepthStratificationFigure` (`SaigonFigure.tsx`, `OperationsFigure.tsx`, `WaterFigure.module.css`).
+- Liên kết tải công khai duy nhất PDF ghép tiếng Việt PB05 trên R2 (`https://files.moitruonghtc.com/nghien-cuu/HTC-SCI-03C.pdf`, `9.124.174` B, 61 tr., SHA-256 `fdf25107169ee57f0fbc64127ff1270b37e8fc85ef207ea3282198d807812824`).
+- Giữ nguyên nhãn trung tính `ΔNH₄ (mg/L)` và áp dụng PA2 (8 tệp nguồn `review_PA2_rights` không đưa lên kho web hay R2); chưa gắn DOI (`zenodoDoi: null`), chưa phát hành chính thức.
+
 ## [2026-12-04] feat | Ra mắt Trung tâm Mô phỏng Môi trường & Công trình 4D (/mo-phong)
 
 - Xây dựng `src/data/simulations.ts` (6 chuyên đề, 24 kịch bản chuẩn QCVN cho XLNT 4D, XLKT & CFD, Nước sông, Cửa sông/Biển 3D, Không khí/ALOHA, Ngập lụt 2D/3D).

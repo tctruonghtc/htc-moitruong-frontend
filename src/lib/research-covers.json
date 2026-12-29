@@ -7,6 +7,7 @@
   "htc-sci-02c-2026": ["Thông gió buồng sơn", "−30,0%", "Lưu lượng vùng đầu · Toàn buồng −2,8%", "Mô phỏng khí sạch · Khoang chung", "filter"],
   "htc-sci-03a-2026": ["Sông Sài Gòn", "Hai cấp lưới", "Đỉnh gia tăng amoni thay đổi", "So sánh KB5 và KB2 trên L2 và L3", "grid"],
   "htc-sci-03b-2026": ["Cửa xả trên sông Sài Gòn", "59,05%", "Phần giảm đỉnh COD do bố trí nguồn", "Điểm ven bờ · Bước 0,125 giờ · Preprint", "bank"],
+  "htc-sci-03c-2026": ["Sông Sài Gòn · 3D", "12,7 điểm %", "Chênh mức giảm ΔCOD mặt và đáy", "ĐX-01 · B02 → B05: −94,81% / −82,12%", "reach"],
   "htc-sci-03d-2026": ["Sông Sài Gòn", "Gần và xa", "Hiệu ứng bố trí cửa xả", "thay đổi theo vị trí theo dõi", "reach"],
   "htc-sci-07a-2026": ["Nhà Bè · Tháng 10/2020", "Đổi dấu", "Phần tải lượng amoni còn lại", "Mức xả 100 và 200 m³/s · Preprint", "estuary"],
   "index": ["HTC / Nghiên cứu", "Môi trường", "Nước thải  ·  Khí thải  ·  Sông ngòi", "Báo cáo khoa học và bản thảo nghiên cứu", "reach"]

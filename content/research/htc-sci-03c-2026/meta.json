@@ -1,0 +1,117 @@
+{
+  "title": "Ảnh hưởng của xử lý và cấu hình xả đến phân bố theo chiều sâu của số gia COD và amoni trên sông Sài Gòn bằng mô hình EFDC+ 3D",
+  "code": "HTC-SCI-03C",
+  "year": 2026,
+  "version": "1.0",
+  "category": "river",
+  "pdfPages": 61,
+  "summary": "Định lượng tác động của xử lý tải lượng và cấu hình xả thải đến phân bố theo chiều sâu của số gia mô phỏng ΔCOD và ΔNH₄ (mg/L) trên đoạn sông Sài Gòn dài 13,818 km (km 79,953–93,771) bằng mô hình EFDC+ 12.5 ba chiều (25 kịch bản, 41 lượt tính 120 giờ, cửa sổ ổn định h24–120).",
+  "author": {
+    "name": "Trương Công Trường",
+    "orcid": "0009-0005-6682-1391",
+    "affiliation": "CÔNG TY TNHH TÀI NGUYÊN VÀ MÔI TRƯỜNG HTC"
+  },
+  "license": "CC BY-NC-ND 4.0",
+  "keywords": [
+    "sông Sài Gòn",
+    "EFDC+ 12.5",
+    "mô hình 3D",
+    "phân tầng theo chiều sâu",
+    "số gia ΔCOD",
+    "amoni ΔNH₄",
+    "cấu hình cửa xả",
+    "phân rã nhân tố 2×2",
+    "cân bằng khối lượng"
+  ],
+  "pdfUrl": "https://files.moitruonghtc.com/nghien-cuu/HTC-SCI-03C.pdf",
+  "zenodoDoi": null,
+  "coverImage": "1.webp",
+  "highlights": [
+    {
+      "value": "−94,81% / −82,12%",
+      "label": "Giảm đỉnh ΔCOD mặt / đáy tại ĐX-01",
+      "note": "B02 → B05 · DA −90,38% · Chênh ≈ 12,7 điểm %"
+    },
+    {
+      "value": "> 93%",
+      "label": "Tỷ phần giảm tải tại S2 (xuôi 500 m)",
+      "note": "Cấu hình đảo dấu đáy P = −7,67% (TB −27,68%)"
+    },
+    {
+      "value": "0,00037–0,00443%",
+      "label": "Dư thể tích nước (41 lượt tính)",
+      "note": "0 ô-giờ âm · Kiểm độc lập 624/624"
+    },
+    {
+      "value": "61 tr. · 25 kịch bản",
+      "label": "49 tr. A4 + 12 bản vẽ A3 (GIS, MH, KT)",
+      "note": "41 lượt tính 120 h · Xuất 1 phút · KC = 3, 5, 7"
+    }
+  ],
+  "limitations": [
+    "Thủy động lực H01–H04 mang sai lệch hệ thống mực nước âm (−0,216 đến −0,247 m) tại trạm Thủ Dầu Một; riêng P2 vượt ngưỡng |bias| > 0,20 m và chưa có số đo ADCP nên chưa công nhận kiểm định thủy lực đầy đủ (L-H).",
+    "Thiếu chuỗi quan trắc chất lượng nước đa tầng đồng giờ và chưa chốt cơ sở nitơ của nguồn NH₄ (1,286×); báo cáo giữ nguyên nhãn trung tính ΔNH₄ (mg/L) trong phạm vi kịch bản (L-N).",
+    "Mô hình dùng hai kênh chất chỉ thị suy giảm bậc một đẳng mật độ (BSC = 0, cwq = 0); không suy thành oxy hòa tan (DO), BOD, nitrat hóa, độ mặn, tia xả cận trường, tuân thủ QCVN hay an toàn cửa thu nước (L-PHY).",
+    "Lưới đứng 3 lớp cao hơn +10,37% ở đỉnh mặt ĐX-01 B02 so với lưới 7 lớp; lưới 5 và 7 lớp ổn định theo tiêu chí sàng lọc (0/160 vượt ngưỡng) (L-KC)."
+  ],
+  "figures": [
+    {
+      "file": "1.webp",
+      "tag": "GIS-01",
+      "afterSection": 0,
+      "caption": "Toàn cảnh đoạn sông Sài Gòn 13,82 km (km 79,953–93,771), phạm vi lưới cong EFDC+ 12.5, ranh giới biên và hệ năm trạm đối chứng (tờ GIS-01)."
+    },
+    {
+      "file": "2.webp",
+      "tag": "GIS-02",
+      "afterSection": 1,
+      "caption": "Mặt bằng khu vực xả ĐX-01 (I=12, J=32), cụm năm ô cửa đáy (I=6..10) và phân bố cao độ đáy tại mặt cắt J=32 (tờ GIS-02)."
+    },
+    {
+      "file": "3.webp",
+      "tag": "MH-02",
+      "afterSection": 2,
+      "caption": "Đối chứng trường ΔCOD tại giờ h28 giữa giao diện EFDC+ Explorer 12.5.1 (B02_cod, K=3) và hậu xử lý tái lập từ tệp nhị phân (tờ MH-02)."
+    },
+    {
+      "file": "4.webp",
+      "tag": "KT-03",
+      "afterSection": 2,
+      "caption": "Cấu trúc theo chiều sâu tại h28 trên mặt cắt ngang J=32, mặt cắt dọc và 3D tách lớp cho B02, X01, X03 và B05 cùng thang 0–0,4658 mg/L (tờ KT-03)."
+    },
+    {
+      "file": "5.webp",
+      "tag": "KT-05",
+      "afterSection": 3,
+      "caption": "Phân rã nhân tố 2×2 (T, P) tại ĐX-01, S2 và đường phân tách hình học X (B02 → X01 → X03 → F02) làm rõ cảnh báo bờ nông X01 (tờ KT-05)."
+    },
+    {
+      "file": "6.webp",
+      "tag": "KT-06",
+      "afterSection": 4,
+      "caption": "So sánh nền mùa khô (B01 Dry) với đối chứng (B02 Ref) và năm kịch bản BF trên 97 mốc giờ h24–120 tại ĐX-01 và S2 (tờ KT-06)."
+    }
+  ],
+  "coverSlides": [
+    {
+      "file": "1.webp",
+      "tag": "GIS-01",
+      "caption": "Toàn cảnh đoạn sông Sài Gòn 13,82 km (km 79,953–93,771), phạm vi lưới cong EFDC+ 12.5 và hệ năm trạm đối chứng (tờ GIS-01)."
+    },
+    {
+      "file": "4.webp",
+      "tag": "KT-03",
+      "caption": "Cấu trúc theo chiều sâu tại h28 cho B02, X01, X03 và B05 cùng thang 0–0,4658 mg/L (tờ KT-03)."
+    },
+    {
+      "file": "5.webp",
+      "tag": "KT-05",
+      "caption": "Phân rã nhân tố 2×2 (T, P) tại ĐX-01, S2 và đường phân tách hình học X (tờ KT-05)."
+    },
+    {
+      "file": "6.webp",
+      "tag": "KT-06",
+      "caption": "So sánh B01 Dry, B02 Ref và năm kịch bản BF trên 97 mốc giờ h24–120 (tờ KT-06)."
+    }
+  ]
+}
